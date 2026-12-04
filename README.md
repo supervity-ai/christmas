@@ -6,7 +6,7 @@ A Webflow-embeddable Christmas campaign, separated into scene markup, CSS, JavaS
 
 Village → Santa's Calling → Decorate the Tree → Santa's Desk → Special Delivery → Christmas Future.
 
-The original next-arrow controls advance in this order. Village buildings also open their matching scenes. The future scene uses its original observatory background; the tree scene is kept mounted behind it so returning from the future preserves any ornaments. Reloading the browser resets the experience.
+The original next-arrow controls advance in this order. Village buildings also open their matching scenes. The future scene uses its original observatory background; the tree scene is kept mounted but hidden while the future loads and displays, so it does not flash during the transition and returning from the future preserves any ornaments. Reloading the browser resets the experience.
 
 ## Repository layout
 
@@ -19,11 +19,12 @@ assets/
 scenes/
   village/                       Intro and clickable village
   calling/                       Santa's Calling
-  tree/                          Decorate the Tree
+  tree/                          Decorate the Tree and AI Bingo popup
   desk/                          Santa's Desk and report prompt
   delivery/                      Special Delivery and checklist
   future/                        Christmas Future
   # Each scene contains markup.html, scene.css and scene.js
+  # tree/ also has bingo.html, bingo.css and bingo.js
 webflow/embed.html               Short snippet to paste into Webflow
 preview/index.html               Local-only test page
 scripts/check.mjs                Basic, dependency-free checks
@@ -53,7 +54,8 @@ Edit `assets/js/config.json` before committing:
 
 - `links.deskReport` is the Thanksgiving AI Employee Opportunity Assessment Jotform. It opens as a popup manually or after all desk tasks complete.
 - `links.checklist` is the Thanksgiving 2027 AI Readiness Checklist PDF, which opens in a new tab.
-- `links.bingo`, `holidayList`, `tokenGuide`, `wallpapers`, and `report` are intentionally blank because matching URLs were not provided. Their buttons do nothing until configured. `report` is the tree's Gartner/EMQ gift, not the desk assessment.
+- The tree's **Play AI Bingo** button opens the built-in popup from `scenes/tree/bingo.html`, `bingo.css`, and `bingo.js`. Its `links.bingo` value is not used. The popup loads html2canvas 1.4.1 from jsDelivr on demand for image export; its marks persist while the tree scene stays mounted.
+- `links.holidayList`, `tokenGuide`, `wallpapers`, and `report` are intentionally blank because matching URLs were not provided. Their buttons do nothing until configured. `report` is the tree's Gartner/EMQ gift, not the desk assessment.
 - `videos.main`, `t1`, `t2`, and `t3` are blank until you add direct video URLs. A Jotform or other destination may have separate privacy, cookie and security requirements.
 
 Scene sound-effect controls are hidden and scene sound effects are muted. Video audio, when supplied, is controlled by the video player.
@@ -74,7 +76,7 @@ To check basic file presence and JavaScript syntax (requires Node.js):
 node scripts/check.mjs
 ```
 
-Also manually test the published Webflow page, including the next arrows, each village hotspot, report popup, gift links, keyboard close, mobile widths, and future scroll. The script checks are not a substitute for browser testing. Webflow or site CSP settings must permit jsDelivr, `srcdoc` frames, Jotform, and the configured destinations.
+Also manually test the published Webflow page, including the next arrows, each village hotspot, report popup, both AI Bingo entry points, Bingo download/share, gift links, keyboard close, mobile widths, and future scroll. The script checks are not a substitute for browser testing. Webflow or site CSP settings must permit jsDelivr, `srcdoc` frames, Jotform, and the configured destinations.
 
 ## Source
 

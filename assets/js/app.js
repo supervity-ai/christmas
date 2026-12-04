@@ -14,7 +14,7 @@
     <div class="sw-stage">
       <p class="sw-status" role="status">Loading Santa's World…</p>
       <iframe class="sw-main" title="Santa's World interactive experience" hidden sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" allow="autoplay"></iframe>
-      <iframe class="sw-tree" title="Decorate Santa's Christmas tree" hidden sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" allow="autoplay"></iframe>
+      <iframe class="sw-tree" title="Decorate Santa's Christmas tree" hidden sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-downloads" allow="autoplay"></iframe>
       <iframe class="sw-prediction" title="Christmas future prediction" hidden sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" allow="autoplay"></iframe>
     </div>
     <dialog class="sw-dialog" aria-labelledby="sw-form-title">
@@ -59,7 +59,7 @@
     }
     return templateCache.get(url);
   }
-  function sceneMarkup(name, markup, returning) {
+  function sceneMarkup(name, markup, returning, bingoMarkup) {
     const scene = base + 'scenes/' + name + '/';
     const media = base + 'assets/media/' + name + '/';
     const boot = JSON.stringify({ config, media, returning }).replace(/</g, '\\u003c');
@@ -73,7 +73,8 @@
       '<link rel="stylesheet" href="' + scene + 'scene.css">' +
       '<scr'+'ipt>const SW_BOOT=' + boot + ';window.SW_CONFIG=SW_BOOT.config;window.SW_MEDIA=SW_BOOT.media;window.SW_RETURN_TO_VILLAGE=SW_BOOT.returning;</scr'+'ipt>' +
       '<scr'+'ipt src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></scr'+'ipt>' +
-      markup + '<scr'+'ipt src="' + scene + 'scene.js"></scr'+'ipt>';
+      markup + '<scr'+'ipt src="' + scene + 'scene.js"></scr'+'ipt>' +
+      (name === 'tree' ? '<link rel="stylesheet" href="' + scene + 'bingo.css">' + bingoMarkup + '<scr'+'ipt src="' + scene + 'bingo.js"></scr'+'ipt>' : '');
   }
   function bindFrame(frame, name) {
     const doc = frame.contentDocument;
@@ -107,11 +108,12 @@
   }
   async function load(frame, name, returning) {
     const markup = await getText(base + 'scenes/' + name + '/markup.html');
+    const bingoMarkup = name === 'tree' ? await getText(base + 'scenes/tree/bingo.html') : '';
     await new Promise((resolve, reject) => {
       frame.onload = () => {
         try { bindFrame(frame, name); resolve(); } catch (e) { reject(e); }
       };
-      frame.srcdoc = sceneMarkup(name, markup, returning);
+      frame.srcdoc = sceneMarkup(name, markup, returning, bingoMarkup);
     });
   }
   async function show(name) {
@@ -125,7 +127,8 @@
       if (name === 'tree' || name === 'future') {
         if (!treeReady) { await load(tree, 'tree', false); treeReady = true; }
         if (token !== request) return;
-        tree.hidden = false;
+        // Keep the tree hidden while the future loads; otherwise it flashes after delivery.
+        if (name === 'tree') tree.hidden = false;
         if (name === 'future') {
           if (!futureReady) { await load(prediction, 'future', false); futureReady = true; }
           if (token !== request) return;

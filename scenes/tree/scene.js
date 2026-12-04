@@ -172,7 +172,7 @@ function reveal(id, h) { const c = () => { const r = h.getBoundingClientRect(); 
 /* ---------- the gift tag ---------- */
 const card = $('#dtCard'); let openId = null;
 function openCard(id, h) { busy = true; openId = id; const G = ORN[id].g;
-  $('#dtMini').innerHTML = ART[id](); $('#dtK').textContent = G.name; $('#dtQ').textContent = G.q; $('#dtCtaT').textContent = G.cta; $('#dtCta').href = G.href;
+  $('#dtMini').innerHTML = ART[id](); $('#dtK').textContent = G.name; $('#dtQ').textContent = G.q; $('#dtCtaT').textContent = G.cta; $('#dtCta').href = G.href; $('#dtCta').dataset.gift = id;
   const r = h.getBoundingClientRect(); gsap.set(card, { visibility: 'visible', yPercent: matchMedia('(max-aspect-ratio: 1/1)').matches ? 0 : -50 });
   const f = card.getBoundingClientRect();
   gsap.set('#dtScrim', { visibility: 'visible' }); gsap.to('#dtScrim', { opacity: 1, duration: .4 });
@@ -197,7 +197,7 @@ function finale() { done = true; Sound.finale(); const tg = $('#dtTreeGlow');
 }
 let ctaClicks = 0; $('#dtCta').addEventListener('click', () => ctaClicks++);
 function openAll() { gsap.to(['#dtNote'], { opacity: 0, duration: .25 });
-  $('#dtRows').innerHTML = GIFTS.map(g => `<div class="dt-row"><span class="oi">${ART[g.id]()}</span><div class="tx"><div class="k">${g.name}</div><div class="q">${g.q}</div><a class="dt-cta" href="${g.href}" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z" fill="#A8231F"/></svg></span>${g.cta}</a></div></div>`).join('');
+  $('#dtRows').innerHTML = GIFTS.map(g => `<div class="dt-row"><span class="oi">${ART[g.id]()}</span><div class="tx"><div class="k">${g.name}</div><div class="q">${g.q}</div><a class="dt-cta" data-gift="${g.id}" href="${g.href}" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z" fill="#A8231F"/></svg></span>${g.cta}</a></div></div>`).join('');
   $$('#dtRows .dt-cta').forEach(a => a.addEventListener('click', () => ctaClicks++));
   gsap.set('#dtScrim', { visibility: 'visible' }); gsap.to('#dtScrim', { opacity: 1, duration: .35 }); allOpen = true;
   gsap.set('#dtAll', { visibility: 'visible', xPercent: -50, yPercent: -50 }); gsap.fromTo('#dtAll', { opacity: 0, scale: .85 }, { opacity: 1, scale: 1, duration: .5, ease: 'back.out(1.5)' }); }

@@ -1,0 +1,25 @@
+<div class="bgp v-glass v-candy" id="aiBingo" role="dialog" aria-modal="true" aria-labelledby="bgpTitle" hidden>
+  <div class="bgp-scrim" data-bingo-close></div>
+  <canvas class="bgp-snow" id="bgpSnow" aria-hidden="true"></canvas>
+  <div class="bgp-frame">
+    <i class="bgp-mint m1" aria-hidden="true"></i><i class="bgp-mint m2" aria-hidden="true"></i>
+    <button class="bgp-x" data-bingo-close aria-label="Close AI Bingo"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="bgp-modal">
+      <section class="bgp-copy">
+        <h2 id="bgpTitle">AI Bingo <span>2026</span></h2>
+        <p>Be honest. What did you use AI for this year?</p>
+        <p>Five in a row? Bingo. <span style="white-space:nowrap">All 25?</span> We have questions.</p>
+        <div class="bgp-acts">
+          <button class="bgp-act pri" id="bgpShare"><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share</button>
+          <button class="bgp-act" id="bgpSave"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Download</button>
+        </div>
+        <p class="bgp-error" id="bgpError" role="status" hidden></p>
+      </section>
+      <section class="bgp-card" aria-label="AI Bingo card">
+        <div class="bgp-letters"><div class="bgp-l">B</div><div class="bgp-l">I</div><div class="bgp-l">N</div><div class="bgp-l">G</div><div class="bgp-l">O</div></div>
+        <div class="bgp-grid" id="bgpGrid"></div>
+      </section>
+    </div>
+  </div>
+  <canvas class="bgp-fx" id="bgpFx" aria-hidden="true"></canvas>
+</div>
