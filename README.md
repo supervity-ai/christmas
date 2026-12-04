@@ -48,6 +48,10 @@ The scene HTML contains the original inline SVG illustrations and structural mar
 
 After changing any CSS, JS, markup, config, or media: commit and push the changes, then update **only the commit SHA in the Webflow script URL** and republish. This pins one consistent release and avoids stale jsDelivr files. A mutable `@main` URL is convenient for development but may be cached, so it is not recommended for production.
 
+## Navbar spacing
+
+The campaign reserves `12rem` above the full-height experience for the fixed Webflow navbar. To adjust it, edit `#sw-embed` in `assets/css/app.css`. This adds page height, so the page scrolls. After committing a change, update the commit SHA in Webflow as described above.
+
 ## Configuration
 
 Edit `assets/js/config.json` before committing:

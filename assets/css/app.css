@@ -13,3 +13,6 @@
 #sw-embed .sw-form { display:block; width:100%; height:calc(100% - 90px); border:0; background:white; }
 #sw-embed .sw-form-fallback { margin:0; padding:8px; text-align:center; font:12px/1.4 Arial,sans-serif; color:#333; }
 #sw-embed .sw-form-link { color:#9b1d27; }
+
+/* Space reserved for the fixed Webflow navbar. */
+#sw-embed { padding-top: 12rem; }
