@@ -89,3 +89,9 @@ html,body{height:100%;margin:0;background:#2A0E0C;overflow:hidden}
 
 #spSoundBtn{display:none!important}
 .sp-card h2 em,.sp-card h2 span{white-space:nowrap}.sp-card h2 em{display:inline}.sp-card .sp-cta{font-size:clamp(13px,1vw,16px);padding:10px 15px;gap:8px;white-space:normal;text-align:center;line-height:1.25;justify-content:center}.sp-card .sp-cta .ic{width:24px;height:24px}@media(max-width:640px){.sp-card h2{font-size:clamp(15px,4.2vw,22px);padding:0}.sp-card .sp-cta{max-width:min(260px,100%);font-size:13px}}
+@media (max-height:400px) and (min-aspect-ratio:1/1){
+ .sp-card{max-height:calc(100% - 20px);width:min(480px,82vw)}.sp-card .paper{padding:12px 20px}.sp-badge{width:35px;margin-bottom:2px}
+ .sp-card h2{font-size:18px}.sp-card p{font-size:11px;line-height:1.25;margin-top:5px}.sp-card p.q{font-size:11px;margin-top:5px;padding:5px 10px}.sp-card p.q b{font-size:20px}
+ .sp-card .go{margin-top:7px}.sp-card .sp-cta{font-size:11px;padding:5px 9px}.sp .sp-card .x{width:28px;height:28px;top:8px;right:8px}
+ .sp .sp-rbtn{width:42px;height:42px}.sp-back{top:10px;left:10px}.sp .nx{width:42px;right:10px;bottom:10px}
+}

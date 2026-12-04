@@ -6,7 +6,7 @@ A Webflow-embeddable Christmas campaign, separated into scene markup, CSS, JavaS
 
 Village → Santa's Calling → Decorate the Tree → Santa's Desk → Special Delivery → Christmas Future.
 
-The original next-arrow controls advance in this order. Village buildings also open their matching scenes. The future scene uses its original observatory background; the tree scene is kept mounted but hidden while the future loads and displays, so it does not flash during the transition and returning from the future preserves any ornaments. Reloading the browser resets the experience.
+The original next-arrow controls advance in this order. Village buildings also open their matching scenes. The future scene uses its original observatory background; the tree scene is kept mounted but hidden while the future loads and displays, so it does not flash during the transition and returning from the future preserves any ornaments. After all five ornaments are hung and the final gift is closed, the all-gifts list opens automatically. Reloading the browser resets the experience.
 
 ## Repository layout
 
@@ -19,7 +19,7 @@ assets/
 scenes/
   village/                       Intro and clickable village
   calling/                       Santa's Calling
-  tree/                          Decorate the Tree and AI Bingo popup
+  tree/                          Decorate the Tree and AI Bingo popup (candy-cane border on the bingo card)
   desk/                          Santa's Desk and report prompt
   delivery/                      Special Delivery and checklist
   future/                        Christmas Future
@@ -48,9 +48,13 @@ The scene HTML contains the original inline SVG illustrations and structural mar
 
 After changing any CSS, JS, markup, config, or media: commit and push the changes, then update **only the commit SHA in the Webflow script URL** and republish. This pins one consistent release and avoids stale jsDelivr files. A mutable `@main` URL is convenient for development but may be cached, so it is not recommended for production.
 
-## Navbar spacing
+## Full-screen page and Home button
 
-The campaign reserves `12rem` above the full-height experience for the fixed Webflow navbar. To adjust it, edit `#sw-embed` in `assets/css/app.css`. This adds page height, so the page scrolls. After committing a change, update the commit SHA in Webflow as described above.
+The campaign uses the full viewport and has a Home button linking to the Supervity homepage. `assets/css/app.css` hides the existing Webflow elements `#nvabr-main` and `#footer-div` on pages that load this campaign stylesheet. For a clean Webflow page, remove or hide the header and footer there as well (without changing shared components on other pages). If the Webflow element IDs change, update those selectors. The Home destination can be changed with `links.home` in `assets/js/config.json`.
+
+## Mobile touch and scrolling
+
+Vertical swipes on the village and tree backgrounds do not block the surrounding Webflow page from scrolling if other page content is added. In the village, horizontal swipes still pan the scene. Tree ornaments retain their own touch drag behavior; start a page scroll on the background rather than on an ornament. Popups and third-party forms may have their own scrollable content.
 
 ## Configuration
 
@@ -58,7 +62,7 @@ Edit `assets/js/config.json` before committing:
 
 - `links.deskReport` is the Thanksgiving AI Employee Opportunity Assessment Jotform. It opens as a popup manually or after all desk tasks complete.
 - `links.checklist` is the Thanksgiving 2027 AI Readiness Checklist PDF, which opens in a new tab.
-- The tree's **Play AI Bingo** button opens the built-in popup from `scenes/tree/bingo.html`, `bingo.css`, and `bingo.js`. Its `links.bingo` value is not used. The popup loads html2canvas 1.4.1 from jsDelivr on demand for image export; its marks persist while the tree scene stays mounted.
+- The Bingo ornament opens the game directly; the all-gifts list also opens the built-in popup from `scenes/tree/bingo.html`, `bingo.css`, and `bingo.js`. Its `links.bingo` value is not used. The popup loads html2canvas 1.4.1 from jsDelivr on demand for image export; its marks persist while the tree scene stays mounted.
 - `links.holidayList`, `tokenGuide`, `wallpapers`, and `report` are intentionally blank because matching URLs were not provided. Their buttons do nothing until configured. `report` is the tree's Gartner/EMQ gift, not the desk assessment.
 - `videos.main`, `t1`, `t2`, and `t3` are blank until you add direct video URLs. A Jotform or other destination may have separate privacy, cookie and security requirements.
 

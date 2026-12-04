@@ -78,3 +78,7 @@ html,body{height:100%;margin:0;background:#1E0A08;overflow:hidden}
 
 #cfSoundBtn{display:none!important}
 .cf .cf-x{opacity:0;pointer-events:none;right:8px;top:8px;transition:opacity .2s ease}.cf-scroll.sw-unrolled .cf-x{opacity:1;pointer-events:auto}.cf-sl.l{margin-right:-2px}.cf-sl.r{margin-left:-2px}
+@media (max-height:400px) and (min-aspect-ratio:1/1){
+ .cf-copy{left:65px;width:min(32vw,280px)}.cf-copy h1{font-size:23px}.cf-copy p{font-size:11px;line-height:1.25;margin-top:5px}.cf-copy p.ask{margin-top:4px}.cf-copy .cf-cta{margin-top:8px}
+ .cf-cta{font-size:12px;padding:7px 11px;gap:5px}.cf-cta .ic{width:20px;height:20px}.cf .cf-rbtn{width:42px;height:42px}.cf-back{top:10px;left:10px}
+}

@@ -73,7 +73,7 @@ const toUnits = (x, y) => [(x - cam.x) / cam.s, (y - cam.y) / cam.s];
 function layoutLeft() { const land = root.clientWidth / root.clientHeight >= 1, cp = $('#dtCopy');
   if (!land) { cp.style.top = ''; caseEl.style.top = ''; caseEl.style.bottom = ''; return; }
   const vh = root.clientHeight, ch = cp.offsetHeight, kh = caseEl.offsetHeight, gap = Math.max(18, vh * .035), total = ch + gap + kh;
-  const top = Math.max(84, (vh - total) / 2 + 10); cp.style.top = top + 'px'; caseEl.style.top = (top + ch + gap) + 'px'; caseEl.style.bottom = 'auto'; }
+  const top = Math.max(vh < 400 ? 8 : 84, (vh - total) / 2 + (vh < 400 ? 0 : 10)); cp.style.top = top + 'px'; caseEl.style.top = (top + ch + gap) + 'px'; caseEl.style.bottom = 'auto'; }
 
 addEventListener('resize', () => { layoutLeft(); gsap.killTweensOf(cam); Object.assign(cam, camFor()); apply(); });
 
@@ -117,6 +117,7 @@ addEventListener('pointermove', e => { if (!drag) return; if (Math.hypot(e.clien
 addEventListener('pointerup', e => { if (!drag) return; const dd = drag; drag = null; gsap.to('#dtTreeGlow', { opacity: 0, duration: .4 });
   const [u, v] = toUnits(e.clientX, e.clientY);
   if (!dd.moved || onTree(u, v)) hang(dd.id, dd.d); else returnToCase(dd.id, dd.d); });
+addEventListener('pointercancel', () => { if (!drag) return; const dd = drag; drag = null; gsap.to('#dtTreeGlow', { opacity: 0, duration: .4 }); returnToCase(dd.id, dd.d); });
 function onTree(u, v) { if (v < 140 || v > 455) return false; const half = Math.max(14, (v - 165) * .38 + 10); return Math.abs(u - 264) < half; }
 function returnToCase(id, d) { const o = ORN[id].el, r = o.getBoundingClientRect(); gsap.to('.dt-spot[data-id="' + id + '"]', { opacity: 0, duration: .3 }); gsap.to(hand, { opacity: 0, duration: .25 });
   gsap.to(d, { x: r.left, y: r.top, scale: 1, rotation: 0, duration: .5, ease: 'back.out(1.6)', onComplete: () => { d.remove(); gsap.set(o, { opacity: 1 }); delete o.dataset.busy; gsap.to(o, { y: -4, duration: 1.6, yoyo: true, repeat: -1, ease: 'sine.inOut' }); } }); }
@@ -170,8 +171,13 @@ function reveal(id, h) { const c = () => { const r = h.getBoundingClientRect(); 
 }
 
 /* ---------- the gift tag ---------- */
-const card = $('#dtCard'); let openId = null;
-function openCard(id, h) { busy = true; openId = id; const G = ORN[id].g;
+const card = $('#dtCard'); let openId = null, directBingo = false;
+function openCard(id, h) {
+  // The Bingo ornament opens the game itself, with no intermediate gift card.
+  if (id === 'bauble' && window.AIBingo) {
+    busy = true; directBingo = true; window.AIBingo.open(h); return;
+  }
+  busy = true; openId = id; const G = ORN[id].g;
   $('#dtMini').innerHTML = ART[id](); $('#dtK').textContent = G.name; $('#dtQ').textContent = G.q; $('#dtCtaT').textContent = G.cta; $('#dtCta').href = G.href; $('#dtCta').dataset.gift = id;
   const r = h.getBoundingClientRect(); gsap.set(card, { visibility: 'visible', yPercent: matchMedia('(max-aspect-ratio: 1/1)').matches ? 0 : -50 });
   const f = card.getBoundingClientRect();
@@ -183,6 +189,12 @@ function openCard(id, h) { busy = true; openId = id; const G = ORN[id].g;
 function closeCard() { if (!openId) return; const h = $('.dt-hung[data-id="' + openId + '"]'), r = h.getBoundingClientRect(), f = card.getBoundingClientRect(); openId = null;
   gsap.to('#dtScrim', { opacity: 0, duration: .35, onComplete: () => gsap.set('#dtScrim', { visibility: 'hidden' }) });
   gsap.to(card, { x: `+=${r.left + r.width / 2 - (f.left + f.width / 2)}`, y: `+=${r.top + r.height / 2 - (f.top + f.height / 2)}`, scale: .08, opacity: 0, duration: .5, ease: 'power2.in', onComplete: () => { gsap.set(card, { visibility: 'hidden' }); busy = false; if (Object.values(ORN).every(o => o.hung) && !done) finale(); } }); }
+// Restore tree interaction when Bingo was opened directly from the ornament.
+addEventListener('sw:bingo-closed', () => {
+  if (!directBingo) return;
+  directBingo = false; busy = false;
+  if (Object.values(ORN).every(o => o.hung) && !done) finale();
+});
 $('#dtClose').onclick = closeCard; $('#dtScrim').onclick = () => { closeCard(); closeAll(); }; addEventListener('keydown', e => { if (e.key === 'Escape') closeCard(); });
 
 /* ---------- all five hung: the tree comes alive ---------- */
@@ -191,9 +203,11 @@ function finale() { done = true; Sound.finale(); const tg = $('#dtTreeGlow');
   gsap.to(tg, { opacity: 1, duration: .6 }).then(() => gsap.to(tg, { opacity: .55, duration: 1.6, yoyo: true, repeat: -1, ease: 'sine.inOut' }));
   $$('.dt-hung').forEach((h, i) => { gsap.fromTo(h, { rotation: 0 }, { rotation: i % 2 ? 10 : -10, duration: .3, yoyo: true, repeat: 3, delay: i * .12, ease: 'sine.inOut' }); setTimeout(() => { const r = h.getBoundingClientRect(); FX.burst(r.left + r.width / 2, r.top + r.height / 2, 30); }, i * 140); });
   gsap.to(caseEl, { opacity: 0, y: 30, duration: .6 });
-  setTimeout(() => { if (ctaClicks) return; gsap.set(['#dtSanta', '#dtNote'], { visibility: 'visible' });
+  setTimeout(() => { gsap.set(['#dtSanta', '#dtNote'], { visibility: 'visible' });
     gsap.fromTo('#dtSanta', { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: .7, ease: 'back.out(1.6)' });
     gsap.fromTo('#dtNote', { opacity: 0, scale: .5 }, { opacity: 1, scale: 1, duration: .5, delay: .5, ease: 'back.out(2)' }); }, 2600);
+  // Once the fifth gift has been closed, show the complete gift list automatically.
+  setTimeout(() => { if (!allOpen) openAll(); }, 3800);
 }
 let ctaClicks = 0; $('#dtCta').addEventListener('click', () => ctaClicks++);
 function openAll() { gsap.to(['#dtNote'], { opacity: 0, duration: .25 });

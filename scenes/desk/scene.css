@@ -128,3 +128,26 @@ html,body{height:100%;margin:0;background:#1A0A07;overflow:hidden}
 }
 
 #sdSoundBtn{display:none!important}
+
+/* A compact portrait layout: the desk and task list remain on screen. */
+@media (max-aspect-ratio:1/1){
+  .sd{overflow:hidden}
+  .sd-scene{position:absolute;inset:0;height:auto;min-height:0}
+  .sd-copy{position:absolute;left:20px;right:20px;top:68px;width:auto;padding:0;transform:none}
+  .sd-copy h1{font-size:clamp(23px,5vh,34px)}
+  .sd-rule{margin:7px 0}
+  .sd-copy p{font-size:clamp(12px,2.15vh,15px);line-height:1.32}
+  .sd-copy p+p{margin-top:7px}
+  .sd-copy .sd-cta{margin-top:10px}
+  .sd-cta{font-size:14px;padding:9px 15px 9px 10px;gap:8px}
+  .sd-cta .ic{width:23px;height:23px}
+  .sd .nx{width:52px;right:8px;bottom:8px}
+}
+@media (max-aspect-ratio:1/1){
+  .sd-copy{padding:10px 12px;border-radius:14px;background:rgba(24,8,5,.72)}
+}
+@media (max-height:400px) and (min-aspect-ratio:1/1){
+ .sd-copy{left:65px;width:min(32vw,280px)!important}.sd-copy h1{font-size:23px}.sd-copy p{font-size:11px;line-height:1.25}.sd-copy p+p{margin-top:5px}.sd-rule{margin:5px 0}
+ .sd-copy .sd-cta{margin-top:8px}.sd-cta{font-size:12px;padding:7px 10px;gap:5px}.sd-cta .ic{width:20px;height:20px}
+ .sd .sd-rbtn{width:42px;height:42px}.sd-back{top:10px;left:10px}.sd .nx{width:42px;right:10px;bottom:10px}
+}

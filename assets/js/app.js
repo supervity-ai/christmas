@@ -12,6 +12,7 @@
   document.head.appendChild(css);
   root.innerHTML = `
     <div class="sw-stage">
+      <a class="sw-home" href="https://www.supervity.ai/" aria-label="Go to Supervity homepage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v9.5h13V10M9.5 19.5V14h5v5.5"/></svg><span>Home</span></a>
       <p class="sw-status" role="status">Loading Santa's World…</p>
       <iframe class="sw-main" title="Santa's World interactive experience" hidden sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" allow="autoplay"></iframe>
       <iframe class="sw-tree" title="Decorate Santa's Christmas tree" hidden sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-downloads" allow="autoplay"></iframe>
@@ -22,6 +23,7 @@
       <iframe class="sw-form" title="AI Employee Opportunity Assessment" loading="lazy"></iframe>
       <p class="sw-form-fallback">Form not loading? <a class="sw-form-link" target="_blank" rel="noopener noreferrer">Open it in a new tab</a>.</p>
     </dialog>`;
+  const home = root.querySelector('.sw-home');
   const main = root.querySelector('.sw-main');
   const tree = root.querySelector('.sw-tree');
   const prediction = root.querySelector('.sw-prediction');
@@ -79,6 +81,20 @@
   function bindFrame(frame, name) {
     const doc = frame.contentDocument;
     if (!doc || !doc.querySelector(rootSelectors[name])) throw new Error('Scene did not initialize: ' + name);
+    // Scene popups own their close controls; hide Home until the popup closes.
+    const overlays = { calling:['#player'], tree:['#dtCard','#dtAll','#aiBingo'], delivery:['#spCard'], future:['#cfScroll'] }[name] || [];
+    const updateHome = () => {
+      if (current !== name) return;
+      home.hidden = overlays.some(selector => {
+        const el = doc.querySelector(selector);
+        return el && (selector === '#aiBingo' ? !el.hidden : doc.defaultView.getComputedStyle(el).visibility === 'visible');
+      });
+    };
+    overlays.forEach(selector => {
+      const el = doc.querySelector(selector);
+      if (el) new MutationObserver(updateHome).observe(el, { attributes:true, attributeFilter:['hidden','style','class'] });
+    });
+    updateHome();
     if (name === 'desk' && config.links.deskReport) doc.querySelector('#sdCta').href = config.links.deskReport;
     if (name === 'delivery' && config.links.checklist) doc.querySelector('#spCta').href = config.links.checklist;
     let pointerStart = null, wasDrag = false;
@@ -121,6 +137,14 @@
     const token = ++request;
     const returning = name === 'village' && current !== '';
     current = name;
+    home.hidden = false;
+    if (name === 'tree' && treeReady) {
+      const doc = tree.contentDocument;
+      home.hidden = ['#dtCard','#dtAll','#aiBingo'].some(selector => {
+        const el = doc.querySelector(selector);
+        return el && (selector === '#aiBingo' ? !el.hidden : doc.defaultView.getComputedStyle(el).visibility === 'visible');
+      });
+    }
     main.hidden = true; tree.hidden = true; prediction.hidden = true;
     status.textContent = 'Loading Santa’s World…';
     try {
@@ -147,7 +171,7 @@
   fetch(base + 'assets/js/config.json').then(r => {
     if (!r.ok) throw new Error('Could not load config.json (HTTP ' + r.status + ')');
     return r.json();
-  }).then(data => { config = data; return show('village'); }).catch(e => {
+  }).then(data => { config = data; home.href = data.links.home || 'https://www.supervity.ai/'; return show('village'); }).catch(e => {
     status.textContent = 'Unable to load Santa’s World. Check your connection and reload the page.';
     console.error('Santa’s World:', e);
   });

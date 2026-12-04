@@ -14,8 +14,12 @@
 #sw-embed .sw-form-fallback { margin:0; padding:8px; text-align:center; font:12px/1.4 Arial,sans-serif; color:#333; }
 #sw-embed .sw-form-link { color:#9b1d27; }
 
-/* Space reserved for the fixed Webflow navbar. */
-#sw-embed { padding-top: 8rem; }
-@media (max-width: 767px) {
-  #sw-embed { padding-top: 7rem; }
-}
+/* Hide the Webflow page's header/footer on the campaign page only. */
+#nvabr-main, #footer-div { display:none!important; }
+#sw-embed .sw-home { position:absolute; z-index:10; top:22px; right:22px; display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 17px 0 14px; border:1px solid rgba(244,210,124,.85); border-radius:999px; background:rgba(255,255,255,.96); color:#a8232c; text-decoration:none; font:700 14px/1 Arial,sans-serif; box-shadow:0 4px 0 rgba(14,27,77,.22),0 10px 24px rgba(0,0,0,.3); }
+#sw-embed .sw-home:hover { background:#fff8e9; }
+#sw-embed .sw-home:focus-visible { outline:3px solid #f4d27c; outline-offset:3px; }
+#sw-embed .sw-home[hidden] { display:none; }
+#sw-embed .sw-home svg { width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+@media(max-width:767px) { #sw-embed .sw-home { top:16px; right:16px; min-height:42px; padding:0 14px 0 11px; font-size:13px; } }
+#sw-embed .sw-dialog { position:fixed; top:8px; left:50%; right:auto; bottom:auto; transform:translateX(-50%); margin:0; height:min(850px, calc(100vh - 16px)); height:min(850px, calc(100dvh - 16px)); }

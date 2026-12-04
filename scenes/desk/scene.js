@@ -23,7 +23,7 @@ function camFor(z = 1) { const vw = scene.clientWidth, vh = scene.clientHeight;
 const apply = () => { stage.style.transform = `translate(${cam.x}px,${cam.y}px) scale(${cam.s})`; place(); };
 // list + laptop sit on the desk (landscape) or side by side under Santa (portrait)
 function place() { const L = $('#sdList'), P = $('#sdLap'), vw = scene.clientWidth, vh = scene.clientHeight;
-  if (portrait()) { const k = Math.min((vw - 36) / 2 / 300, 1.25); L.style.transform = `translate(12px,${vh - 252 * k - 100}px) scale(${k})`; P.style.transform = `translate(${vw - 300 * k - 12}px,${vh - 226 * k - 118}px) scale(${k})`; return; }
+  if (portrait()) { const k = Math.min((vw - 36) / 2 / 300, 1.25); L.style.transform = `translate(12px,${vh - 252 * k - 16}px) scale(${k})`; P.style.transform = `translate(${vw - 300 * k - 12}px,${vh - 226 * k - 16}px) scale(${k})`; return; }
   const ls = cam.s * .86; L.style.transform = `translate(${cam.x + 752 * cam.s}px,${cam.y + 532 * cam.s}px) scale(${ls})`; P.style.transform = `translate(${cam.x + 1356 * cam.s}px,${cam.y + 530 * cam.s}px) scale(${cam.s})`;
   // keep the copy clear of the desk scene
   const room = cam.x + 730 * cam.s - parseFloat(getComputedStyle($('#sdCopy')).left) - 30; root.style.setProperty('--cw', Math.max(300, Math.min(500, room)) + 'px'); }

@@ -57,6 +57,7 @@ $('#view').addEventListener('pointerdown', e => { if (mode !== 'overview') retur
 addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x; if (Math.abs(dx) > 6) dragged = true;
   if (dragged) { cam.x = drag.cx + dx; clampCam(cam); applyCam(); ovX = (innerWidth / 2 - cam.x) / cam.s; } });
 addEventListener('pointerup', () => { drag = null; setTimeout(() => dragged = false, 0); });
+addEventListener('pointercancel', () => { drag = null; dragged = false; });
 function camTo(r, dur = 0, ease = 'power2.inOut', cb) { camTarget = r; const t = camFor(r); gsap.killTweensOf(cam);
   if (!dur) { Object.assign(cam, t); applyCam(); cb && cb(); return; }
   gsap.to(cam, { ...t, duration: dur, ease, onUpdate: applyCam, onComplete: cb }); }

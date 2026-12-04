@@ -122,3 +122,28 @@ h1,h2,h3{text-wrap:balance}p,.lbl{text-wrap:pretty}
 
 #soundBtn{display:none!important}
 .lbl::before{display:none!important}
+
+/* Keep the copy and the video choices in the visible stage on portrait screens. */
+@media (max-width:900px) and (max-aspect-ratio:1/1){
+  #page{overflow:hidden}
+  .wrap{min-height:100%;height:100%;display:flex;flex-direction:column;gap:clamp(8px,1.5vh,14px);padding:68px 20px 12px;justify-content:center}
+  .copy h1{font-size:clamp(26px,5.7vh,40px)}
+  .copy p{font-size:clamp(12px,2.25vh,15px);line-height:1.35}
+  .copy p+p{margin-top:7px}
+  .rule{margin:7px 0}
+  .media{width:min(100%,calc((100vh - 300px) * 1.78));min-width:0;align-self:center}
+  .lbl{font-size:10px;margin-bottom:5px}
+  .prev{margin-top:9px}
+  .thumbs{gap:8px}
+  .msg{padding:6px 10px;gap:8px}
+  .msg .ic{width:34px;height:34px}
+  .msg b{font-size:13px}.msg small{font-size:11px;margin-top:2px}
+  .nx{width:52px;right:calc(50% - 26px);top:12px;bottom:auto}
+}
+@media (max-height:400px) and (min-aspect-ratio:1/1){
+  #page{overflow:hidden}.wrap{height:100%;min-height:0;grid-template-columns:1fr 1fr;gap:20px;padding:12px 72px;align-items:center}
+  .copy h1{font-size:26px}.copy p{font-size:12px;line-height:1.3}.copy p+p{margin-top:5px}.rule{margin:6px 0}
+  .media{max-width:min(100%,calc((100vh - 50px)*1.12));justify-self:center}.lbl{font-size:9px;margin-bottom:4px}.prev{margin-top:7px}.thumbs{gap:7px}
+  .msg{padding:5px 8px;gap:6px}.msg .ic{width:30px;height:30px}.msg b{font-size:12px}.msg small{font-size:10px}
+  .nx{width:42px;right:10px;bottom:10px}.rbtn{width:42px;height:42px}#backBtn{top:10px;left:10px}
+}

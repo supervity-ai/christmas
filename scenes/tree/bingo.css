@@ -24,3 +24,31 @@
 .bgp .bgp-t.free{background:radial-gradient(circle at 50% 30%,#fff3c4,#f2c25a 70%,#d9a845);border-color:#b9852a;color:var(--red-dk);cursor:default;box-shadow:0 .5cqw 0 #a8761f;flex-direction:column;gap:.4cqw}.bgp-t.free:hover{transform:none}.bgp-t.free b{font:800 clamp(10px,2cqw,15px)/1 'Funnel Display',sans-serif;letter-spacing:.06em}.bgp-t.free svg{width:3.6cqw;height:3.6cqw}
 @media(max-aspect-ratio:1/1),(max-width:820px){.bgp{padding:8px;align-items:start}.bgp-modal{grid-template-columns:1fr;gap:18px;max-height:calc(100dvh - 20px);padding:29px 19px 23px;border-radius:22px;margin:auto 0}.bgp-modal::before{padding:9px}.bgp-copy{text-align:center}.bgp-copy h2{padding:0 40px;font-size:clamp(32px,9vw,54px)}.bgp-copy h2 span{display:inline}.bgp-copy p{font-size:clamp(15.5px,4.2vw,19px)}.bgp-copy p+p{font-size:clamp(14px,3.7vw,16.5px)}.bgp-acts{justify-content:center}.bgp-card{width:min(100%,640px);padding:2cqw;box-shadow:inset 0 0 0 1.5px #eadbc0}.bgp-grid,.bgp-letters{gap:1cqw}.bgp-l{width:9.4cqw;font-size:4.8cqw}.bgp-letters{margin-bottom:2cqw}.bgp .bgp-t{min-height:19cqw;padding:1.2cqw .5cqw;border-width:.25cqw;font-size:clamp(8.5px,2.7cqw,14.5px);line-height:1.16}.bgp-t .st{width:4.6cqw;height:4.6cqw}.bgp-t.free b{font-size:clamp(9.5px,2.75cqw,15px)}.bgp-t.free svg{width:5cqw;height:5cqw}.bgp .bgp-x{top:16px;right:16px;width:36px;height:36px}.bgp-mint{width:40px}.bgp-mint.m1{top:-12px;left:-12px}.bgp-mint.m2{bottom:-12px;right:-12px}}
 @media(prefers-reduced-motion:reduce){.bgp-mint,.bgp-t.win{animation:none!important}}
+/* Short phone screens: reduce chrome and board size instead of hiding rows. */
+@media (max-aspect-ratio:1/1) and (max-height:620px){
+  .bgp{place-items:center;padding:8px}
+  .bgp-modal{gap:7px;padding:20px 14px 14px}
+  .bgp-copy h2{font-size:24px;padding:0 34px}
+  .bgp-copy p{font-size:12px;line-height:1.2;margin-top:5px}
+  .bgp-copy p+p{font-size:11px;line-height:1.2;margin-top:3px}
+  .bgp-acts{margin-top:7px;gap:7px}
+  .bgp .bgp-act{font-size:12px;padding:7px 12px}
+  .bgp-act svg{width:14px;height:14px}
+  .bgp-card{width:min(100%,calc((100vh - 205px) * .86))}
+  .bgp .bgp-t{font-size:clamp(7px,2.5cqw,11px)}
+}
+@media (max-height:400px) and (min-aspect-ratio:1/1){
+ .bgp{padding:6px}.bgp-frame{width:min(700px,95vw)}
+ .bgp-modal{max-height:calc(100dvh - 12px);grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:14px 22px;overflow:auto}
+ .bgp-copy h2{font-size:25px}.bgp-copy p{font-size:12px;line-height:1.2;margin-top:6px}.bgp-copy p+p{font-size:11px;line-height:1.2}
+ .bgp-acts{margin-top:8px;gap:6px}.bgp .bgp-act{font-size:11px;padding:7px 10px}.bgp-act svg{width:13px;height:13px}
+ .bgp-card{width:min(100%,calc((100vh - 45px)*.9))}.bgp .bgp-t{font-size:clamp(6px,2cqw,10px);min-height:9cqw;padding:.5cqw}.bgp-l{width:7cqw}.bgp-letters{margin-bottom:1cqw}
+ .bgp .bgp-x{top:-2px;right:-2px;width:30px;height:30px}
+}
+
+/* The candy-cane frame belongs to the bingo card, not the glass popup. */
+.bgp-modal::before{display:none}
+.bgp-modal{box-shadow:0 30px 90px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.45),inset 0 1px 0 rgba(255,255,255,.75)}
+.bgp-mint{display:none}
+.bgp-card{border:9px solid transparent;background:linear-gradient(#fffbf2,#fffbf2) padding-box,url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAAo0lEQVR4nLXVuw2AMAxF0QerQAcd+28AHWV2CU2kKCgQf55dW+fKladz2aCZI92q/TlUv9ZdETDokF9g06UBsy4KePRxwKkPAn79L0DRPwMsvR8g6p0AV38H6HoTiNBrIEgvgTgdwJRzjtOh/Qda/Ui3ImDQIb/ApksDZl0U8OjjgFMfBPz6X4CifwZYej9A1DsBrv4O0PUmEKHXQJBeAnE6gAc0VWFWhgXmEAAAAABJRU5ErkJggg==") border-box;background-size:auto,32px 32px;box-shadow:0 16px 40px rgba(0,0,0,.25),0 0 0 1px rgba(141,25,31,.4)}
+@media(max-height:620px){.bgp-card{border-width:7px}}

@@ -92,10 +92,10 @@
   function close() {
     if (root.hidden || closing) return; closing = true;
     gsap.to($('.bgp-frame'),{opacity:0,y:20,scale:.96,duration:.25,ease:'power2.in'});
-    gsap.to($('.bgp-scrim'),{opacity:0,duration:.3,onComplete:()=>{root.hidden=true;closing=false;Snow.stop();if(lastFocus && lastFocus.isConnected)lastFocus.focus({preventScroll:true})}});
+    gsap.to($('.bgp-scrim'),{opacity:0,duration:.3,onComplete:()=>{root.hidden=true;closing=false;Snow.stop();if(lastFocus && lastFocus.isConnected)lastFocus.focus({preventScroll:true});window.dispatchEvent(new CustomEvent('sw:bingo-closed'))}});
   }
   $$('[data-bingo-close]').forEach(e => e.addEventListener('click',close));
-  // Both the single ornament card and the all-gifts list carry data-gift="bauble".
+  // The all-gifts Bingo link opens the same popup directly.
   document.addEventListener('click', e => {
     const a = e.target.closest('a[data-gift="bauble"]');
     if (a) {e.preventDefault();open(a)}
@@ -128,7 +128,15 @@
       title.style.cssText="font:800 5.4cqw/1 'Funnel Display',sans-serif;color:#8E1A1F;text-align:center;margin:1.4cqw 0 2.4cqw;letter-spacing:-.01em";
       card.insertBefore(title,card.firstChild);
     }});
-    return new Promise((resolve,reject)=>c.toBlob(blob=>blob?resolve(blob):reject(new Error('Could not create image')),'image/png'));
+    // html2canvas does not reliably render the card's layered border background.
+    // Paint the same candy stripes directly onto the shared/downloaded PNG.
+    const out=document.createElement('canvas'), w=c.width, h=c.height, edge=18;
+    out.width=w; out.height=h; const ctx=out.getContext('2d'); ctx.drawImage(c,0,0);
+    ctx.save(); ctx.beginPath(); ctx.rect(0,0,w,h); ctx.rect(edge,edge,w-2*edge,h-2*edge); ctx.clip('evenodd');
+    ctx.fillStyle='#fff'; ctx.fillRect(0,0,w,h); ctx.fillStyle='#cc232b';
+    for(let x=-h;x<w+h;x+=64){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+32,0);ctx.lineTo(x-h+32,h);ctx.lineTo(x-h,h);ctx.closePath();ctx.fill()}
+    ctx.restore();
+    return new Promise((resolve,reject)=>out.toBlob(blob=>blob?resolve(blob):reject(new Error('Could not create image')),'image/png'));
   }
   function save(blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='AI-Bingo-2026.png';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800)}
   async function action(share) {

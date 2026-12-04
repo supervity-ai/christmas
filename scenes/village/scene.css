@@ -7,7 +7,7 @@ h1,h2,h3,.dear{text-wrap:balance}p{text-wrap:pretty}
 .cta{white-space:nowrap}
 
 /* ============ STAGE (the illustrated world, 1877 x 1056 units) ============ */
-#view{position:fixed;inset:0;overflow:hidden;transition:filter 1.2s ease;touch-action:none}
+#view{position:fixed;inset:0;overflow:hidden;transition:filter 1.2s ease;touch-action:pan-y}
 #view.dim{filter:blur(2.5px) saturate(.9)}
 #stage{position:absolute;left:0;top:0;width:1877px;height:1056px;transform-origin:0 0}
 #stage>img.base{position:absolute;left:0;top:0;width:1877px;height:1056px;display:block;user-select:none;-webkit-user-drag:none}

@@ -1,5 +1,6 @@
 {
   "links": {
+    "home": "https://www.supervity.ai/",
     "bingo": "",
     "holidayList": "",
     "tokenGuide": "",
@@ -8,5 +9,10 @@
     "deskReport": "https://form.jotform.com/262874929096071",
     "checklist": "https://4172483.fs1.hubspotusercontent-na1.net/hubfs/4172483/AI%20Readiness%20Checklist%202027/AI%20Readiness%20Checklist%202027.pdf"
   },
-  "videos": { "main": "", "t1": "", "t2": "", "t3": "" }
+  "videos": {
+    "main": "",
+    "t1": "",
+    "t2": "",
+    "t3": ""
+  }
 }
