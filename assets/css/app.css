@@ -15,4 +15,7 @@
 #sw-embed .sw-form-link { color:#9b1d27; }
 
 /* Space reserved for the fixed Webflow navbar. */
-#sw-embed { padding-top: 12rem; }
+#sw-embed { padding-top: 8rem; }
+@media (max-width: 767px) {
+  #sw-embed { padding-top: 7rem; }
+}
