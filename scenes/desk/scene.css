@@ -1,0 +1,130 @@
+
+/* Scoped under .sd so the block can sit inside a Webflow page embed. */
+html,body{height:100%;margin:0;background:#1A0A07;overflow:hidden}
+.sd{--red:#C62A30;--red-dk:#8E1A1F;--gold:#D9A845;--gold-lt:#F4D27C;--ink:#2E2420;position:fixed;inset:0;overflow:hidden;font-family:'Geologica',sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+.sd *{box-sizing:border-box;margin:0;padding:0}
+.sd button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
+.sd h1{text-wrap:balance}.sd p{text-wrap:pretty}
+.sd-cta{white-space:nowrap}
+
+/* the clock-tower office (1671 x 941 units) */
+.sd-scene{position:absolute;inset:0;overflow:hidden;background:#1A0A07}
+.sd-stage{position:absolute;left:0;top:0;width:1671px;height:941px;transform-origin:0 0}
+.sd-stage img{position:absolute;display:block;pointer-events:none;-webkit-user-drag:none;user-select:none}
+.sd-bg{left:0;top:0;width:1671px;height:941px}
+.sd-fg{left:0;top:714px;width:1671px;height:227px}
+.sd-santa{position:absolute;left:0;top:0;width:1671px;height:941px;pointer-events:none}
+.sd-pose{position:absolute;bottom:181px;height:384px;opacity:0;transform-origin:50% 100%}
+.sd-pose svg{height:100%;width:auto;display:block;overflow:visible}
+.sd-pose.on{opacity:1}
+.sd-lamp{position:absolute;border-radius:50%;mix-blend-mode:screen;pointer-events:none;background:radial-gradient(closest-side,rgba(255,220,150,.75),rgba(255,180,90,.18) 55%,transparent)}
+.sd-steam{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.7),rgba(255,255,255,0) 70%);pointer-events:none}
+.sd-drop{position:absolute;width:9px;height:13px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:linear-gradient(180deg,#E8F6FF,#8CC8EE);pointer-events:none;opacity:0}
+.sd-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(26,8,5,.82) 0%,rgba(26,8,5,.6) 28%,rgba(26,8,5,0) 46%)}
+
+/* copy */
+.sd-copy{position:absolute;left:clamp(24px,5.5vw,100px);top:50%;transform:translateY(-50%);width:var(--cw,480px);z-index:20}
+.sd-copy h1{font:700 clamp(34px,3.5vw,58px)/1.04 'Funnel Display',sans-serif;letter-spacing:-.02em;color:#FFF8EE;text-shadow:0 4px 30px rgba(0,0,0,.45)}
+.sd-rule{display:flex;align-items:center;gap:10px;margin:20px 0 20px}
+.sd-rule span{width:64px;height:2px;background:linear-gradient(90deg,var(--gold),rgba(217,168,69,0))}
+.sd-rule svg{width:16px;height:16px}
+.sd-copy p{font:400 clamp(15px,1.15vw,18px)/1.6 'Geologica',sans-serif;color:#F1E2D2}
+.sd-copy p+p{margin-top:14px;color:#E2CFBC}
+.sd-copy .sd-cta{margin-top:28px}
+.sd-rv{opacity:0}
+/* CTA: same as the letter's button */
+.sd-cta{position:relative;display:inline-flex;align-items:center;gap:12px;padding:15px 26px 15px 18px;border-radius:999px;overflow:hidden;text-decoration:none;
+  background:linear-gradient(180deg,#E8434A 0%,#C62A30 55%,#A91E25 100%);color:#fff;font:600 18px/1.2 'Funnel Display',sans-serif;letter-spacing:.2px;
+  border:2px solid var(--gold-lt);box-shadow:0 5px 0 #7B141A,0 0 0 0 rgba(255,214,120,.7),0 12px 30px rgba(198,42,48,.45);animation:sdGlow 1.9s ease-in-out infinite;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.sd-cta::after{content:"";position:absolute;top:-20%;bottom:-20%;width:38%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);animation:sdSweep 2.8s ease-in-out infinite}
+.sd-cta:hover{transform:translateY(-3px) scale(1.04)}
+.sd-cta .ic{flex:none;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF1C2,#F2C25A 60%,#C9922C);display:grid;place-items:center;box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.sd-cta .ic svg{width:16px;height:16px}
+.sd-cta .ar{flex:none;width:18px;height:18px;animation:sdNudge 1.2s ease-in-out infinite}
+.sd-cta.big{animation:sdGlowBig 1.2s ease-in-out infinite}
+@keyframes sdGlow{0%,100%{box-shadow:0 5px 0 #7B141A,0 0 0 0 rgba(255,214,120,.65),0 12px 30px rgba(198,42,48,.45)}50%{box-shadow:0 5px 0 #7B141A,0 0 0 12px rgba(255,214,120,0),0 12px 44px rgba(255,190,90,.7)}}
+@keyframes sdGlowBig{0%,100%{box-shadow:0 5px 0 #7B141A,0 0 0 0 rgba(255,214,120,.8),0 12px 30px rgba(198,42,48,.45)}50%{box-shadow:0 5px 0 #7B141A,0 0 0 20px rgba(255,214,120,0),0 12px 60px rgba(255,190,90,.9)}}
+@keyframes sdSweep{0%,35%{left:-60%}75%,100%{left:130%}}
+@keyframes sdNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+
+/* Santa's to-do list on a clipboard */
+.sd-list{position:absolute;left:0;top:0;width:290px;height:252px;transform-origin:0 0;z-index:10}
+.sd-list::after{content:"";position:absolute;left:10px;right:10px;bottom:-8px;height:16px;border-radius:50%;background:radial-gradient(closest-side,rgba(40,10,4,.55),transparent);z-index:-1}
+.sd-list .board{position:absolute;inset:0;border-radius:14px;background:linear-gradient(180deg,#9A6434,#7A4A24);box-shadow:0 14px 26px rgba(30,8,4,.5),inset 0 0 0 2px rgba(255,220,170,.2)}
+.sd-list .clip{position:absolute;left:50%;top:-12px;width:96px;height:28px;margin-left:-48px;border-radius:8px;background:linear-gradient(180deg,#F1F3F8,#AEB6C8);box-shadow:0 3px 6px rgba(0,0,0,.35);z-index:2}
+.sd-list .clip::after{content:"";position:absolute;left:50%;top:7px;width:30px;height:9px;margin-left:-15px;border-radius:5px;background:#7E879C}
+.sd-list .paper{position:absolute;left:12px;right:12px;top:12px;bottom:12px;border-radius:6px;background:#FFFDF6;padding:24px 14px 8px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.05)}
+.sd .sd-task{display:flex;align-items:center;gap:11px;width:100%;height:39px;padding:0 6px;border-radius:8px;text-align:left;color:var(--ink);font:500 15px/1.2 'Geologica',sans-serif;white-space:nowrap;transition:background .2s}
+.sd-task:hover{background:#FBEFE0}
+.sd-task .bx{position:relative;flex:none;width:22px;height:22px;border-radius:6px;border:2px solid #A33A2E;background:#fff}
+.sd-task .bx svg{position:absolute;left:-3px;top:-6px;width:30px;height:30px;overflow:visible}
+.sd-task .bx path{fill:none;stroke:var(--red);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40}
+.sd-task .lb{position:relative;overflow:hidden;text-overflow:ellipsis}
+.sd-task .lb::after{content:"";position:absolute;left:0;top:52%;height:2px;width:0;background:#A33A2E;transition:width .4s ease}
+.sd-task.done{pointer-events:none}
+.sd-task.done .lb{color:#9C8E86}
+.sd-task.done .lb::after{width:100%}
+.sd-task.hint .bx{animation:sdHint 1.4s ease-out infinite}
+@keyframes sdHint{0%{box-shadow:0 0 0 0 rgba(198,42,48,.55)}100%{box-shadow:0 0 0 12px rgba(198,42,48,0)}}
+
+/* the AI Employee laptop */
+.sd-lap{position:absolute;left:0;top:0;width:300px;height:226px;transform-origin:0 0;z-index:10}
+.sd-lap .lid{position:absolute;left:14px;right:14px;top:0;height:190px;border-radius:14px 14px 4px 4px;background:linear-gradient(180deg,#3A4058,#232839);padding:9px;box-shadow:0 16px 26px rgba(20,6,4,.45)}
+.sd-lap .scr{position:relative;width:100%;height:100%;border-radius:7px;overflow:hidden;background:radial-gradient(120% 90% at 20% 0%,#24306E 0%,#111A46 55%,#0B1033 100%)}
+.sd-lap .hd{display:flex;align-items:center;gap:9px;padding:10px 11px 8px;border-bottom:1px solid rgba(255,255,255,.08)}
+.sd-lap .av{position:relative;flex:none;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#B9C8FF,#5567E5 60%,#3A44B8);display:grid;place-items:center}
+.sd-lap .av svg{width:14px;height:14px}
+.sd-lap .av::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(138,162,223,.6);animation:sdPing 1.8s ease-out infinite;opacity:0}
+.sd-lap.busy .av::after{opacity:1}
+@keyframes sdPing{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+.sd-lap .nm{font:600 14px 'Funnel Display',sans-serif;color:#fff;letter-spacing:.01em}
+.sd-lap .st{margin-left:auto;width:9px;height:9px;border-radius:50%;background:#6B7394;flex:none;transition:background .3s}
+.sd-lap.busy .st{background:#61C38A;box-shadow:0 0 8px #61C38A}
+.sd-lap .q{padding:5px 9px 0;display:flex;flex-direction:column;gap:4px}
+.sd-q{display:flex;align-items:center;gap:7px;height:22px;padding:0 7px;border-radius:6px;background:rgba(255,255,255,.06);font:500 10.5px 'Geologica',sans-serif;color:#DDE4FF;white-space:nowrap;overflow:hidden}
+.sd-q .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.sd-q .s{flex:none;font:600 9.5px 'Geologica',sans-serif;letter-spacing:.04em;color:#8AA2DF;min-width:48px;text-align:right}
+.sd-q .bar{position:absolute;left:0;bottom:0;height:2px;width:0;background:linear-gradient(90deg,#61C38A,#8AA2DF)}
+.sd-q{position:relative}
+.sd-q.work{background:rgba(97,195,138,.12)}
+.sd-q.work .s{color:#9DE5B9}
+.sd-q.ok .s{color:#61C38A}
+.sd-q .ck{flex:none;width:12px;height:12px}
+.sd-lap .base{position:absolute;left:0;right:0;bottom:12px;height:18px;border-radius:3px 3px 12px 12px;background:linear-gradient(180deg,#E3E8F2,#A8B1C6);box-shadow:0 10px 18px rgba(20,6,4,.45)}
+.sd-lap .base::before{content:"";position:absolute;left:50%;top:0;width:60px;height:5px;margin-left:-30px;border-radius:0 0 6px 6px;background:#8E98B3}
+.sd-lap::after{content:"";position:absolute;left:6px;right:6px;bottom:4px;height:12px;border-radius:50%;background:radial-gradient(closest-side,rgba(40,10,4,.6),transparent)}
+.sd-lap .glow{position:absolute;left:-30px;right:-30px;top:-20px;bottom:10px;border-radius:30px;background:radial-gradient(closest-side,rgba(120,150,255,.35),transparent);opacity:0;pointer-events:none}
+.sd-chip{position:fixed;z-index:60;padding:7px 12px;border-radius:8px;background:#FFFDF6;color:var(--ink);font:500 14px 'Geologica',sans-serif;white-space:nowrap;box-shadow:0 10px 20px rgba(0,0,0,.35);pointer-events:none}
+
+/* round buttons, Santa Tracker style */
+.sd .sd-rbtn{position:absolute;z-index:70;width:58px;height:58px;border-radius:50%;background:#fff;display:grid;place-items:center;text-decoration:none;box-shadow:0 4px 0 rgba(14,27,77,.22),0 10px 24px rgba(0,0,0,.3);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.sd .sd-rbtn:hover{transform:translateY(-3px) scale(1.07)}
+.sd .sd-rbtn svg{width:26px;height:26px;stroke:var(--red);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.sd-back{top:22px;left:22px}.sd-sound{top:22px;right:22px}
+.sd-fx{position:absolute;inset:0;z-index:65;pointer-events:none}
+.sd-fade{position:absolute;inset:0;z-index:80;background:#1A0A07;pointer-events:none}
+.sd .nx{position:absolute;right:clamp(18px,2.6vw,40px);bottom:clamp(18px,3.4vh,40px);z-index:70;width:clamp(72px,6vw,92px);aspect-ratio:1;display:block;filter:drop-shadow(0 10px 18px rgba(0,0,0,.4));opacity:0;visibility:hidden;transform:scale(.6);transition:opacity .5s ease,transform .6s cubic-bezier(.3,1.6,.5,1),visibility 0s .6s;-webkit-tap-highlight-color:transparent}
+.nx svg{width:100%;height:100%;display:block;overflow:visible}
+.nx::before{content:"";position:absolute;inset:6%;border-radius:50%;box-shadow:0 0 0 0 rgba(255,214,120,.6);animation:nxRing 2.2s ease-out infinite}
+.nx.show{opacity:1;visibility:visible;transform:scale(1);transition:opacity .5s ease,transform .6s cubic-bezier(.3,1.6,.5,1);animation:nxNudge 3.2s ease-in-out 1s infinite}
+.nx.show:hover{animation:none;transform:scale(1.08)}
+.nx .nx-ar{animation:nxAr 1.2s ease-in-out infinite}
+@keyframes nxNudge{0%,70%,100%{transform:translateX(0)}78%{transform:translateX(8px)}86%{transform:translateX(-2px)}92%{transform:translateX(5px)}}
+@keyframes nxRing{0%{box-shadow:0 0 0 0 rgba(255,214,120,.55)}100%{box-shadow:0 0 0 18px rgba(255,214,120,0)}}
+@keyframes nxAr{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
+
+
+/* phones + tablet portrait: copy first, then the desk scene below it */
+@media (max-aspect-ratio:1/1){
+  .sd{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+  .sd-copy{position:relative;left:auto;top:auto;transform:none;width:auto;padding:92px 24px 26px;text-align:left}
+  .sd-copy h1{font-size:clamp(30px,8vw,48px)}
+  .sd-scene{position:relative;inset:auto;height:100svh;min-height:560px}
+  .sd-shade{background:linear-gradient(180deg,rgba(26,8,5,.85) 0%,rgba(26,8,5,0) 22%)}
+  .sd .sd-rbtn{position:fixed;width:48px;height:48px}.sd .sd-rbtn svg{width:22px;height:22px}
+  .sd-back{top:16px;left:16px}.sd-sound{top:16px;right:16px}
+  .sd .nx{position:fixed;width:62px;right:16px;bottom:16px}
+  .sd-fx,.sd-fade{position:fixed}
+}
+
+#sdSoundBtn{display:none!important}

@@ -1,0 +1,59 @@
+
+<div id="view">
+  <div id="stage">
+    <img class="bg" alt="Santa's office at the North Pole" src="santas-calling-room.webp">
+    <div id="win"><canvas id="winSnow"></canvas></div>
+    <div id="aur"></div>
+    <div id="beam"></div>
+    <div id="lampGlow"></div>
+    <div id="lights" class="abs"></div>
+    <div id="motes" class="abs"></div>
+    <div id="steam" class="abs"></div>
+    <div id="phone" role="button" aria-label="Answer Santa's phone"><div id="rings"></div><img alt="Ringing telephone" src="telephone.webp"></div>
+  </div>
+</div>
+<div id="scrim"></div>
+<div id="fadeIn"></div>
+
+<main id="page">
+  <div class="wrap">
+    <section class="copy">
+      <h1 class="rv">Santa's Calling</h1>
+      <div class="rule rv"><span></span><svg viewBox="0 0 24 24"><path d="M12 1l2.6 7.4L22 11l-7.4 2.6L12 21l-2.6-7.4L2 11l7.4-2.6z" fill="#D9A845"/></svg></div>
+      <p class="rv">We've spent all year talking to AI. Apparently, we've forgotten how to talk to Santa.</p>
+      <p class="rv">From Christmas wishes that need regenerating to rather questionable business proposals, Santa's having quite a December.</p>
+    </section>
+    <section class="media">
+      <div class="lbl rv">Featured exclusive Christmas video</div>
+      <div class="screen main rv" data-poster="main">
+        <div class="poster"></div>
+        <button class="msg" id="msgBtn" aria-label="Play: Santa Has a Message for You">
+          <span class="ic"><img id="phoneIcon" alt="" src="telephone.webp"><span class="play"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="#C62A30"/></svg></span></span>
+          <span><b>Santa Has a Message for You</b><small>A little something from the North Pole, just for you.</small></span>
+        </button>
+      </div>
+      <div class="prev">
+        <div class="lbl rv">Previously at the North Pole</div>
+        <div class="thumbs">
+          <button class="screen t1 rv" aria-label="Play video 1"><div class="poster"></div><span class="pl"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="#C62A30"/></svg></span></button>
+          <button class="screen t2 rv" aria-label="Play video 2"><div class="poster"></div><span class="pl"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="#C62A30"/></svg></span></button>
+          <button class="screen t3 rv" aria-label="Play video 3"><div class="poster"></div><span class="pl"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="#C62A30"/></svg></span></button>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div id="player" role="dialog" aria-modal="true"><div class="box"><video id="vid" playsinline controls></video></div><button class="rbtn x" id="closeBtn" aria-label="Close video"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<a class="rbtn" id="backBtn" href="#" aria-label="Back to Santa's World"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+<a class="nx" style="position:fixed" id="nx" href="#" aria-label="Next section">
+  <svg viewBox="0 0 100 100"><defs><radialGradient id="nxR" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#F0544F"/><stop offset=".65" stop-color="#C8262D"/><stop offset="1" stop-color="#8E141A"/></radialGradient>
+    <linearGradient id="nxG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF0B8"/><stop offset=".5" stop-color="#F2C25A"/><stop offset="1" stop-color="#C9922C"/></linearGradient></defs>
+    <circle cx="50" cy="54" r="40" fill="url(#nxR)" stroke="#F4D27C" stroke-width="2"/>
+    <path d="M44 15 H56 V93 H44Z" fill="url(#nxG)" opacity=".95"/><path d="M10 48 H90 V60 H10Z" fill="url(#nxG)" opacity=".95"/>
+    <circle cx="50" cy="54" r="19" fill="#FFF8EA" stroke="#F4D27C" stroke-width="2"/>
+    <g class="nx-ar"><path d="M40 54 H59 M52 46 L60 54 L52 62" fill="none" stroke="#C8262D" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </svg></a>
+
+<button class="rbtn" id="soundBtn" aria-label="Sound on"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></button>
+

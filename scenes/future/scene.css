@@ -1,0 +1,80 @@
+
+/* Scoped under .cf so the block can sit inside a Webflow embed (iframe or full-height section). */
+html,body{height:100%;margin:0;background:#1E0A08;overflow:hidden}
+.cf{--red:#C62A30;--red-dk:#8E1A1F;--gold:#D9A845;--gold-lt:#F4D27C;--ink:#3B2620;position:fixed;inset:0;overflow:hidden;font-family:'Geologica',sans-serif;color:#fff;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none}
+.cf *{box-sizing:border-box;margin:0;padding:0}
+.cf button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
+.cf h1{text-wrap:balance}.cf p{text-wrap:pretty}
+
+/* the observatory room (1875 x 839 units) */
+.cf-view{position:absolute;inset:0;overflow:hidden}
+.cf-stage{position:absolute;left:0;top:0;width:1875px;height:839px;transform-origin:0 0}
+.cf-stage>img{position:absolute;inset:0;width:1875px;height:839px;display:block;pointer-events:none;-webkit-user-drag:none}
+.cf-live{position:absolute;inset:0;width:1875px;height:839px;overflow:visible;pointer-events:none}
+.cf-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(24,8,6,.8) 0%,rgba(24,8,6,.52) 30%,rgba(24,8,6,0) 50%)}
+
+/* the snow globe (glass sphere on its red base, 810 x 923 units) */
+.cf-globe{position:absolute;left:0;top:0;z-index:10;width:var(--gw,330px);aspect-ratio:810/923;cursor:pointer;transform-origin:50% 96%;-webkit-tap-highlight-color:transparent}
+.cf-globe>img,.cf-globe>canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.cf-globe .shadow{position:absolute;left:6%;right:6%;bottom:-2.5%;height:6%;border-radius:50%;background:radial-gradient(closest-side,rgba(20,4,2,.6),transparent);pointer-events:none}
+.cf-globe .halo{position:absolute;left:4%;right:4%;top:2%;height:84%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,226,160,.42),rgba(255,200,120,0));opacity:0;pointer-events:none}
+
+/* copy */
+.cf-copy{position:absolute;z-index:12;left:clamp(24px,5.2vw,96px);top:50%;transform:translateY(-50%);width:min(470px,35vw)}
+.cf-copy h1{font:700 clamp(30px,min(3.6vw,7.6vh),56px)/1.06 'Funnel Display',sans-serif;letter-spacing:-.02em;color:#FFF8EE;text-shadow:0 4px 30px rgba(0,0,0,.45)}
+.cf-copy p{margin-top:clamp(12px,2.2vh,18px);font:400 clamp(15px,min(1.15vw,2.5vh),18px)/1.6 'Geologica',sans-serif;color:#F1E2D2}
+.cf-copy p.ask{margin-top:10px;font-family:'Funnel Display',sans-serif;font-weight:600;color:var(--gold-lt)}
+.cf-copy .cf-cta{margin-top:clamp(18px,3.4vh,28px)}
+.cf-rv{opacity:0}
+/* CTA: same as the letter's button */
+.cf-cta{position:relative;z-index:13;display:inline-flex;align-items:center;gap:12px;padding:15px 26px 15px 16px;border-radius:999px;overflow:hidden;white-space:nowrap;
+  background:linear-gradient(180deg,#E8434A 0%,#C62A30 55%,#A91E25 100%);color:#fff;font:600 18px/1.2 'Funnel Display',sans-serif;letter-spacing:.2px;
+  border:2px solid var(--gold-lt);box-shadow:0 5px 0 #7B141A,0 0 0 0 rgba(255,214,120,.7),0 12px 30px rgba(198,42,48,.45);animation:cfGlow 1.9s ease-in-out infinite;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.cf .cf-cta{color:#fff;background:linear-gradient(180deg,#E8434A 0%,#C62A30 55%,#A91E25 100%)}
+.cf-cta::after{content:"";position:absolute;top:-20%;bottom:-20%;width:38%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);animation:cfSweep 2.8s ease-in-out infinite}
+.cf-cta:hover{transform:translateY(-3px) scale(1.04)}
+.cf-cta .ic{flex:none;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF1C2,#F2C25A 60%,#C9922C);display:grid;place-items:center;box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.cf-cta .ic svg{width:16px;height:16px}
+.cf-cta .ar{flex:none;width:18px;height:18px;animation:cfNudge 1.2s ease-in-out infinite}
+.cf-cta.pb{position:absolute;margin:0}
+@keyframes cfGlow{0%,100%{box-shadow:0 5px 0 #7B141A,0 0 0 0 rgba(255,214,120,.65),0 12px 30px rgba(198,42,48,.45)}50%{box-shadow:0 5px 0 #7B141A,0 0 0 12px rgba(255,214,120,0),0 12px 44px rgba(255,190,90,.7)}}
+@keyframes cfSweep{0%,35%{left:-60%}75%,100%{left:130%}}
+@keyframes cfNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+
+/* the fortune: a parchment scroll whose two rolls open sideways */
+.cf-scrim{position:absolute;inset:0;z-index:40;background:rgba(14,4,2,.6);opacity:0;visibility:hidden}
+.cf-scroll{position:absolute;left:0;top:0;z-index:45;display:flex;align-items:stretch;justify-content:center;visibility:hidden;filter:drop-shadow(0 22px 34px rgba(0,0,0,.5))}
+.cf-sl{flex:none;background-size:100% 100%;background-repeat:no-repeat;position:relative;z-index:2}
+.cf-sl.l{background-image:url(../../assets/media/future/scroll-left-roll.webp)}
+.cf-sl.r{background-image:url(../../assets/media/future/scroll-right-roll.webp)}
+.cf-sm{flex:none;position:relative;overflow:hidden;width:0}
+.cf-smi{position:absolute;top:0;left:50%;height:100%;transform:translateX(-50%);background:url(../../assets/media/future/scroll-parchment.webp) 0 0/100% 100% no-repeat;display:flex;align-items:center;justify-content:center}
+.cf-inner{padding:0 7% 0 17%;text-align:center;color:var(--ink);width:100%}
+.cf-ico{width:var(--ic,46px);height:var(--ic,46px);margin:0 auto 6px}
+.cf-ico svg{width:100%;height:100%;overflow:visible}
+.cf-inner .k{font:600 12px 'Geologica',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red)}
+.cf-inner .ft{margin-top:8px;font:700 var(--fs,23px)/1.28 'Funnel Display',sans-serif;color:var(--red-dk);letter-spacing:-.01em;text-wrap:balance}
+.cf .cf-x{position:absolute;right:-6px;top:-14px;z-index:3;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.cf-x svg{width:13px;height:13px;stroke:#8E1A1F;stroke-width:2.6;fill:none;stroke-linecap:round}
+
+/* round buttons, Santa Tracker style */
+.cf .cf-rbtn{position:absolute;z-index:70;width:58px;height:58px;border-radius:50%;background:#fff;display:grid;place-items:center;text-decoration:none;box-shadow:0 4px 0 rgba(14,27,77,.22),0 10px 24px rgba(0,0,0,.3);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.cf .cf-rbtn:hover{transform:translateY(-3px) scale(1.07)}
+.cf .cf-rbtn svg{width:26px;height:26px;stroke:var(--red);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.cf-back{top:22px;left:22px}.cf-sound{top:22px;right:22px}
+.cf-fx{position:absolute;inset:0;z-index:60;pointer-events:none}
+.cf-fade{position:absolute;inset:0;z-index:80;background:#1E0A08;pointer-events:none}
+
+/* tablets held upright and phones: words, then the globe, then the button under it */
+@media (max-aspect-ratio:1/1){
+  .cf-shade{background:linear-gradient(180deg,rgba(24,8,6,.88) 0%,rgba(24,8,6,.6) 34%,rgba(24,8,6,0) 52%)}
+  .cf-copy{left:50%;top:clamp(74px,10vh,110px);transform:translateX(-50%);width:min(560px,88vw);text-align:center}
+  .cf-copy h1{font-size:clamp(27px,7.4vw,46px)}
+  .cf-copy p{font-size:clamp(14.5px,3.8vw,17px);margin-top:10px}
+  .cf-cta{font-size:16px;padding:13px 22px 13px 13px}
+  .cf .cf-rbtn{width:48px;height:48px}.cf .cf-rbtn svg{width:22px;height:22px}
+  .cf-back{top:16px;left:16px}.cf-sound{top:16px;right:16px}
+}
+
+#cfSoundBtn{display:none!important}
+.cf .cf-x{opacity:0;pointer-events:none;right:8px;top:8px;transition:opacity .2s ease}.cf-scroll.sw-unrolled .cf-x{opacity:1;pointer-events:auto}.cf-sl.l{margin-right:-2px}.cf-sl.r{margin-left:-2px}

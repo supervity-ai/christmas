@@ -1,0 +1,151 @@
+/* Santa's World: scene loader and navigation. Content lives under /scenes/. */
+(function () {
+  'use strict';
+  const root = document.getElementById('sw-embed');
+  const script = document.currentScript;
+  if (!root || !script || root.dataset.initialized) return;
+  root.dataset.initialized = 'true';
+  // app.js is at assets/js/app.js; the repo root is two directories up.
+  const base = new URL('../../', script.src).href;
+  const css = document.createElement('link');
+  css.rel = 'stylesheet'; css.href = base + 'assets/css/app.css';
+  document.head.appendChild(css);
+  root.innerHTML = `
+    <div class="sw-stage">
+      <p class="sw-status" role="status">Loading Santa's World…</p>
+      <iframe class="sw-main" title="Santa's World interactive experience" hidden sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" allow="autoplay"></iframe>
+      <iframe class="sw-tree" title="Decorate Santa's Christmas tree" hidden sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" allow="autoplay"></iframe>
+      <iframe class="sw-prediction" title="Christmas future prediction" hidden sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" allow="autoplay"></iframe>
+    </div>
+    <dialog class="sw-dialog" aria-labelledby="sw-form-title">
+      <div class="sw-dialog-header"><strong id="sw-form-title">AI Employee Opportunity Assessment</strong><button type="button" class="sw-dialog-close" aria-label="Close assessment">×</button></div>
+      <iframe class="sw-form" title="AI Employee Opportunity Assessment" loading="lazy"></iframe>
+      <p class="sw-form-fallback">Form not loading? <a class="sw-form-link" target="_blank" rel="noopener noreferrer">Open it in a new tab</a>.</p>
+    </dialog>`;
+  const main = root.querySelector('.sw-main');
+  const tree = root.querySelector('.sw-tree');
+  const prediction = root.querySelector('.sw-prediction');
+  const status = root.querySelector('.sw-status');
+  const dialog = root.querySelector('.sw-dialog');
+  const formFrame = root.querySelector('.sw-form');
+  const formLink = root.querySelector('.sw-form-link');
+  const closeButton = root.querySelector('.sw-dialog-close');
+  const names = ['village', 'calling', 'tree', 'desk', 'delivery', 'future'];
+  const order = { calling:'tree', tree:'desk', desk:'delivery', delivery:'future' };
+  const rootSelectors = {village:'#view', calling:'#stage', tree:'#dt', desk:'#sd', delivery:'#sp', future:'#cf'};
+  let config, current = '', request = 0, treeReady = false, futureReady = false, previousFocus = null;
+  const templateCache = new Map();
+
+  function openReport(trigger) {
+    if (!config.links.deskReport || dialog.open) return;
+    previousFocus = trigger;
+    formLink.href = config.links.deskReport;
+    formFrame.src = config.links.deskReport;
+    dialog.showModal(); closeButton.focus();
+  }
+  closeButton.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+  dialog.addEventListener('close', () => {
+    formFrame.removeAttribute('src');
+    if (previousFocus && previousFocus.isConnected) previousFocus.focus();
+    previousFocus = null;
+  });
+  function getText(url) {
+    if (!templateCache.has(url)) {
+      templateCache.set(url, fetch(url).then(r => {
+        if (!r.ok) throw new Error('Could not load ' + url + ' (HTTP ' + r.status + ')');
+        return r.text();
+      }).catch(e => { templateCache.delete(url); throw e; }));
+    }
+    return templateCache.get(url);
+  }
+  function sceneMarkup(name, markup, returning) {
+    const scene = base + 'scenes/' + name + '/';
+    const media = base + 'assets/media/' + name + '/';
+    const boot = JSON.stringify({ config, media, returning }).replace(/</g, '\\u003c');
+    const fontBase = 'https://cdn.jsdelivr.net/npm/@fontsource/';
+    // Inline boot values only; CSS and JS remain in their dedicated hosted files.
+    return '<base href="' + media + '">' +
+      '<link rel="stylesheet" href="' + fontBase + 'funnel-display@5.2.8/400.css">' +
+      '<link rel="stylesheet" href="' + fontBase + 'funnel-display@5.2.8/700.css">' +
+      '<link rel="stylesheet" href="' + fontBase + 'geologica@5.2.8/400.css">' +
+      '<link rel="stylesheet" href="' + fontBase + 'geologica@5.2.8/600.css">' +
+      '<link rel="stylesheet" href="' + scene + 'scene.css">' +
+      '<scr'+'ipt>const SW_BOOT=' + boot + ';window.SW_CONFIG=SW_BOOT.config;window.SW_MEDIA=SW_BOOT.media;window.SW_RETURN_TO_VILLAGE=SW_BOOT.returning;</scr'+'ipt>' +
+      '<scr'+'ipt src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></scr'+'ipt>' +
+      markup + '<scr'+'ipt src="' + scene + 'scene.js"></scr'+'ipt>';
+  }
+  function bindFrame(frame, name) {
+    const doc = frame.contentDocument;
+    if (!doc || !doc.querySelector(rootSelectors[name])) throw new Error('Scene did not initialize: ' + name);
+    if (name === 'desk' && config.links.deskReport) doc.querySelector('#sdCta').href = config.links.deskReport;
+    if (name === 'delivery' && config.links.checklist) doc.querySelector('#spCta').href = config.links.checklist;
+    let pointerStart = null, wasDrag = false;
+    if (name === 'village') {
+      doc.addEventListener('pointerdown', e => { pointerStart = {x:e.clientX,y:e.clientY}; wasDrag = false; }, true);
+      doc.addEventListener('pointermove', e => { if (pointerStart && Math.hypot(e.clientX-pointerStart.x,e.clientY-pointerStart.y)>8) wasDrag=true; }, true);
+      doc.addEventListener('pointerup', () => { pointerStart=null; }, true);
+    }
+    doc.addEventListener('click', e => {
+      const element = e.target.closest('a, button, [data-id], #call');
+      if (!element) return;
+      if (name === 'desk' && element.closest('#sdCta') && config.links.deskReport) { e.preventDefault(); openReport(element.closest('#sdCta')); return; }
+      if (name === 'future' && element.closest('.cf-back')) { e.preventDefault(); show('tree'); return; }
+      if (order[name] && element.closest('#nx')) { e.preventDefault(); show(order[name]); return; }
+      if (name !== 'village' && name !== 'future' && element.matches('#backBtn, .sd-back, .sp-back, .dt-back')) { e.preventDefault(); show('village'); return; }
+      if (name === 'village') {
+        if (element.id === 'call') { setTimeout(() => { if (current === 'village') show('calling'); }, 1500); return; }
+        const place = element.closest('[data-id]');
+        if (place && (!wasDrag || e.detail === 0) && doc.defaultView.__dbg && doc.defaultView.__dbg.mode === 'overview') {
+          const target = { calling:'calling', tree:'tree', desk:'desk', delivery:'delivery', future:'future' }[place.dataset.id];
+          if (target) setTimeout(() => { if (current === 'village') show(target); }, 1800);
+        }
+      }
+      const anchor = element.closest('a');
+      if (anchor && anchor.getAttribute('href') === '#') e.preventDefault();
+    }, true);
+  }
+  async function load(frame, name, returning) {
+    const markup = await getText(base + 'scenes/' + name + '/markup.html');
+    await new Promise((resolve, reject) => {
+      frame.onload = () => {
+        try { bindFrame(frame, name); resolve(); } catch (e) { reject(e); }
+      };
+      frame.srcdoc = sceneMarkup(name, markup, returning);
+    });
+  }
+  async function show(name) {
+    if (!names.includes(name)) return;
+    const token = ++request;
+    const returning = name === 'village' && current !== '';
+    current = name;
+    main.hidden = true; tree.hidden = true; prediction.hidden = true;
+    status.textContent = 'Loading Santa’s World…';
+    try {
+      if (name === 'tree' || name === 'future') {
+        if (!treeReady) { await load(tree, 'tree', false); treeReady = true; }
+        if (token !== request) return;
+        tree.hidden = false;
+        if (name === 'future') {
+          if (!futureReady) { await load(prediction, 'future', false); futureReady = true; }
+          if (token !== request) return;
+          prediction.hidden = false;
+        }
+      } else {
+        await load(main, name, returning);
+        if (token !== request) return;
+        main.hidden = false;
+      }
+    } catch (e) {
+      if (token === request) status.textContent = 'Unable to load this section. Check your connection and reload the page.';
+      console.error('Santa’s World:', e);
+    }
+  }
+  fetch(base + 'assets/js/config.json').then(r => {
+    if (!r.ok) throw new Error('Could not load config.json (HTTP ' + r.status + ')');
+    return r.json();
+  }).then(data => { config = data; return show('village'); }).catch(e => {
+    status.textContent = 'Unable to load Santa’s World. Check your connection and reload the page.';
+    console.error('Santa’s World:', e);
+  });
+})();
