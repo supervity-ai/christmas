@@ -5,6 +5,9 @@
   const script = document.currentScript;
   if (!root || !script || root.dataset.initialized) return;
   root.dataset.initialized = 'true';
+  // This campaign is a standalone full-screen page.
+  document.documentElement.classList.add('sw-fullscreen-page');
+  document.body.classList.add('sw-fullscreen-page');
   // app.js is at assets/js/app.js; the repo root is two directories up.
   const base = new URL('../../', script.src).href;
   const css = document.createElement('link');
@@ -12,7 +15,7 @@
   document.head.appendChild(css);
   root.innerHTML = `
     <div class="sw-stage">
-      <a class="sw-home" href="https://www.supervity.ai/" aria-label="Go to Supervity homepage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v9.5h13V10M9.5 19.5V14h5v5.5"/></svg><span>Home</span></a>
+      <a class="sw-home" href="https://www.supervity.ai/" aria-label="Go to Supervity homepage"><img src="${base}assets/media/shared/supervity-icon-black.png" alt="" aria-hidden="true"><span>Home</span></a>
       <p class="sw-status" role="status">Loading Santa's World…</p>
       <iframe class="sw-main" title="Santa's World interactive experience" hidden sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" allow="autoplay"></iframe>
       <iframe class="sw-tree" title="Decorate Santa's Christmas tree" hidden sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-downloads" allow="autoplay"></iframe>
@@ -107,7 +110,7 @@
       const element = e.target.closest('a, button, [data-id], #call');
       if (!element) return;
       if (name === 'desk' && element.closest('#sdCta') && config.links.deskReport) { e.preventDefault(); openReport(element.closest('#sdCta')); return; }
-      if (name === 'future' && element.closest('.cf-back')) { e.preventDefault(); show('tree'); return; }
+      if (name === 'future' && element.closest('.cf-back')) { e.preventDefault(); show('village'); return; }
       if (order[name] && element.closest('#nx')) { e.preventDefault(); show(order[name]); return; }
       if (name !== 'village' && name !== 'future' && element.matches('#backBtn, .sd-back, .sp-back, .dt-back')) { e.preventDefault(); show('village'); return; }
       if (name === 'village') {
@@ -137,6 +140,7 @@
     const token = ++request;
     const returning = name === 'village' && current !== '';
     current = name;
+    root.classList.toggle('sw-is-village', name === 'village');
     home.hidden = false;
     if (name === 'tree' && treeReady) {
       const doc = tree.contentDocument;

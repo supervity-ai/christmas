@@ -175,3 +175,14 @@ html,body{height:100%;margin:0;background:#0B1645;overflow:hidden}
  #dtRows{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:12px}
  .dt-row:last-child{grid-column:auto;justify-content:flex-start;margin:0;max-width:none}
 }
+
+/* Keep the decorative border continuous behind the hanging ornament. */
+.dt-card .hole{display:none}
+@media (max-width:759px) and (max-aspect-ratio:1/1){
+  .dt-note{width:min(190px,50vw);max-width:50vw;padding:13px 14px;left:min(calc(2vw + min(34vh,300px) * .5),calc(100vw - min(190px,50vw) - 12px))}
+  .dt-note b{font-size:16px}.dt-note button{margin-top:9px}
+  .dt.dt-complete .nx{bottom:max(14px,env(safe-area-inset-bottom))}
+  #dtRows .dt-row:last-child{grid-column:1 / -1;max-width:none;margin:0;justify-content:flex-start}
+  #dtRows .dt-row:last-child .q{white-space:nowrap;text-wrap:initial;font-size:clamp(10px,3vw,13px)}
+  #dtRows .dt-row:last-child .dt-cta{white-space:nowrap;text-wrap:initial;font-size:clamp(10px,2.8vw,12px)}
+}

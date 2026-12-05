@@ -199,7 +199,7 @@ $('#dtClose').onclick = closeCard; $('#dtScrim').onclick = () => { closeCard(); 
 
 /* ---------- all five hung: the tree comes alive ---------- */
 let done = false;
-function finale() { done = true; Sound.finale(); const tg = $('#dtTreeGlow');
+function finale() { done = true; root.classList.add('dt-complete'); Sound.finale(); const tg = $('#dtTreeGlow');
   gsap.to(tg, { opacity: 1, duration: .6 }).then(() => gsap.to(tg, { opacity: .55, duration: 1.6, yoyo: true, repeat: -1, ease: 'sine.inOut' }));
   $$('.dt-hung').forEach((h, i) => { gsap.fromTo(h, { rotation: 0 }, { rotation: i % 2 ? 10 : -10, duration: .3, yoyo: true, repeat: 3, delay: i * .12, ease: 'sine.inOut' }); setTimeout(() => { const r = h.getBoundingClientRect(); FX.burst(r.left + r.width / 2, r.top + r.height / 2, 30); }, i * 140); });
   gsap.to(caseEl, { opacity: 0, y: 30, duration: .6 });

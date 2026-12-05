@@ -151,3 +151,6 @@ html,body{height:100%;margin:0;background:#1A0A07;overflow:hidden}
  .sd-copy .sd-cta{margin-top:8px}.sd-cta{font-size:12px;padding:7px 10px;gap:5px}.sd-cta .ic{width:20px;height:20px}
  .sd .sd-rbtn{width:42px;height:42px}.sd-back{top:10px;left:10px}.sd .nx{width:42px;right:10px;bottom:10px}
 }
+
+/* Move Santa lower on portrait screens so the copy does not cover his face. */
+@media(max-aspect-ratio:1/1){ .sd-santa{transform:translateY(clamp(32px,9vh,72px))} }

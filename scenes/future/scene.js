@@ -146,9 +146,9 @@ function shake() { if (busy) return; busy = true; Sound.init(); Sound.shake(); c
   agitate = 1; cards.forEach(c => { c.vx = rnd(-9, 9); c.vy = rnd(-14, -6); c.va = rnd(-14, 14); });
   flakes = Array.from({ length: 170 }, () => ({ x: GX + rnd(-GR * .8, GR * .8), y: rnd(FLOOR - 30, FLOOR + 10), r: rnd(1.2, 3.2), vx: rnd(-7, 7), vy: rnd(-11, -2), life: 1 + rnd(0, .6) }));
   gsap.timeline()
-    .to(globe, { rotation: -9, x: '-=10', duration: .12, ease: 'sine.inOut' })
-    .to(globe, { rotation: 9, x: '+=20', duration: .16, ease: 'sine.inOut', yoyo: true, repeat: 5, onRepeat: () => { cards.forEach(c => { c.vx += rnd(-6, 6); c.vy += rnd(-8, -2); c.va += rnd(-8, 8); }); flakes.forEach(f => { f.vx += rnd(-3, 3); f.vy += rnd(-4, 1); }); } })
-    .to(globe, { rotation: 0, x: '-=10', duration: .3, ease: 'back.out(3)' })
+    .to(globe, { rotation: -9, duration: .12, ease: 'sine.inOut' })
+    .to(globe, { rotation: 9, duration: .16, ease: 'sine.inOut', yoyo: true, repeat: 5, onRepeat: () => { cards.forEach(c => { c.vx += rnd(-6, 6); c.vy += rnd(-8, -2); c.va += rnd(-8, 8); }); flakes.forEach(f => { f.vx += rnd(-3, 3); f.vy += rnd(-4, 1); }); } })
+    .to(globe, { rotation: 0, duration: .3, ease: 'back.out(3)' })
     .add(settle);
 }
 function settle() { agitate = 0;

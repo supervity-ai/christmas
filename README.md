@@ -6,7 +6,7 @@ A Webflow-embeddable Christmas campaign, separated into scene markup, CSS, JavaS
 
 Village → Santa's Calling → Decorate the Tree → Santa's Desk → Special Delivery → Christmas Future.
 
-The original next-arrow controls advance in this order. Village buildings also open their matching scenes. The future scene uses its original observatory background; the tree scene is kept mounted but hidden while the future loads and displays, so it does not flash during the transition and returning from the future preserves any ornaments. After all five ornaments are hung and the final gift is closed, the all-gifts list opens automatically. Reloading the browser resets the experience.
+The original next-arrow controls advance in this order. Village buildings also open their matching scenes. The future scene uses its original observatory background; the tree scene is kept mounted but hidden while the future loads and displays, so it does not flash during the transition and revisiting the tree from the village preserves any ornaments. Every scene’s back button returns to the village overview. After all five ornaments are hung and the final gift is closed, the all-gifts list opens automatically. Reloading the browser resets the experience.
 
 ## Repository layout
 
@@ -50,11 +50,11 @@ After changing any CSS, JS, markup, config, or media: commit and push the change
 
 ## Full-screen page and Home button
 
-The campaign uses the full viewport and has a Home button linking to the Supervity homepage. `assets/css/app.css` hides the existing Webflow elements `#nvabr-main` and `#footer-div` on pages that load this campaign stylesheet. For a clean Webflow page, remove or hide the header and footer there as well (without changing shared components on other pages). If the Webflow element IDs change, update those selectors. The Home destination can be changed with `links.home` in `assets/js/config.json`.
+The campaign uses the full dynamic viewport and has a Home button with the Supervity icon linking to the Supervity homepage. Home is at the upper left in the village and upper right in other scenes. `assets/css/app.css` hides the existing Webflow elements `#nvabr-main` and `#footer-div` on pages that load this campaign stylesheet. For a clean Webflow page, remove or hide the header and footer there as well (without changing shared components on other pages). If the Webflow element IDs change, update those selectors. The Home destination can be changed with `links.home` in `assets/js/config.json`.
 
 ## Mobile touch and scrolling
 
-Vertical swipes on the village and tree backgrounds do not block the surrounding Webflow page from scrolling if other page content is added. In the village, horizontal swipes still pan the scene. Tree ornaments retain their own touch drag behavior; start a page scroll on the background rather than on an ornament. Popups and third-party forms may have their own scrollable content.
+The campaign is a standalone full-screen page with page scrolling locked to reduce mobile bounce and white gaps. Horizontal swipes still pan the village, and ornaments still support touch dragging. Popups and third-party forms may have their own scrollable content. Do not use this layout on a page where other content needs to scroll underneath it.
 
 ## Configuration
 
