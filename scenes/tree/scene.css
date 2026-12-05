@@ -186,3 +186,20 @@ html,body{height:100%;margin:0;background:#0B1645;overflow:hidden}
   #dtRows .dt-row:last-child .q{white-space:nowrap;text-wrap:initial;font-size:clamp(10px,3vw,13px)}
   #dtRows .dt-row:last-child .dt-cta{white-space:nowrap;text-wrap:initial;font-size:clamp(10px,2.8vw,12px)}
 }
+
+/* Mobile gift list: align the two columns and give rows consistent breathing room. */
+@media (max-width:759px) and (max-aspect-ratio:1/1){
+  .dt-all .tag { overscroll-behavior:contain; -webkit-overflow-scrolling:touch; }
+  #dtRows { align-items:stretch; column-gap:10px; row-gap:2px; }
+  #dtRows .dt-row { align-items:stretch; padding:8px 2px 10px; }
+  #dtRows .dt-row .tx { display:flex; flex-direction:column; align-items:flex-start; }
+  #dtRows .dt-row .q { flex:1 0 auto; margin:3px 0 8px; }
+  #dtRows .dt-row .dt-cta { min-height:44px; margin-top:auto; }
+  #dtRows .dt-row:last-child { padding-bottom:2px; }
+  #dtRows .dt-row:last-child .q { flex:none; text-wrap:initial; white-space:nowrap; font-size:clamp(10px,3vw,13px); }
+  #dtRows .dt-row:last-child .dt-cta { text-wrap:initial; white-space:nowrap; font-size:clamp(9px,2.65vw,12px); }
+  /* Compact, centered speech bubble instead of an oversized empty panel. */
+  .dt-note { width:min(164px,48vw); max-width:48vw; padding:12px; text-align:center; left:min(calc(2vw + min(34vh,300px) * .5),calc(100vw - min(164px,48vw) - 12px)); }
+  .dt-note b { text-align:center; }
+  .dt-note button { margin-top:8px; }
+}

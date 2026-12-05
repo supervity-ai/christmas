@@ -1,10 +1,10 @@
-# Apply the mobile refinements
+# Mobile gift popup spacing update
 
-This is a partial update based on the published repository commit `c835c79c7bc587cf33a571fec8d4eadd90fa2116`. It is not a replacement for the whole repository.
+This is a partial update based on commit `e0db864180b3c230c3bd853780547421165984f2` of `supervity-ai/christmas`. It changes only `scenes/tree/scene.css`; do not delete the rest of the repository.
 
-1. Extract the ZIP, keeping its folder structure.
-2. Merge `assets` and `scenes` into your local `supervity-ai/christmas` repository, replacing files with the same names. Include the NEW `assets/media/shared/supervity-icon-black.png` file. Replace the root README.md too. Do not delete other repository files. APPLY-UPDATE.md is optional.
-3. Commit and push the changes to GitHub. Send the new commit URL or SHA to get the updated Webflow embed.
-4. In Webflow, open the Christmas page's Code Embed, replace the entire old snippet with the new one, save, and publish. The existing pinned snippet will not load the new changes automatically.
+1. Extract the ZIP, keeping the folder structure.
+2. Replace the repository file `scenes/tree/scene.css` with the file from the ZIP. Do not delete or replace other files. This instruction file is optional.
+3. Commit and push the change to GitHub.
+4. Share the new commit URL or SHA to receive the updated Webflow snippet. Replace the old snippet in the Christmas page Code Embed and publish; the pinned script URL does not update automatically.
 
-The standalone campaign now locks outer-page scrolling and fills the dynamic viewport to reduce mobile rubber-banding and white gaps. The village still pans horizontally, and ornaments still drag; popups and third-party forms can scroll internally. Each scene's back button returns to the village overview; Home goes to the Supervity homepage. The user-provided Supervity icon is in the repository and loaded through jsDelivr.
+The mobile all-gifts popup now aligns its row buttons, uses consistent spacing and keeps the final question and button on a single line. The "Did you open all five gifts?" bubble is narrower with centered content. Popups can still scroll internally on especially short screens.
