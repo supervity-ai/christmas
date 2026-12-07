@@ -88,7 +88,7 @@
     const overlays = { calling:['#player'], tree:['#dtCard','#dtAll','#aiBingo'], delivery:['#spCard'], future:['#cfScroll'] }[name] || [];
     const updateHome = () => {
       if (current !== name) return;
-      home.hidden = overlays.some(selector => {
+      home.hidden = (name === 'village' && doc.documentElement.dataset.swVillageFocus === 'true') || overlays.some(selector => {
         const el = doc.querySelector(selector);
         return el && (selector === '#aiBingo' ? !el.hidden : doc.defaultView.getComputedStyle(el).visibility === 'visible');
       });
@@ -97,6 +97,7 @@
       const el = doc.querySelector(selector);
       if (el) new MutationObserver(updateHome).observe(el, { attributes:true, attributeFilter:['hidden','style','class'] });
     });
+    if (name === 'village') doc.defaultView.addEventListener('sw:village-focus-change', updateHome);
     updateHome();
     if (name === 'desk' && config.links.deskReport) doc.querySelector('#sdCta').href = config.links.deskReport;
     if (name === 'delivery' && config.links.checklist) doc.querySelector('#spCta').href = config.links.checklist;

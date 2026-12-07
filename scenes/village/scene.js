@@ -184,6 +184,7 @@ const PLACES = [   // all coordinates in village-image units
   { id: 'future', n: '05', name: 'Christmas Future', tag: [1466, 392, 231, 55, 115, 37], hot: [1463, 410, 225, 310], spot: [1574, 575, 125, 140], view: [1420, 400, 320, 310] }
 ];
 let mode = 'intro', focusId = null, hovered = null;
+function setVillageFocused(on) { document.documentElement.dataset.swVillageFocus = on ? 'true' : 'false'; window.dispatchEvent(new Event('sw:village-focus-change')); }
 (() => { const H = $('#hots'), T = $('#tags');
   PLACES.forEach(P => { const [hx, hy, hw, hh] = P.hot, h = document.createElement('button'); h.type = 'button'; h.setAttribute('aria-label', P.name); h.className = 'hot'; Object.assign(h.style, { left: hx + 'px', top: hy + 'px', width: hw + 'px', height: hh + 'px' }); h.dataset.id = P.id; H.appendChild(h);
     const [tx, ty, tw, th, sx, sh] = P.tag, t = document.createElement('button'); t.className = 'tag'; t.dataset.id = P.id; t.setAttribute('aria-label', P.name);
@@ -206,11 +207,11 @@ function showCall(on) { const c = $('#call'); c.style.pointerEvents = on ? 'auto
   else { gsap.killTweensOf(c); gsap.to(c, { opacity: 0, scale: .6, duration: .3 }); } }
 function setBack(on) { const b = $('#backBtn'); b.style.pointerEvents = on ? 'auto' : 'none'; gsap.to(b, { opacity: on ? 1 : 0, scale: on ? 1 : .7, duration: .35, ease: 'back.out(2)' }); }
 function focus(id, dur = 1.8) { if (mode === 'intro' || mode === 'moving') return; const P = PLACES.find(p => p.id === id);
-  hover(null); mode = 'moving'; focusId = id; showTags(false); if (id !== 'calling') showCall(false); Sound.init(); Sound.whoosh();
+  setVillageFocused(true); hover(null); mode = 'moving'; focusId = id; showTags(false); if (id !== 'calling') showCall(false); Sound.init(); Sound.whoosh();
   camTo(viewRect(P), dur, 'power2.inOut', () => { mode = 'focus'; setBack(true); if (id === 'calling') showCall(true); });
 }
 function overview() { if (mode !== 'focus') return; explored = true; mode = 'moving'; focusId = null; showCall(false); setBack(false); Sound.whoosh();
-  camTo('ov', 1.6, 'power2.inOut', () => { mode = 'overview'; showTags(true); }); }
+  camTo('ov', 1.6, 'power2.inOut', () => { mode = 'overview'; setVillageFocused(false); showTags(true); }); }
 $('#backBtn').onclick = overview;
 $('.pan.l').onclick = () => panTo(-1); $('.pan.r').onclick = () => panTo(1);
 $('#soundBtn').onclick = () => { Sound.init(); const on = Sound.toggle(); $('#soundBtn .w').style.display = on ? '' : 'none'; };
@@ -274,7 +275,7 @@ $('#envWrap').addEventListener('click', openEnvelope);
 gsap.set('#letter .ln', { y: 10 });
 
 function stepInside() {
-  if (mode !== 'intro') return; mode = 'moving'; Sound.init(); Sound.whoosh();
+  if (mode !== 'intro') return; setVillageFocused(true); mode = 'moving'; Sound.init(); Sound.whoosh();
   const r = $('#enterBtn').getBoundingClientRect(); FX.burst(r.left + r.width / 2, r.top + r.height / 2, 70);
   gsap.to('#letter', { y: -innerHeight * .75, rotation: -5, scale: .7, opacity: 0, duration: .85, ease: 'power3.in' });
   breathe(false); gsap.set('#santaFlip', { scaleX: 1 }); pose('present');   // Santa simply walks away
@@ -287,6 +288,6 @@ $('#enterBtn').addEventListener('click', stepInside);
 
 /* deep links for review: #village (overview), #calling (house 01) */
 if (window.SW_RETURN_TO_VILLAGE || location.hash === '#village' || location.hash === '#calling') { $('#intro').style.display = 'none'; mode = 'overview'; camTo('ov', 0); setTimeout(flySleigh, 400);
-  if (location.hash === '#calling') { mode = 'focus'; focusId = 'calling'; camTo(viewRect(PLACES[0]), 0); setBack(true); showCall(true); } else showTags(true); }
+  if (location.hash === '#calling') { setVillageFocused(true); mode = 'focus'; focusId = 'calling'; camTo(viewRect(PLACES[0]), 0); setBack(true); showCall(true); } else showTags(true); }
 else playIntro();
 window.__dbg = { focus, overview, hover, openEnvelope, stepInside, cam, get mode() { return mode; } };
