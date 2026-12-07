@@ -185,7 +185,7 @@ const PLACES = [   // all coordinates in village-image units
 ];
 let mode = 'intro', focusId = null, hovered = null;
 (() => { const H = $('#hots'), T = $('#tags');
-  PLACES.forEach(P => { const [hx, hy, hw, hh] = P.hot, h = document.createElement('div'); h.className = 'hot'; Object.assign(h.style, { left: hx + 'px', top: hy + 'px', width: hw + 'px', height: hh + 'px' }); h.dataset.id = P.id; H.appendChild(h);
+  PLACES.forEach(P => { const [hx, hy, hw, hh] = P.hot, h = document.createElement('button'); h.type = 'button'; h.setAttribute('aria-label', P.name); h.className = 'hot'; Object.assign(h.style, { left: hx + 'px', top: hy + 'px', width: hw + 'px', height: hh + 'px' }); h.dataset.id = P.id; H.appendChild(h);
     const [tx, ty, tw, th, sx, sh] = P.tag, t = document.createElement('button'); t.className = 'tag'; t.dataset.id = P.id; t.setAttribute('aria-label', P.name);
     Object.assign(t.style, { left: tx + 'px', top: ty + 'px', minWidth: tw + 'px', height: th + 'px' }); t.style.setProperty('--sx', sx + 'px'); t.style.setProperty('--sh', sh + 'px'); t.innerHTML = `<span class="n">${P.n}</span>${P.name}<span class="st"></span>`; T.appendChild(t);
     [h, t].forEach(e => { e.addEventListener('mouseenter', () => hover(P.id)); e.addEventListener('mouseleave', () => hover(null)); e.addEventListener('click', () => { if (!dragged) focus(P.id); }); });

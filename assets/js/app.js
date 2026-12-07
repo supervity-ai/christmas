@@ -103,8 +103,9 @@
     let pointerStart = null, wasDrag = false;
     if (name === 'village') {
       doc.addEventListener('pointerdown', e => { pointerStart = {x:e.clientX,y:e.clientY}; wasDrag = false; }, true);
-      doc.addEventListener('pointermove', e => { if (pointerStart && Math.hypot(e.clientX-pointerStart.x,e.clientY-pointerStart.y)>8) wasDrag=true; }, true);
+      doc.addEventListener('pointermove', e => { if (pointerStart && Math.hypot(e.clientX-pointerStart.x,e.clientY-pointerStart.y)>6) wasDrag=true; }, true);
       doc.addEventListener('pointerup', () => { pointerStart=null; }, true);
+      doc.addEventListener('pointercancel', () => { pointerStart=null; wasDrag=true; }, true);
     }
     doc.addEventListener('click', e => {
       const element = e.target.closest('a, button, [data-id], #call');
@@ -116,9 +117,10 @@
       if (name === 'village') {
         if (element.id === 'call') { setTimeout(() => { if (current === 'village') show('calling'); }, 1500); return; }
         const place = element.closest('[data-id]');
-        if (place && (!wasDrag || e.detail === 0) && doc.defaultView.__dbg && doc.defaultView.__dbg.mode === 'overview') {
+        if (place && wasDrag && e.detail !== 0) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+        if (place && doc.defaultView.__dbg && doc.defaultView.__dbg.mode === 'overview') {
           const target = { calling:'calling', tree:'tree', desk:'desk', delivery:'delivery', future:'future' }[place.dataset.id];
-          if (target) setTimeout(() => { if (current === 'village') show(target); }, 1800);
+          if (target) { e.preventDefault(); e.stopImmediatePropagation(); show(target); return; }
         }
       }
       const anchor = element.closest('a');

@@ -95,3 +95,10 @@ html,body{height:100%;margin:0;background:#2A0E0C;overflow:hidden}
  .sp-card .go{margin-top:7px}.sp-card .sp-cta{font-size:11px;padding:5px 9px}.sp .sp-card .x{width:28px;height:28px;top:8px;right:8px}
  .sp .sp-rbtn{width:42px;height:42px}.sp-back{top:10px;left:10px}.sp .nx{width:42px;right:10px;bottom:10px}
 }
+
+/* Festive corners stay behind the words and never intercept clicks. */
+.sp-card .sp-holly{position:absolute;width:68px;height:auto;pointer-events:none;opacity:.9}
+.sp-holly-tl{left:22px;top:21px;transform:rotate(-18deg)}
+.sp-holly-br{right:22px;bottom:21px;transform:rotate(162deg)}
+@media(max-width:640px){.sp-card .sp-holly{width:46px}.sp-holly-tl{left:18px;top:18px}.sp-holly-br{display:none}}
+@media(max-height:400px) and (min-aspect-ratio:1/1){.sp-card .sp-holly{width:36px}.sp-holly-tl{left:14px;top:12px}.sp-holly-br{right:14px;bottom:12px}}

@@ -74,11 +74,11 @@ function hand(b, t) { if (b.classList.contains('done')) return; Sound.init(); So
 function enqueue(t) { const row = document.createElement('div'); row.className = 'sd-q'; row.innerHTML = `<span class="t">${t}</span><span class="s">Queued</span><i class="bar"></i>`; Q.appendChild(row);
   gsap.from(row, { x: 20, opacity: 0, duration: .35, ease: 'back.out(2)' }); queue.push(row); run(); }
 function run() { if (working || !queue.length) return; working = true; lap.classList.add('busy'); const row = queue.shift(); row.classList.add('work'); row.querySelector('.s').textContent = 'Working';
-  gsap.to(row.querySelector('.bar'), { width: '100%', duration: 1.8, ease: 'power1.inOut', onComplete: () => {
+  gsap.to(row.querySelector('.bar'), { width: '100%', duration: .45, ease: 'power1.inOut', onComplete: () => {
     row.classList.remove('work'); row.classList.add('ok'); const s = row.querySelector('.s'); s.innerHTML = CHECK; s.style.textAlign = 'right'; s.style.display = 'flex'; s.style.justifyContent = 'flex-end';
     gsap.to(row.querySelector('.bar'), { opacity: 0, duration: .3 }); Sound.done(); finished++; working = false;
     if (!queue.length) lap.classList.remove('busy');
-    if (finished === TASKS.length) { finale(); setTimeout(() => { const report = document.getElementById('sdCta'); if (report) report.click(); }, 1100); } else run(); } }); }
+    if (finished === TASKS.length) { finale(); setTimeout(() => { const report = document.getElementById('sdCta'); if (report) report.click(); }, 250); } else run(); } }); }
 function finale() { setMood('relax'); Sound.finale(); const r = $(`.sd-pose[data-p="relax"]`).getBoundingClientRect(); FX.burst(r.left + r.width * .4, r.top + r.height * .3, 60);
   gsap.to('.sd-lamp', { opacity: 1.4, duration: .6, yoyo: true, repeat: 1 }); $('#sdCta').classList.add('big');
   gsap.to('#sdList', { y: '+=80', opacity: 0, duration: .9, ease: 'power2.in' }); }

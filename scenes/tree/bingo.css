@@ -52,3 +52,9 @@
 .bgp-mint{display:none}
 .bgp-card{border:9px solid transparent;background:linear-gradient(#fffbf2,#fffbf2) padding-box,url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAAo0lEQVR4nLXVuw2AMAxF0QerQAcd+28AHWV2CU2kKCgQf55dW+fKladz2aCZI92q/TlUv9ZdETDokF9g06UBsy4KePRxwKkPAn79L0DRPwMsvR8g6p0AV38H6HoTiNBrIEgvgTgdwJRzjtOh/Qda/Ui3ImDQIb/ApksDZl0U8OjjgFMfBPz6X4CifwZYej9A1DsBrv4O0PUmEKHXQJBeAnE6gAc0VWFWhgXmEAAAAABJRU5ErkJggg==") border-box;background-size:auto,32px 32px;box-shadow:0 16px 40px rgba(0,0,0,.25),0 0 0 1px rgba(141,25,31,.4)}
 @media(max-height:620px){.bgp-card{border-width:7px}}
+
+/* Plain close control; the candy-cane border remains on the card. */
+.bgp .bgp-x{top:8px;right:8px;width:44px;height:44px;background:transparent;color:#fff;box-shadow:none;border:0;border-radius:0}
+.bgp .bgp-x:hover{transform:none;color:#f4d27c}
+.bgp .bgp-x svg{width:20px;height:20px;background:none;border-radius:0;padding:0;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))}
+.bgp .bgp-x:focus-visible{outline:2px solid #fff;outline-offset:-4px}

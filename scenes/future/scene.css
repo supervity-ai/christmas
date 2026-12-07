@@ -82,3 +82,8 @@ html,body{height:100%;margin:0;background:#1E0A08;overflow:hidden}
  .cf-copy{left:65px;width:min(32vw,280px)}.cf-copy h1{font-size:23px}.cf-copy p{font-size:11px;line-height:1.25;margin-top:5px}.cf-copy p.ask{margin-top:4px}.cf-copy .cf-cta{margin-top:8px}
  .cf-cta{font-size:12px;padding:7px 11px;gap:5px}.cf-cta .ic{width:20px;height:20px}.cf .cf-rbtn{width:42px;height:42px}.cf-back{top:10px;left:10px}
 }
+
+/* Keep the scroll close control unobtrusive, with a generous hit area. */
+.cf .cf-x{width:44px;height:44px;right:4px;top:4px;background:transparent;box-shadow:none;border-radius:0}
+.cf .cf-x svg{width:18px;height:18px}
+.cf .cf-x:focus-visible{outline:2px solid #8e1a1f;outline-offset:-4px}

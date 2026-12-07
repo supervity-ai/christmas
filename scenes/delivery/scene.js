@@ -28,7 +28,7 @@ live.innerHTML = `<defs>
   <radialGradient id="glw"><stop offset="0" stop-color="#FFE7A3" stop-opacity=".95"/><stop offset=".5" stop-color="#FFB347" stop-opacity=".35"/><stop offset="1" stop-color="#FF8A1E" stop-opacity="0"/></radialGradient>
   <radialGradient id="fire"><stop offset="0" stop-color="#FFF1B0" stop-opacity=".75"/><stop offset=".6" stop-color="#FFB040" stop-opacity=".25"/><stop offset="1" stop-color="#FF8A1E" stop-opacity="0"/></radialGradient>
   <radialGradient id="face"><stop offset="0" stop-color="#FFF4CF"/><stop offset="1" stop-color="#F6DFA2"/></radialGradient>
-  <clipPath id="beltClip"><path d="M0 0 H1006 V500 H1338 V708 H1712 V839 H0Z"/></clipPath></defs>
+  <clipPath id="beltClip"><rect width="1875" height="839"/></clipPath></defs>
   <g id="fires"></g><g id="lamps"></g><g id="lights"></g><g id="gears"></g><g id="dials"></g>
   <g clip-path="url(#beltClip)"><g id="back"></g><g id="front"></g><g id="lower"></g></g><g id="chase"></g>`;
 // furnace mouths flicker
@@ -63,7 +63,7 @@ function gift25(w, h, c, r, star) { const d = w * .5, sx = d * .55, sy = d * .32
     <rect x="${w * .42}" y="${-h}" width="${w * .16}" height="${h}" fill="${r[0]}"/><path d="M${w * .42} ${-h} L${w * .42 + sx} ${-h - sy} H${w * .58 + sx} L${w * .58} ${-h}Z" fill="${r[0]}"/>
     <path d="M${w} ${-h * .55} L${w + sx} ${-h * .55 - sy} V${-h * .55 - sy + h * .15} L${w} ${-h * .4}Z" fill="${r[1]}"/>
     <g transform="translate(${w / 2 + sx / 2} ${-h - sy / 2})"><path d="M0 0 C${-w * .12} ${-w * .28} ${-w * .42} ${-w * .22} ${-w * .34} ${-w * .05} C${-w * .27} ${w * .04} ${-w * .1} ${w * .02} 0 0Z M0 0 C${w * .12} ${-w * .28} ${w * .42} ${-w * .22} ${w * .34} ${-w * .05} C${w * .27} ${w * .04} ${w * .1} ${w * .02} 0 0Z" fill="${r[0]}" stroke="${r[1]}" stroke-width="1.6"/><ellipse rx="${w * .07}" ry="${w * .06}" fill="${r[1]}"/></g>`; }
-const P1 = [[1050, 452, .7], [990, 452, .7], [900, 458, .72], [800, 466, .74], [700, 478, .76], [610, 492, .8], [530, 512, .84], [472, 540, .88], [452, 572, .92], [482, 598, .95], [560, 612, .97], [680, 622, 1], [800, 632, 1], [930, 640, 1], [1060, 640, 1], [1180, 634, .98], [1262, 628, .96], [1360, 624, .94]];
+const P1 = [[990, 452, .7], [900, 458, .72], [800, 466, .74], [700, 478, .76], [610, 492, .8], [530, 512, .84], [472, 540, .88], [452, 572, .92], [482, 598, .95], [560, 612, .97], [680, 622, 1], [800, 632, 1], [930, 640, 1], [1060, 640, 1], [1180, 634, .98], [1262, 628, .96]];
 const P2 = [[1760, 700, .78], [1700, 704, .8], [1620, 714, .84], [1520, 738, .9], [1420, 768, .96], [1320, 806, 1.02], [1220, 850, 1.08], [1120, 900, 1.12]];
 function lengths(P) { const L = [0]; for (let i = 1; i < P.length; i++) L.push(L[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); return L; }
 const L1 = lengths(P1), L2 = lengths(P2);
@@ -72,7 +72,7 @@ let gN = 0;
 function launch(which, t0 = 0) { const P = which ? P2 : P1, L = which ? L2 : L1, w = which ? 86 : 96, h = w * (.74 + (gN % 3) * .07), col = GC[gN % GC.length], star = gN % 2 === 0; gN++;
   const g = document.createElementNS(NS, 'g'); g.innerHTML = gift25(w, h, col[0], col[1], star); $(which ? '#lower' : (t0 > .42 ? '#front' : '#back')).appendChild(g);
   const o = { t: t0 }, dur = (which ? 9 : 16) * (1 - t0); let moved = t0 > .42;
-  const draw = () => { const [x, y, s] = at(P, L, o.t); g.setAttribute('transform', `translate(${x - w * s * .55} ${y}) scale(${s})`); if (!which && !moved && o.t > .42) { moved = true; $('#front').appendChild(g); } };
+  const draw = () => { const [x, y, s] = at(P, L, o.t); g.setAttribute('transform', `translate(${x - w * s * .55} ${y}) scale(${s})`); g.setAttribute('opacity', Math.min(1, o.t / .07, (1 - o.t) / .1)); if (!which && !moved && o.t > .42) { moved = true; $('#front').appendChild(g); } };
   draw(); gsap.to(o, { t: 1, duration: dur, ease: 'none', onUpdate: draw, onComplete: () => g.remove() }); }
 // evenly spaced, and the belts are already full when you arrive
 const GAP1 = 2.7, GAP2 = 3.1;
