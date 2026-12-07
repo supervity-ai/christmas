@@ -2,7 +2,7 @@
   "links": {
     "home": "https://www.supervity.ai/",
     "bingo": "",
-    "holidayList": "",
+    "holidayList": "https://cdn.jsdelivr.net/gh/supervity-ai/christmas@3e2e5e0eca3eb972d44741e287b8d2de76e720a8/assets/pdf/Holiday-Playbook-2027.pdf",
     "tokenGuide": "",
     "wallpapers": "",
     "report": "",
