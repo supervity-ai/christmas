@@ -211,3 +211,6 @@ html,body{height:100%;margin:0;background:#0B1645;overflow:hidden}
 
 /* Download preparation and retry feedback */
 .dt .sw-download-status{position:relative;z-index:2;margin:12px auto 0;max-width:320px;font:500 14px/1.4 Geologica,sans-serif;color:#5b2b22;text-align:center}.dt .dt-cta.sw-downloading{cursor:wait;opacity:.7;animation:none;transform:none}.dt .dt-cta.sw-downloading::after{animation:none}
+
+/* Lift gift cards above the bottom edge on portrait phones. */
+@media (max-width:759px) and (max-aspect-ratio:1/1){.dt-card{bottom:max(12vh,60px,calc(env(safe-area-inset-bottom) + 18px))}}

@@ -109,3 +109,6 @@ Tree gift reveals appear shortly after an ornament is placed; the tree finale no
 
 ### Faster entry and scene transitions
 Direct links and quiet navigation display a small matching scene preview while the interactive scene loads. Forward navigation prepares the next scene during the three-second clip, but starts its entrance animation only after the clip. Very slow connections can still require additional loading; on failure an error message is shown. The Webflow embed also needs updating to show a preview before app.js loads.
+
+### Mobile layout and loading video
+Phones use a closer village that can be swiped or panned with the left and right arrows. Section Previous/Next controls are circular buttons on opposite sides; tree gift cards sit higher. The existing mobile loading video is used on phones, while desktop keeps its original clip.

@@ -38,13 +38,13 @@ const FX = (() => { const cv = $('#fx'), cx = cv.getContext('2d'), D = Math.min(
 const stage = $('#stage'), cam = { x: 0, y: 0, s: 1 }; let camTarget = null;
 const applyCam = () => { stage.style.transform = `translate(${cam.x}px,${cam.y}px) scale(${cam.s})`; };
 const portrait = () => innerWidth / innerHeight < 1;
-let ovX = 940;                                   // phone: where the village pan is centred
+let ovX = 638;                                   // phone: where the village pan is centred
 function clampCam(c) { const vw = innerWidth, vh = innerHeight; c.x = Math.min(0, Math.max(vw - SW * c.s, c.x)); c.y = Math.min(0, Math.max(vh - SH * c.s, c.y)); return c; }
 function camFor(r) {   // null = opening shot, 'ov' = village (ground first), {x,y,w,h} = a place
   const vw = innerWidth, vh = innerHeight, s0 = Math.max(vw / SW, vh / SH);
   if (!r) { const cx = portrait() ? 760 : SW / 2; return clampCam({ s: s0, x: vw / 2 - cx * s0, y: (vh - SH * s0) * .3 }); }
   if (r === 'ov') {
-    if (portrait()) { const s = vw / 1497; return { s, x: vw / 2 - 938.5 * s, y: vh * .72 - 850 * s }; }
+    if (portrait()) { const s = Math.max(s0, vh / 820); return clampCam({ s, x: vw / 2 - ovX * s, y: vh - SH * s }); }
     const R = { x: 190, y: 300, w: 1497, h: 756 }, s = Math.max(s0, vw / R.w);
     return clampCam({ s, x: vw / 2 - (R.x + R.w / 2) * s, y: vh - SH * s });
   }
@@ -53,7 +53,7 @@ function camFor(r) {   // null = opening shot, 'ov' = village (ground first), {x
 }
 // drag to pan the village (used on phones, where the whole street can't fit)
 let drag = null, dragged = false;
-$('#view').addEventListener('pointerdown', e => { if (mode !== 'overview' || portrait()) return; drag = { x: e.clientX, cx: cam.x }; dragged = false; });
+$('#view').addEventListener('pointerdown', e => { if (mode !== 'overview') return; drag = { x: e.clientX, cx: cam.x }; dragged = false; });
 addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x; if (Math.abs(dx) > 6) dragged = true;
   if (dragged) { cam.x = drag.cx + dx; clampCam(cam); applyCam(); ovX = (innerWidth / 2 - cam.x) / cam.s; } });
 addEventListener('pointerup', () => { drag = null; setTimeout(() => dragged = false, 0); });
@@ -207,7 +207,7 @@ function hover(id) { if (mode !== 'overview') id = null; if (id === hovered) ret
   $$('.tag').forEach(t => { const on = t.dataset.id === id; t.classList.toggle('on', on); gsap.killTweensOf(t); gsap.to(t, { opacity: on ? 1 : 0, y: on ? -6 : -2, scale: on ? 1 : .97, duration: .2, ease: 'power2.out' }); });
 }
 const viewRect = P => { const [x, y, w, h] = P.view; return { x, y: y + OY, w, h }; };
-function showPan(on) { on = false; $$('.pan').forEach(b => { b.style.display = portrait() ? 'grid' : 'none'; gsap.to(b, { opacity: on ? 1 : 0, duration: .3 }); b.style.pointerEvents = on ? 'auto' : 'none'; }); }
+function showPan(on) { $$('.pan').forEach(b => { b.style.display = portrait() ? 'grid' : 'none'; gsap.to(b, { opacity: on ? 1 : 0, duration: .3 }); b.style.pointerEvents = on ? 'auto' : 'none'; }); }
 function panTo(dir) { const xs = PLACES.map(p => p.spot[0]); let k = 0; xs.forEach((x, n) => { if (Math.abs(x - ovX) < Math.abs(xs[k] - ovX)) k = n; }); ovX = xs[Math.max(0, Math.min(xs.length - 1, k + dir))]; camTo('ov', .8); }
 function showTags(on) { showPan(on); hovered = null; $$('.tag').forEach(t => { gsap.killTweensOf(t); gsap.set(t, {opacity:0, y:0, scale:1}); t.style.pointerEvents='none'; }); }
 function showCall(on) { const c = $('#call'); c.style.pointerEvents = on ? 'auto' : 'none';

@@ -201,3 +201,7 @@ h1,h2,h3,.dear{text-wrap:balance}p{text-wrap:pretty}
 @media (max-aspect-ratio:1/1){#view.panorama{background:linear-gradient(180deg,#050e30 0%,#093176 55%,#154fac 76%,#3d74cb 100%)}#view.panorama #stage{-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 22%,#000 86%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0%,#000 22%,#000 86%,transparent 100%)}}
 
 .village-caption{display:none;position:fixed;top:18%;left:16px;right:16px;z-index:1;text-align:center;color:#fff;text-shadow:0 3px 14px #001536;font-family:'Funnel Display',sans-serif;pointer-events:none}.village-caption strong,.village-caption span{display:block}.village-caption strong{font-size:clamp(20px,6vw,26px);line-height:1.15}.village-caption span{margin-top:6px;color:#f4d27c;font-size:14px;font-weight:600}@media(max-aspect-ratio:1/1){#view.panorama .village-caption{display:block}}
+
+/* Phones use the closer, swipeable village rather than the full-width panorama. */
+@media (max-aspect-ratio:1/1){#view.panorama #stage{-webkit-mask-image:none;mask-image:none}}
+@media (max-aspect-ratio:1/1){#view.panorama .village-caption{top:24%}}

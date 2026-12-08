@@ -18,7 +18,7 @@
       <a class="sw-home" href="https://www.supervity.ai/" aria-label="Go to Supervity homepage"><img src="${base}assets/media/shared/supervity-icon-black.png" alt="" aria-hidden="true"></a>
       <button class="sw-north" type="button" hidden aria-label="Go to North Pole"><span class="sw-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 6 9 12l6 6"/></svg></span><span>Go to North Pole</span></button>
       <nav class="sw-scene-nav" hidden aria-label="Section navigation"><button class="sw-prev" type="button" aria-label="Previous section"><span class="sw-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 6 9 12l6 6"/></svg></span><span>Prev</span></button><button class="sw-next" type="button" aria-label="Next section"><span>Next</span><span class="sw-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span></button></nav>
-      <div class="sw-loader sw-no-animation"><video class="sw-load-backdrop" src="${base}assets/media/loading-video.mp4" muted playsinline preload="auto" aria-hidden="true"></video><video class="sw-load-video" src="${base}assets/media/loading-video.mp4" muted playsinline preload="auto" aria-hidden="true"></video><p class="sw-status" role="status">Loading Santa's World…</p></div>
+      <div class="sw-loader sw-no-animation"><video class="sw-load-backdrop" muted playsinline preload="auto" aria-hidden="true"></video><video class="sw-load-video" muted playsinline preload="auto" aria-hidden="true"></video><p class="sw-status" role="status">Loading Santa's World…</p></div>
       <iframe class="sw-main" title="Santa's World interactive experience" hidden sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" allow="autoplay"></iframe>
       <iframe class="sw-tree" title="Decorate Santa's Christmas tree" hidden sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-downloads" allow="autoplay"></iframe>
       <iframe class="sw-prediction" title="Christmas future prediction" hidden sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" allow="autoplay"></iframe>
@@ -36,6 +36,13 @@
   const status = root.querySelector('.sw-status'), loader = root.querySelector('.sw-loader'), loadVideo = root.querySelector('.sw-load-video');
   const loadingVideos = [...loader.querySelectorAll('video')];
   let cancelClip = null;
+  // Select a portrait clip for phones, including phones held sideways.
+  function selectLoadingVideo() {
+    const mobile = matchMedia('(max-width:767px), (max-height:500px) and (pointer:coarse)').matches;
+    const path = base + 'assets/media/' + (mobile ? 'loading-mob.MP4' : 'loading-video.mp4');
+    loadingVideos.forEach(video => { if (video.src !== path) { video.src = path; video.load(); } });
+  }
+  selectLoadingVideo();
   function stopVideos() { loadingVideos.forEach(video => video.pause()); }
   // Quiet loads are used on startup, Prev and North Pole. Forward visits play the full clip.
   function loading(mode) {
@@ -46,6 +53,7 @@
     const animated = mode === 'animated' && !matchMedia('(prefers-reduced-motion: reduce)').matches;
     loader.classList.toggle('sw-no-animation', !animated);
     if (!animated) return Promise.resolve();
+    selectLoadingVideo();
     loadingVideos.forEach(video => { try { video.currentTime = 0; } catch (_) {} });
     return new Promise(resolve => {
       let timer, finished = false;

@@ -76,3 +76,13 @@ body.sw-fullscreen-page { position:fixed; inset:0; width:100%; height:100%; marg
 #sw-embed .sw-loader.sw-no-animation { background: #30130d var(--sw-preview) center / cover no-repeat; }
 #sw-embed .sw-loader.sw-no-animation:not(.sw-video-failed) .sw-status { position:absolute; inset:auto; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; padding:0; }
 #sw-embed .sw-loader.sw-no-animation.sw-video-failed { background:#30130d; }
+
+/* Phone navigation: compact circular buttons on opposite sides. */
+@media (max-width:767px), (max-height:500px) and (pointer:coarse){
+ #sw-embed .sw-scene-nav,#sw-embed.sw-is-tree .sw-scene-nav{left:14px;right:14px;top:65%;bottom:auto;display:flex;justify-content:space-between;pointer-events:none;transform:translateY(-50%)}
+ #sw-embed .sw-scene-nav button,#sw-embed .sw-scene-nav .sw-next,#sw-embed .sw-scene-nav .sw-prev{width:48px;height:48px;min-height:48px;padding:0;border-radius:50%;background:#fff9eb;color:#a91e2a;border:1px solid #e9c778;box-shadow:0 3px 0 #b38846,0 9px 24px rgba(2,8,28,.35);pointer-events:auto}
+ #sw-embed .sw-scene-nav button > span:not(.sw-nav-icon){display:none}
+ #sw-embed .sw-scene-nav .sw-nav-icon{width:100%;height:100%;background:transparent;color:#a91e2a}
+ #sw-embed .sw-scene-nav .sw-next{margin-left:auto}
+ #sw-embed .sw-scene-nav[hidden],#sw-embed .sw-scene-nav button[hidden]{display:none}
+}
