@@ -1,5 +1,6 @@
 
 <div id="view" class="">
+  <div class="village-caption" aria-hidden="true"><strong>Explore Santa’s Village</strong><span>Tap a place to begin</span></div>
   <div id="stage">
     <img class="base" alt="Santa's village at night" src="village-night.webp">
     <img class="mountain-repair" src="mountain-seam.png" alt="" aria-hidden="true">
@@ -22,6 +23,7 @@
       </svg>
       <div id="waves" class="abs"></div>
     </div>
+    <div id="elves" aria-hidden="true"></div>
     <svg id="spot" viewBox="0 0 1877 1056">
       <defs><radialGradient id="spG"><stop offset=".55" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient>
         <mask id="spM"><rect width="1877" height="1056" fill="#fff"/><ellipse id="spE" cx="940" cy="760" rx="170" ry="190" fill="url(#spG)"/></mask></defs>
@@ -82,6 +84,7 @@
   </article>
 </div>
 
+<button id="letterLauncher" type="button" aria-label="Read Santa’s letter again" hidden><svg viewBox="0 0 36 28" aria-hidden="true"><rect x="2" y="3" width="32" height="22" rx="3" fill="#fff8ed" stroke="#a91e25" stroke-width="1.7"/><path d="M3 5l15 11L33 5" fill="none" stroke="#a91e25" stroke-width="1.7"/><circle cx="18" cy="17" r="3.4" fill="#c62a30"/></svg><span>Santa’s letter</span></button>
 <svg id="villageTreeHand" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10l.5-.1V8.5a1.5 1.5 0 0 1 3 0v2l.4-.1a1.5 1.5 0 0 1 2.6 1V15c0 3.3-2.4 6-5.8 6H11c-1.7 0-3.2-.9-4-2.3l-2.6-4.4a1.4 1.4 0 0 1 2.3-1.6L9 15z" fill="#fff" stroke="#2A1C17" stroke-width="1.3" stroke-linejoin="round"/></svg>
 <button id="treePrompt" type="button" hidden>Tap the tree to decorate <span aria-hidden="true">→</span></button>
 <button class="rbtn" id="backBtn" aria-label="Back to the village"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>

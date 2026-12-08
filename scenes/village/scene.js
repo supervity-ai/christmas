@@ -38,14 +38,14 @@ const FX = (() => { const cv = $('#fx'), cx = cv.getContext('2d'), D = Math.min(
 const stage = $('#stage'), cam = { x: 0, y: 0, s: 1 }; let camTarget = null;
 const applyCam = () => { stage.style.transform = `translate(${cam.x}px,${cam.y}px) scale(${cam.s})`; };
 const portrait = () => innerWidth / innerHeight < 1;
-let ovX = 385;                                   // phone: where the village pan is centred
+let ovX = 940;                                   // phone: where the village pan is centred
 function clampCam(c) { const vw = innerWidth, vh = innerHeight; c.x = Math.min(0, Math.max(vw - SW * c.s, c.x)); c.y = Math.min(0, Math.max(vh - SH * c.s, c.y)); return c; }
 function camFor(r) {   // null = opening shot, 'ov' = village (ground first), {x,y,w,h} = a place
   const vw = innerWidth, vh = innerHeight, s0 = Math.max(vw / SW, vh / SH);
   if (!r) { const cx = portrait() ? 760 : SW / 2; return clampCam({ s: s0, x: vw / 2 - cx * s0, y: (vh - SH * s0) * .3 }); }
   if (r === 'ov') {
-    if (portrait()) { const s = Math.max(s0, vh / 820); return clampCam({ s, x: vw / 2 - ovX * s, y: vh - SH * s }); }
-    const R = { x: 150, y: 300, w: 1577, h: 756 }, s = Math.max(s0, Math.min(vw / R.w, vh / R.h));
+    if (portrait()) { const s = vw / 1497; return { s, x: vw / 2 - 938.5 * s, y: vh * .72 - 850 * s }; }
+    const R = { x: 190, y: 300, w: 1497, h: 756 }, s = Math.max(s0, vw / R.w);
     return clampCam({ s, x: vw / 2 - (R.x + R.w / 2) * s, y: vh - SH * s });
   }
   let s = Math.max(s0, Math.min(vw / r.w, vh / r.h)); if (portrait()) s = Math.max(s, vw / (r.w * .82));
@@ -53,12 +53,12 @@ function camFor(r) {   // null = opening shot, 'ov' = village (ground first), {x
 }
 // drag to pan the village (used on phones, where the whole street can't fit)
 let drag = null, dragged = false;
-$('#view').addEventListener('pointerdown', e => { if (mode !== 'overview') return; drag = { x: e.clientX, cx: cam.x }; dragged = false; });
+$('#view').addEventListener('pointerdown', e => { if (mode !== 'overview' || portrait()) return; drag = { x: e.clientX, cx: cam.x }; dragged = false; });
 addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x; if (Math.abs(dx) > 6) dragged = true;
   if (dragged) { cam.x = drag.cx + dx; clampCam(cam); applyCam(); ovX = (innerWidth / 2 - cam.x) / cam.s; } });
 addEventListener('pointerup', () => { drag = null; setTimeout(() => dragged = false, 0); });
 addEventListener('pointercancel', () => { drag = null; dragged = false; });
-function camTo(r, dur = 0, ease = 'power2.inOut', cb) { camTarget = r; const t = camFor(r); gsap.killTweensOf(cam);
+function camTo(r, dur = 0, ease = 'power2.inOut', cb) { $('#view').classList.toggle('panorama', r === 'ov'); camTarget = r; const t = camFor(r); gsap.killTweensOf(cam);
   if (!dur) { Object.assign(cam, t); applyCam(); cb && cb(); return; }
   gsap.to(cam, { ...t, duration: dur, ease, onUpdate: applyCam, onComplete: cb }); }
 addEventListener('resize', () => camTo(camTarget, 0));
@@ -166,7 +166,7 @@ $('#call').addEventListener('click', () => { if (answered) return; answered = tr
 
 /* ================= SLEIGH: left to right across the moon, then rests 8s ================= */
 let sleighBusy = false;
-function flySleigh() { if (sleighBusy) return; sleighBusy = true; const S = $('#sleigh'), p = { t: 0 }; let last = 0; Sound.jingle();
+function flySleigh() { if (sleighBusy) return; sleighBusy = true; window.dispatchEvent(new Event('sw:sleigh')); const S = $('#sleigh'), p = { t: 0 }; let last = 0; Sound.jingle();
   const path = t => [-240 + t * (SW + 480), 430 - 300 * t + 44 * Math.sin(Math.PI * t)];
   gsap.set(S, { opacity: 1 });
   gsap.to(p, { t: 1, duration: 7, ease: 'none', onUpdate: () => { const [x, y] = path(p.t), [x2, y2] = path(Math.min(1, p.t + .01)), ang = Math.atan2(y2 - y, x2 - x) * 57.3, bob = Math.sin(p.t * 40) * 2.2;
@@ -187,9 +187,9 @@ let mode = 'intro', focusId = null, hovered = null;
 function setVillageFocused(on) { document.documentElement.dataset.swVillageFocus = on ? 'true' : 'false'; window.dispatchEvent(new Event('sw:village-focus-change')); }
 (() => { const H = $('#hots'), T = $('#tags');
   PLACES.forEach(P => { const [hx, hy, hw, hh] = P.hot, h = document.createElement('button'); h.type = 'button'; h.setAttribute('aria-label', P.name); if (P.id === 'calling') h.setAttribute('aria-disabled', 'true'); h.className = 'hot'; Object.assign(h.style, { left: hx + 'px', top: hy + 'px', width: hw + 'px', height: hh + 'px' }); h.dataset.id = P.id; H.appendChild(h);
-    const [tx, ty, tw, th, sx, sh] = P.tag, t = document.createElement('button'); t.className = 'tag'; t.dataset.id = P.id; t.setAttribute('aria-label', P.name); if (P.id === 'calling') t.setAttribute('aria-disabled', 'true');
+    const [tx, ty, tw, th, sx, sh] = P.tag, t = document.createElement('button'); t.className = 'tag'; t.tabIndex = -1; t.dataset.id = P.id; t.setAttribute('aria-label', P.name); if (P.id === 'calling') t.setAttribute('aria-disabled', 'true');
     Object.assign(t.style, { left: tx + 'px', top: ty + 'px', minWidth: tw + 'px', height: th + 'px' }); t.style.setProperty('--sx', sx + 'px'); t.style.setProperty('--sh', sh + 'px'); t.innerHTML = `<span class="n">${P.n}</span>${P.name}<span class="st"></span>`; T.appendChild(t);
-    [h, t].forEach(e => { e.addEventListener('mouseenter', () => hover(P.id)); e.addEventListener('mouseleave', () => hover(null)); e.addEventListener('click', () => { if (dragged || P.id === 'calling') return; if (mode === 'focus' && focusId === 'tree' && P.id === 'tree') openFocusedTree(); else focus(P.id); }); });
+    [h, t].forEach(e => { e.addEventListener('mouseenter', () => hover(P.id)); e.addEventListener('mouseleave', () => hover(null)); e.addEventListener('focus', () => hover(P.id)); e.addEventListener('blur', () => hover(null)); e.addEventListener('click', () => { if (dragged || P.id === 'calling') return; if (mode === 'focus' && focusId === 'tree' && P.id === 'tree') openFocusedTree(); else focus(P.id); }); });
   });
 })();
 // Follow the actual tree hotspot in overview and focused views without intercepting taps.
@@ -204,15 +204,12 @@ function positionTreeHand() {
 setInterval(positionTreeHand, 250);
 addEventListener('resize', positionTreeHand);
 function hover(id) { if (mode !== 'overview') id = null; if (id === hovered) return; hovered = id;
-  $$('.tag').forEach(t => { const on = t.dataset.id === id; t.classList.toggle('on', on); gsap.to(t, { y: on ? -6 : 0, scale: on ? 1.06 : 1, duration: .35, ease: 'back.out(2)' }); });
-  if (!id) { gsap.to('#spot', { opacity: 0, duration: .4 }); return; }
-  const P = PLACES.find(p => p.id === id), [cx, cy, rx, ry] = P.spot;
-  gsap.to('#spE', { attr: { cx, cy: cy + OY, rx: rx * 1.25, ry: ry * 1.25 }, duration: .45, ease: 'power2.out' }); gsap.to('#spot', { opacity: 1, duration: .4 }); Sound.init();
+  $$('.tag').forEach(t => { const on = t.dataset.id === id; t.classList.toggle('on', on); gsap.killTweensOf(t); gsap.to(t, { opacity: on ? 1 : 0, y: on ? -6 : -2, scale: on ? 1 : .97, duration: .2, ease: 'power2.out' }); });
 }
 const viewRect = P => { const [x, y, w, h] = P.view; return { x, y: y + OY, w, h }; };
-function showPan(on) { $$('.pan').forEach(b => { b.style.display = portrait() ? 'grid' : 'none'; gsap.to(b, { opacity: on ? 1 : 0, duration: .3 }); b.style.pointerEvents = on ? 'auto' : 'none'; }); }
+function showPan(on) { on = false; $$('.pan').forEach(b => { b.style.display = portrait() ? 'grid' : 'none'; gsap.to(b, { opacity: on ? 1 : 0, duration: .3 }); b.style.pointerEvents = on ? 'auto' : 'none'; }); }
 function panTo(dir) { const xs = PLACES.map(p => p.spot[0]); let k = 0; xs.forEach((x, n) => { if (Math.abs(x - ovX) < Math.abs(xs[k] - ovX)) k = n; }); ovX = xs[Math.max(0, Math.min(xs.length - 1, k + dir))]; camTo('ov', .8); }
-function showTags(on) { showPan(on); gsap.to('.tag', { opacity: on ? 1 : 0, y: on ? 0 : -8, duration: on ? .5 : .25, stagger: on ? .08 : 0, ease: on ? 'back.out(2)' : 'power1.in', onStart: () => $$('.tag').forEach(t => t.style.pointerEvents = on ? 'auto' : 'none') }); }
+function showTags(on) { showPan(on); hovered = null; $$('.tag').forEach(t => { gsap.killTweensOf(t); gsap.set(t, {opacity:0, y:0, scale:1}); t.style.pointerEvents='none'; }); }
 function showCall(on) { const c = $('#call'); c.style.pointerEvents = on ? 'auto' : 'none';
   if (on) { gsap.fromTo(c, { opacity: 0, scale: .3, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: .7, ease: 'back.out(1.8)' }); gsap.to(c, { y: -4, duration: 1.6, yoyo: true, repeat: -1, ease: 'sine.inOut', delay: .7 }); setTimeout(ringOnce, 500); }
   else { gsap.killTweensOf(c); gsap.to(c, { opacity: 0, scale: .6, duration: .3 }); } }
@@ -290,20 +287,41 @@ function openFocusedTree() {
   mode = 'moving'; $('#treePrompt').hidden = true; window.dispatchEvent(new Event('sw:open-tree'));
 }
 $('#treePrompt').addEventListener('click', openFocusedTree);
+let readingAgain = false;
+function closeReread() {
+  readingAgain = false; $('#intro').style.display = 'none'; $('#intro').style.pointerEvents = 'none';
+  $('#shade').style.opacity = 0; $('#shade').style.pointerEvents = 'none'; $('#view').classList.remove('dim');
+  $('#letterLauncher').hidden = false; setVillageFocused(false); $('#letterLauncher').focus({preventScroll:true});
+}
+function reopenLetter() {
+  if (mode !== 'overview' || readingAgain) return;
+  readingAgain = true; opened = true; $('#letterLauncher').hidden = true; setVillageFocused(true);
+  $('#intro').style.display = ''; $('#intro').style.pointerEvents = 'none';
+  gsap.set('#envWrap', {visibility:'hidden',opacity:0}); gsap.set(santa,{opacity:0});
+  $('#shade').style.opacity = 1; $('#shade').style.pointerEvents = 'auto'; $('#view').classList.add('dim');
+  const L = $('#letter'); fitLetter(); gsap.set('#letter .ln',{opacity:1,y:0});
+  gsap.set(L,{visibility:'visible',opacity:1,xPercent:-50,yPercent:-50,x:0,y:0,scale:1,scaleX:1,scaleY:1,rotation:0});
+  $('#enterBtn').childNodes.forEach(n=>{if(n.nodeType===Node.TEXT_NODE)n.textContent='Back to the village'});
+  $('#enterBtn').focus({preventScroll:true});
+}
+$('#letterLauncher').addEventListener('click', reopenLetter);
+$('#shade').addEventListener('click', () => { if (readingAgain) closeReread(); });
+addEventListener('keydown', e => { if (readingAgain && e.key === 'Escape') { e.preventDefault(); closeReread(); } });
 function stepInside() {
+  if (readingAgain) { closeReread(); return; }
   if (mode !== 'intro') return; setVillageFocused(true); mode = 'moving'; Sound.init(); Sound.whoosh();
-  const r = $('#enterBtn').getBoundingClientRect(); FX.burst(r.left + r.width / 2, r.top + r.height / 2, 70);
-  gsap.to('#letter', { y: -innerHeight * .75, rotation: -5, scale: .7, opacity: 0, duration: .85, ease: 'power3.in' });
-  breathe(false); gsap.set('#santaFlip', { scaleX: 1 }); pose('present');   // Santa simply walks away
-  setTimeout(() => { hop(true); gsap.to(santa, { x: innerWidth * .55, duration: 2.6, ease: 'sine.in', onComplete: () => { hop(false); gsap.set(santa, { opacity: 0 }); } }); }, 500);   // ...then walks off to the right
-  setTimeout(() => { $('#shade').style.opacity = 0; $('#view').classList.remove('dim'); }, 1600);
-  setTimeout(() => { $('#intro').style.pointerEvents = 'none'; focusId = 'tree'; Sound.whoosh();
-    camTo(viewRect(PLACES[1]), 1.8, 'power2.inOut', () => { mode = 'focus'; setBack(true); $('#intro').style.display = 'none'; $('#treePrompt').hidden = false; }); }, 2300);
+  const r = $('#enterBtn').getBoundingClientRect(), L = $('#letter'), box=L.getBoundingClientRect(); FX.burst(r.left+r.width/2,r.top+r.height/2,70);
+  const targetX = 52 - (box.left + box.width/2), targetY = innerHeight - 48 - (box.top + box.height/2);
+  gsap.to(L, {x:targetX,y:targetY,rotation:-5,scale:.12,opacity:.35,duration:1,ease:'power3.inOut'});
+  breathe(false); gsap.set('#santaFlip',{scaleX:1}); pose('present');
+  setTimeout(() => {hop(true);gsap.to(santa,{x:innerWidth*.55,duration:2.6,ease:'sine.in',onComplete:()=>{hop(false);gsap.set(santa,{opacity:0})}})},500);
+  setTimeout(() => {$('#shade').style.opacity=0;$('#view').classList.remove('dim')},700);
+  setTimeout(() => {$('#intro').style.display='none';$('#intro').style.pointerEvents='none';focusId=null;camTo('ov',1.4,'power2.inOut',()=>{mode='overview';setVillageFocused(false);showTags(true);$('#letterLauncher').hidden=false})},1000);
 }
 $('#enterBtn').addEventListener('click', stepInside);
 
 /* deep links for review: #village (overview), #calling (house 01) */
-if (window.SW_RETURN_TO_VILLAGE || location.hash === '#village' || location.hash === '#calling') { $('#intro').style.display = 'none'; mode = 'overview'; camTo('ov', 0); setTimeout(flySleigh, 400);
+if (window.SW_RETURN_TO_VILLAGE || location.hash === '#village' || location.hash === '#calling') { $('#intro').style.display = 'none'; mode = 'overview'; camTo('ov', 0); $('#letterLauncher').hidden = false; setTimeout(flySleigh, 400);
   if (location.hash === '#calling') { setVillageFocused(true); mode = 'focus'; focusId = 'calling'; camTo(viewRect(PLACES[0]), 0); setBack(true); showCall(true); } else showTags(true); }
 else playIntro();
 window.__dbg = { focus, overview, hover, openEnvelope, stepInside, cam, get mode() { return mode; } };

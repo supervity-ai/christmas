@@ -6,7 +6,7 @@ A Webflow-embeddable Christmas campaign, separated into scene markup, CSS, JavaS
 
 Village → Decorate the Tree → Santa's Desk → Special Delivery → Christmas Future. The first house is temporarily labelled Revealing Soon and is not enterable. The third building opens the fortune/globe scene, while the fifth opens the AI Opportunity Report scene; the village illustrations remain in place.
 
-After the opening letter, the village camera zooms to the tree. The visitor clicks the tree or the prompt to enter the decoration scene. Previous and Next follow the available order; Previous on the first section returns to the village, and the last section shows Previous only. Go to North Pole returns to the village overview. The tree stays mounted during scene changes, preserving its ornament state until reload. The bell and snowflake are temporarily hidden, and the completion message can be dismissed with its X. There is no all-gifts popup.
+After the opening letter, the camera opens the village overview. A small letter button at the bottom left lets visitors read it again. The available destinations can be selected directly; their labels appear on hover or keyboard focus. Animated elves use the supplied add-on. Previous and Next follow the available order; Previous on the first section returns to the village, and the last section shows Previous only. Go to North Pole returns to the village overview. The tree stays mounted during scene changes, preserving its ornament state until reload. The bell and snowflake are temporarily hidden, and the completion message can be dismissed with its X. There is no all-gifts popup.
 
 ## Section links
 
@@ -62,18 +62,18 @@ After changing any CSS, JS, markup, config, or media: commit and push the change
 
 ## Full-screen page and Home button
 
-The campaign uses the full dynamic viewport. Skip to Home appears only in the village and links to the Supervity homepage. Other sections have Go to North Pole at the upper left and Previous/Next at the bottom right. `assets/css/app.css` hides the existing Webflow elements `#nvabr-main` and `#footer-div` on pages that load this campaign stylesheet. For a clean Webflow page, remove or hide the header and footer there as well (without changing shared components on other pages). If the Webflow element IDs change, update those selectors. The Home destination can be changed with `links.home` in `assets/js/config.json`.
+The campaign uses the full dynamic viewport. A Supervity-logo Home icon appears in the village and links to the Supervity homepage. A muted looping loading video appears while scenes load, with a text fallback. Other sections have Go to North Pole at the upper left and Previous/Next at the bottom right. `assets/css/app.css` hides the existing Webflow elements `#nvabr-main` and `#footer-div` on pages that load this campaign stylesheet. For a clean Webflow page, remove or hide the header and footer there as well (without changing shared components on other pages). If the Webflow element IDs change, update those selectors. The Home destination can be changed with `links.home` in `assets/js/config.json`.
 
 ## Mobile touch and scrolling
 
-The campaign is a standalone full-screen page with page scrolling locked to reduce mobile bounce and white gaps. Horizontal swipes still pan the village, and ornaments still support touch dragging. Popups and third-party forms may have their own scrollable content. Do not use this layout on a page where other content needs to scroll underneath it.
+The campaign is a standalone full-screen page with page scrolling locked to reduce mobile bounce and white gaps. The portrait village overview fits all five locations on screen; ornaments still support touch dragging. Popups and third-party forms may have their own scrollable content. Do not use this layout on a page where other content needs to scroll underneath it.
 
 ## Configuration
 
 Edit `assets/js/config.json` before committing:
 
 - `links.deskReport` is the Thanksgiving AI Employee Opportunity Assessment Jotform. A manual click opens a new tab; after all desk tasks complete it opens as a popup so the delayed automatic action is not blocked by browser popup restrictions.
-- `links.checklist` is the Thanksgiving 2027 AI Readiness Checklist PDF, which downloads without opening another tab when the host allows cross-origin access; otherwise it opens in the same tab.
+- `links.checklist` is the supplied Holiday Playbook 2027 PDF URL for the readiness gift, which downloads without opening another tab when the host allows cross-origin access; otherwise it opens in the same tab.
 - The Bingo ornament opens the game directly; the built-in popup uses `scenes/tree/bingo.html`, `bingo.css`, and `bingo.js`. Its `links.bingo` value is not used. The popup loads html2canvas 1.4.1 from jsDelivr on demand for image export; its marks persist while the tree scene stays mounted.
 - `links.holidayList` points to the Holiday Playbook 2027 PDF in this repository via jsDelivr. It opens from the second tree ornament and is automatically downloaded.
 - `links.report` is the tree's Gartner/EMQ report gift and points to the Supervity report page; it is separate from the desk assessment.

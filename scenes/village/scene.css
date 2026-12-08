@@ -184,3 +184,20 @@ h1,h2,h3,.dear{text-wrap:balance}p{text-wrap:pretty}
 #villageTreeHand[hidden]{display:none}
 @keyframes villageTreeTap{0%,12%{opacity:0;transform:translate(24px,24px)}20%{opacity:1;transform:translate(0,0)}24%{opacity:1;transform:translate(0,0) scale(.85)}28%{opacity:1;transform:translate(0,0) scale(1)}36%,100%{opacity:0;transform:translate(10px,10px)}}
 @media(prefers-reduced-motion:reduce){#villageTreeHand{display:none!important}#treePrompt{animation:none}}
+
+/* ============ ELVES layer (living village) ============ */
+#elves{position:absolute;left:0;top:0;width:1877px;height:1056px;pointer-events:none;overflow:visible}
+#elves .elf{position:absolute;left:0;top:0;filter:brightness(.92) saturate(.95)}
+#elves .elf svg{display:block;overflow:visible}
+#elves .esnow{position:absolute;left:0;top:0;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;background:#F4F8FF}
+#elves .eball{position:absolute;left:0;top:0;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#D8E2F6);opacity:0}
+#elves .esp{position:absolute;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:radial-gradient(circle,#FFF6CC,rgba(255,214,120,.6) 40%,transparent 70%);mix-blend-mode:screen}
+
+#letterLauncher{position:fixed;z-index:41;left:max(18px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:6px 14px 6px 8px;border:1px solid #e9c778;border-radius:999px;color:#8e1a25;background:linear-gradient(#fffef8,#fff3dd);box-shadow:0 3px 0 #b38846,0 9px 24px #02081c59;font:700 13px/1 'Funnel Display',sans-serif;cursor:pointer}
+#letterLauncher svg{width:30px;height:24px;flex:none}#letterLauncher[hidden]{display:none}#letterLauncher:focus-visible{outline:3px solid #f4d27c;outline-offset:4px}
+@media(max-width:760px){#letterLauncher{left:14px;bottom:max(14px,env(safe-area-inset-bottom));min-height:44px}#letterLauncher span{display:none}#letterLauncher{width:48px;justify-content:center;padding:6px}}
+
+/* A full-width village panorama on phones; sky and snow continue beyond the artwork. */
+@media (max-aspect-ratio:1/1){#view.panorama{background:linear-gradient(180deg,#050e30 0%,#093176 55%,#154fac 76%,#3d74cb 100%)}#view.panorama #stage{-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 22%,#000 86%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0%,#000 22%,#000 86%,transparent 100%)}}
+
+.village-caption{display:none;position:fixed;top:18%;left:16px;right:16px;z-index:1;text-align:center;color:#fff;text-shadow:0 3px 14px #001536;font-family:'Funnel Display',sans-serif;pointer-events:none}.village-caption strong,.village-caption span{display:block}.village-caption strong{font-size:clamp(20px,6vw,26px);line-height:1.15}.village-caption span{margin-top:6px;color:#f4d27c;font-size:14px;font-weight:600}@media(max-aspect-ratio:1/1){#view.panorama .village-caption{display:block}}

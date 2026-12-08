@@ -8,7 +8,7 @@ const names = ['village', 'calling', 'tree', 'desk', 'delivery', 'future'];
 async function exists(p) { await access(path.join(root, p)); }
 await exists('assets/js/config.json');
 JSON.parse(await readFile(path.join(root, 'assets/js/config.json'), 'utf8'));
-for (const file of ['assets/js/app.js', 'scenes/tree/bingo.js', ...names.map(n => `scenes/${n}/scene.js`)]) {
+for (const file of ['assets/js/app.js', 'scenes/tree/bingo.js', 'scenes/village/elves.js', ...names.map(n => `scenes/${n}/scene.js`)]) {
   execFileSync(process.execPath, ['--check', path.join(root, file)], { stdio:'inherit' });
 }
 for (const name of names) {

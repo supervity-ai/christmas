@@ -1,11 +1,17 @@
-GARTNER REPORT LINK — PARTIAL UPDATE
+LIVING VILLAGE, VIDEO LOADER & DOWNLOAD — PARTIAL UPDATE
+Base commit: eadd4c5eccfe60048f6d52ce477e830b139ef3fa
 
-Base commit: 6c2b779055b6220becf76706ac03919d684d601a
-
-Replace these files in your existing repository:
+Copy these files into the matching paths in your existing GitHub repository; replace existing files and add the new elves.js:
+  assets/css/app.css
+  assets/js/app.js
   assets/js/config.json
+  scenes/village/markup.html
+  scenes/village/scene.css
+  scenes/village/scene.js
+  scenes/village/elves.js (new)
+  scripts/check.mjs
   README.md
 
-The tree's star gift now opens the supplied Gartner report landing page in a new tab. The AI Opportunity Report, Holiday Playbook, and other links are unchanged. README.md is updated to match the new configuration.
+Keep every other file, particularly assets/media/loading-video.mp4 and the original elves add-on, already present at the base commit. Commit and push to main. Let me know when pushed to receive the commit-pinned Webflow embed and then republish Webflow.
 
-Commit and push to main, then let me know so I can provide the new commit-pinned Webflow embed. Publish after updating the embed.
+The first house stays unavailable. The readiness gift downloads the supplied Holiday Playbook 2027 PDF as explicitly confirmed. The separate holiday gift remains unchanged. On phones the complete village is shown at once and destinations can be tapped; on desktop labels appear on hover or keyboard focus. The visitor can reopen Santa's letter from the bottom-left button.

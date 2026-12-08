@@ -15,10 +15,10 @@
   document.head.appendChild(css);
   root.innerHTML = `
     <div class="sw-stage">
-      <a class="sw-home" href="https://www.supervity.ai/" aria-label="Go to Supervity homepage"><img src="${base}assets/media/shared/supervity-icon-black.png" alt="" aria-hidden="true"><span>Skip to Home</span></a>
+      <a class="sw-home" href="https://www.supervity.ai/" aria-label="Go to Supervity homepage"><img src="${base}assets/media/shared/supervity-icon-black.png" alt="" aria-hidden="true"></a>
       <button class="sw-north" type="button" hidden aria-label="Go to North Pole"><span class="sw-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 6 9 12l6 6"/></svg></span><span>Go to North Pole</span></button>
       <nav class="sw-scene-nav" hidden aria-label="Section navigation"><button class="sw-prev" type="button" aria-label="Previous section"><span class="sw-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 6 9 12l6 6"/></svg></span><span>Prev</span></button><button class="sw-next" type="button" aria-label="Next section"><span>Next</span><span class="sw-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span></button></nav>
-      <p class="sw-status" role="status">Loading Santa's World…</p>
+      <div class="sw-loader"><video class="sw-load-backdrop" src="${base}assets/media/loading-video.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video><video class="sw-load-video" src="${base}assets/media/loading-video.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video><p class="sw-status" role="status">Loading Santa's World…</p></div>
       <iframe class="sw-main" title="Santa's World interactive experience" hidden sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" allow="autoplay"></iframe>
       <iframe class="sw-tree" title="Decorate Santa's Christmas tree" hidden sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-downloads" allow="autoplay"></iframe>
       <iframe class="sw-prediction" title="Christmas future prediction" hidden sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" allow="autoplay"></iframe>
@@ -33,7 +33,12 @@
   const main = root.querySelector('.sw-main');
   const tree = root.querySelector('.sw-tree');
   const prediction = root.querySelector('.sw-prediction');
-  const status = root.querySelector('.sw-status');
+  const status = root.querySelector('.sw-status'), loader = root.querySelector('.sw-loader'), loadVideo = root.querySelector('.sw-load-video');
+  loadVideo.addEventListener('error', () => loader.classList.add('sw-video-failed'));
+  function loading(on) { loader.hidden = !on; const videos=loader.querySelectorAll('video'); videos.forEach(video=>{if (on && !matchMedia('(prefers-reduced-motion: reduce)').matches) { const p=video.play(); if(p && p.catch) p.catch(e=>{if (video === loadVideo && !loader.hidden && e.name !== 'AbortError') loader.classList.add('sw-video-failed')}); } else video.pause(); }); }
+  function loadingError(message) { loader.hidden=false; loader.querySelectorAll('video').forEach(video=>video.pause()); loader.classList.add('sw-video-failed'); status.textContent=message; }
+  loading(true);
+
   const dialog = root.querySelector('.sw-dialog');
   const formFrame = root.querySelector('.sw-form');
   const formLink = root.querySelector('.sw-form-link');
@@ -100,6 +105,7 @@
       '<scr'+'ipt>const SW_BOOT=' + boot + ';window.SW_CONFIG=SW_BOOT.config;window.SW_MEDIA=SW_BOOT.media;window.SW_RETURN_TO_VILLAGE=SW_BOOT.returning;</scr'+'ipt>' +
       '<scr'+'ipt src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></scr'+'ipt>' +
       markup + '<scr'+'ipt src="' + scene + 'scene.js"></scr'+'ipt>' +
+      (name === 'village' ? '<scr'+'ipt src="' + scene + 'elves.js"></scr'+'ipt>' : '') +
       (name === 'tree' ? '<link rel="stylesheet" href="' + scene + 'bingo.css">' + bingoMarkup + '<scr'+'ipt src="' + scene + 'bingo.js"></scr'+'ipt>' : '');
   }
   function bindFrame(frame, name) {
@@ -197,7 +203,7 @@
       north.hidden = covered; nav.hidden = covered;
     }
     main.hidden = true; tree.hidden = true; prediction.hidden = true;
-    status.textContent = 'Loading Santa’s World…';
+    status.textContent = 'Loading Santa’s World…'; loader.classList.remove('sw-video-failed'); loading(true);
     try {
       if (name === 'tree' || name === 'future') {
         if (!treeReady) { await load(tree, 'tree', false); treeReady = true; }
@@ -214,8 +220,9 @@
         if (token !== request) return;
         main.hidden = false;
       }
+      if (token === request) loading(false);
     } catch (e) {
-      if (token === request) status.textContent = 'Unable to load this section. Check your connection and reload the page.';
+      if (token === request) loadingError('Unable to load this section. Check your connection and reload the page.');
       console.error('Santa’s World:', e);
     }
   }
@@ -229,7 +236,7 @@
     if (!r.ok) throw new Error('Could not load config.json (HTTP ' + r.status + ')');
     return r.json();
   }).then(data => { config = data; home.href = data.links.home || 'https://www.supervity.ai/'; const route = fromHash(); return route ? show(route.name, { overview:route.key === 'santas-calling', preserveCalling:route.key === 'santas-calling' }) : show('village'); }).catch(e => {
-    status.textContent = 'Unable to load Santa’s World. Check your connection and reload the page.';
+    loadingError('Unable to load Santa’s World. Check your connection and reload the page.');
     console.error('Santa’s World:', e);
   });
 })();
