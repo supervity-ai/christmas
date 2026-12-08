@@ -76,7 +76,8 @@ Edit `assets/js/config.json` before committing:
 - `links.checklist` is the Thanksgiving 2027 AI Readiness Checklist PDF, which downloads without opening another tab when the host allows cross-origin access; otherwise it opens in the same tab.
 - The Bingo ornament opens the game directly; the built-in popup uses `scenes/tree/bingo.html`, `bingo.css`, and `bingo.js`. Its `links.bingo` value is not used. The popup loads html2canvas 1.4.1 from jsDelivr on demand for image export; its marks persist while the tree scene stays mounted.
 - `links.holidayList` points to the Holiday Playbook 2027 PDF in this repository via jsDelivr. It opens from the second tree ornament and is automatically downloaded.
-- `links.tokenGuide`, `wallpapers`, and `report` are intentionally blank because matching URLs were not provided. Their buttons do nothing until configured. `report` is the tree's Gartner/EMQ gift, not the desk assessment.
+- `links.report` is the tree's Gartner/EMQ report gift and points to the Supervity report page; it is separate from the desk assessment.
+- `links.tokenGuide` and `wallpapers` are intentionally blank because matching URLs were not provided. Their buttons do nothing until configured.
 - `videos.main`, `t1`, `t2`, and `t3` are blank until you add direct video URLs. A Jotform or other destination may have separate privacy, cookie and security requirements.
 
 Scene sound-effect controls are hidden and scene sound effects are muted. Video audio, when supplied, is controlled by the video player.

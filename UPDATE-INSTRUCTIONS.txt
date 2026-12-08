@@ -1,11 +1,11 @@
-CHRISTMAS NAVIGATION BUTTON STYLE — PARTIAL UPDATE
+GARTNER REPORT LINK — PARTIAL UPDATE
 
-Base commit: a38e6fb179ff891ab9980fca7de3a12b30c8f048
+Base commit: 6c2b779055b6220becf76706ac03919d684d601a
 
-Replace these two matching files in your existing GitHub repository:
-  assets/css/app.css
-  assets/js/app.js
+Replace these files in your existing repository:
+  assets/js/config.json
+  README.md
 
-Keep all other files. Commit and push to main. Let me know when pushed so I can provide the new commit-pinned Webflow embed. Your existing embed remains pinned to the previous commit until replaced and published.
+The tree's star gift now opens the supplied Gartner report landing page in a new tab. The AI Opportunity Report, Holiday Playbook, and other links are unchanged. README.md is updated to match the new configuration.
 
-This changes the appearance and arrow icons of Go to North Pole, Prev, and Next; their destinations, visibility and scene order are unchanged.
+Commit and push to main, then let me know so I can provide the new commit-pinned Webflow embed. Publish after updating the embed.
