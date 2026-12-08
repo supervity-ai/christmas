@@ -1,17 +1,11 @@
-AI BINGO 2026 + VILLAGE TREE TAP HINT — PARTIAL UPDATE
+CHRISTMAS NAVIGATION BUTTON STYLE — PARTIAL UPDATE
 
-Base commit: 364bf723f961ba32b6a2ae1cb079b4e0ed8d23d3
+Base commit: a38e6fb179ff891ab9980fca7de3a12b30c8f048
 
-Copy the six files in scenes/ into the matching paths in your existing GitHub repository, replacing those files. Preserve all other repository files. Do not upload this instructions file as application code.
+Replace these two matching files in your existing GitHub repository:
+  assets/css/app.css
+  assets/js/app.js
 
-Changed files:
-  scenes/tree/bingo.html
-  scenes/tree/bingo.css
-  scenes/tree/bingo.js
-  scenes/village/markup.html
-  scenes/village/scene.css
-  scenes/village/scene.js
+Keep all other files. Commit and push to main. Let me know when pushed so I can provide the new commit-pinned Webflow embed. Your existing embed remains pinned to the previous commit until replaced and published.
 
-Commit and push the changes to main. Send the new commit SHA (or let me know once pushed) so I can give you the commit-pinned Webflow embed. The existing embed will not pick up the new code while it is pinned to an older commit.
-
-The sample's preview background is deliberately not included. Bingo remains hidden until opened through the tree ornament; the village tree still requires a visitor click or tap.
+This changes the appearance and arrow icons of Go to North Pole, Prev, and Next; their destinations, visibility and scene order are unchanged.

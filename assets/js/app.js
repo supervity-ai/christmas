@@ -16,8 +16,8 @@
   root.innerHTML = `
     <div class="sw-stage">
       <a class="sw-home" href="https://www.supervity.ai/" aria-label="Go to Supervity homepage"><img src="${base}assets/media/shared/supervity-icon-black.png" alt="" aria-hidden="true"><span>Skip to Home</span></a>
-      <button class="sw-north" type="button" hidden aria-label="Go to North Pole"><span aria-hidden="true">‹</span> Go to North Pole</button>
-      <nav class="sw-scene-nav" hidden aria-label="Section navigation"><button class="sw-prev" type="button">← Prev</button><button class="sw-next" type="button">Next →</button></nav>
+      <button class="sw-north" type="button" hidden aria-label="Go to North Pole"><span class="sw-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 6 9 12l6 6"/></svg></span><span>Go to North Pole</span></button>
+      <nav class="sw-scene-nav" hidden aria-label="Section navigation"><button class="sw-prev" type="button" aria-label="Previous section"><span class="sw-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 6 9 12l6 6"/></svg></span><span>Prev</span></button><button class="sw-next" type="button" aria-label="Next section"><span>Next</span><span class="sw-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span></button></nav>
       <p class="sw-status" role="status">Loading Santa's World…</p>
       <iframe class="sw-main" title="Santa's World interactive experience" hidden sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" allow="autoplay"></iframe>
       <iframe class="sw-tree" title="Decorate Santa's Christmas tree" hidden sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-downloads" allow="autoplay"></iframe>
