@@ -1,17 +1,8 @@
-LIVING VILLAGE, VIDEO LOADER & DOWNLOAD — PARTIAL UPDATE
-Base commit: eadd4c5eccfe60048f6d52ce477e830b139ef3fa
+CHRISTMAS LIVING VILLAGE + LOADING VIDEO — UPDATE
 
-Copy these files into the matching paths in your existing GitHub repository; replace existing files and add the new elves.js:
-  assets/css/app.css
-  assets/js/app.js
-  assets/js/config.json
-  scenes/village/markup.html
-  scenes/village/scene.css
-  scenes/village/scene.js
-  scenes/village/elves.js (new)
-  scripts/check.mjs
-  README.md
+The repository files in this package have already been verified on GitHub at:
+b7bfb66316c2f99b8617114f91c0fb1a16e53233
 
-Keep every other file, particularly assets/media/loading-video.mp4 and the original elves add-on, already present at the base commit. Commit and push to main. Let me know when pushed to receive the commit-pinned Webflow embed and then republish Webflow.
+To activate the video immediately, copy all of WEBFLOW-EMBED.txt into the existing Webflow Code Embed element, replacing the old embed, and publish the page. This embed displays the video while the campaign script loads, as well as while scenes load. A text fallback is provided for video failure and reduced-motion settings.
 
-The first house stays unavailable. The readiness gift downloads the supplied Holiday Playbook 2027 PDF as explicitly confirmed. The separate holiday gift remains unchanged. On phones the complete village is shown at once and destinations can be tapped; on desktop labels appear on hover or keyboard focus. The visitor can reopen Santa's letter from the bottom-left button.
+The assets/, scenes/, scripts/, and README.md files are included as the complete partial update for reference or re-upload; preserve all other repository files if applying them. The loading video is included at assets/media/loading-video.mp4. Do not delete existing files from the repository. The separate WEBFLOW-EMBED.txt is for Webflow and need not be pushed to GitHub. If any application file is changed after this verified commit, ask for a newly pinned embed after pushing those changes.
