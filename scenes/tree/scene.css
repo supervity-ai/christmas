@@ -208,3 +208,6 @@ html,body{height:100%;margin:0;background:#0B1645;overflow:hidden}
 .dt .dt-note .dt-note-close{position:absolute;top:2px;right:2px;width:38px;height:38px;margin:0;padding:0;display:grid;place-items:center;border:0;box-shadow:none;background:transparent;color:#8e1a1f;font:26px/1 Arial,sans-serif}
 .dt-note b{padding-right:24px}
 .dt .dt-back,.dt .nx{display:none!important}
+
+/* Download preparation and retry feedback */
+.dt .sw-download-status{position:relative;z-index:2;margin:12px auto 0;max-width:320px;font:500 14px/1.4 Geologica,sans-serif;color:#5b2b22;text-align:center}.dt .dt-cta.sw-downloading{cursor:wait;opacity:.7;animation:none;transform:none}.dt .dt-cta.sw-downloading::after{animation:none}

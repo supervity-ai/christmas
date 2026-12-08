@@ -104,3 +104,6 @@ html,body{height:100%;margin:0;background:#2A0E0C;overflow:hidden}
 @media(max-height:400px) and (min-aspect-ratio:1/1){.sp-card .sp-holly{width:36px}.sp-holly-tl{left:14px;top:12px}.sp-holly-br{right:14px;bottom:12px}}
 
 .sp .sp-back,.sp .nx{display:none!important}
+
+/* Download preparation and retry feedback */
+.sp .sw-download-status{position:relative;z-index:2;margin:12px auto 0;max-width:320px;font:500 14px/1.4 Geologica,sans-serif;color:#5b2b22;text-align:center}.sp .sp-cta.sw-downloading{cursor:wait;opacity:.7;animation:none;transform:none}.sp .sp-cta.sw-downloading::after{animation:none}

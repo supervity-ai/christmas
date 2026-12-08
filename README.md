@@ -4,7 +4,7 @@ A Webflow-embeddable Christmas campaign, separated into scene markup, CSS, JavaS
 
 ## Scene order
 
-Village → Decorate the Tree → Santa's Desk → Special Delivery → Christmas Future. The first house is temporarily labelled Revealing Soon and is not enterable. The third building opens the fortune/globe scene, while the fifth opens the AI Opportunity Report scene; the village illustrations remain in place.
+Village → Decorate the Tree → Santa's Desk → Special Delivery → Christmas Future. The first house is temporarily labelled Revealing Soon and is not enterable. The third building opens the AI Opportunity Report scene, while the fifth opens the fortune/globe scene; the village illustrations remain in place.
 
 After the opening letter, the camera opens the village overview. A small letter button at the bottom left lets visitors read it again. The available destinations can be selected directly; their labels appear on hover or keyboard focus. Animated elves use the supplied add-on. Previous and Next follow the available order; Previous on the first section returns to the village, and the last section shows Previous only. Go to North Pole returns to the village overview. The tree stays mounted during scene changes, preserving its ornament state until reload. The bell and snowflake are temporarily hidden, and the completion message can be dismissed with its X. There is no all-gifts popup.
 
@@ -14,9 +14,9 @@ The loader accepts the following fragments on the campaign page (for example, `h
 
 - `#santas-calling` — North Pole overview, with the first house marked Revealing Soon until it is available.
 - `#decorate-the-tree` — tree decorations.
-- `#santas-desk` — third building, the globe and fortune.
+- `#santas-desk` — third building, the AI Opportunity Report scene.
 - `#special-delivery` — delivery and checklist.
-- `#christmas-future` — fifth building, the AI Opportunity Report scene.
+- `#christmas-future` — fifth building, the globe and fortune.
 
 In-app section navigation updates the URL fragment; changing a recognized fragment while the page is open navigates to that scene. Go to North Pole clears these section fragments.
 
@@ -62,7 +62,7 @@ After changing any CSS, JS, markup, config, or media: commit and push the change
 
 ## Full-screen page and Home button
 
-The campaign uses the full dynamic viewport. A Supervity-logo Home icon appears in the village and links to the Supervity homepage. A muted looping loading video appears while scenes load, with a text fallback. Other sections have Go to North Pole at the upper left and Previous/Next at the bottom right. `assets/css/app.css` hides the existing Webflow elements `#nvabr-main` and `#footer-div` on pages that load this campaign stylesheet. For a clean Webflow page, remove or hide the header and footer there as well (without changing shared components on other pages). If the Webflow element IDs change, update those selectors. The Home destination can be changed with `links.home` in `assets/js/config.json`.
+The campaign uses the full dynamic viewport. A Supervity-logo Home icon appears in the village and links to the Supervity homepage. The muted three-second video plays once on Next and village destination clicks, but not on page load, Previous or Go to North Pole. It uses a text fallback if playback fails. Other sections have Go to North Pole at the upper left and Previous/Next at the bottom right. `assets/css/app.css` hides the existing Webflow elements `#nvabr-main` and `#footer-div` on pages that load this campaign stylesheet. For a clean Webflow page, remove or hide the header and footer there as well (without changing shared components on other pages). If the Webflow element IDs change, update those selectors. The Home destination can be changed with `links.home` in `assets/js/config.json`.
 
 ## Mobile touch and scrolling
 
@@ -72,7 +72,7 @@ The campaign is a standalone full-screen page with page scrolling locked to redu
 
 Edit `assets/js/config.json` before committing:
 
-- `links.deskReport` is the Thanksgiving AI Employee Opportunity Assessment Jotform. A manual click opens a new tab; after all desk tasks complete it opens as a popup so the delayed automatic action is not blocked by browser popup restrictions.
+- `links.deskReport` is the Thanksgiving AI Employee Opportunity Assessment Jotform. Both a manual click and the automatic action after desk tasks complete open the form in the in-page popup.
 - `links.checklist` is the supplied Holiday Playbook 2027 PDF URL for the readiness gift, which downloads without opening another tab when the host allows cross-origin access; otherwise it opens in the same tab.
 - The Bingo ornament opens the game directly; the built-in popup uses `scenes/tree/bingo.html`, `bingo.css`, and `bingo.js`. Its `links.bingo` value is not used. The popup loads html2canvas 1.4.1 from jsDelivr on demand for image export; its marks persist while the tree scene stays mounted.
 - `links.holidayList` points to the Holiday Playbook 2027 PDF in this repository via jsDelivr. It opens from the second tree ornament and is automatically downloaded.
@@ -103,3 +103,6 @@ Also manually test the published Webflow page, including Previous/Next, each vil
 ## Source
 
 Adapted from `vishaltestin/supervity-chirstmas`, commit `7068c75a4e575b22d18d8d8404ce01855ab966ef`, and the Thanksgiving repository for the form and checklist destinations. Verify that you have the appropriate rights to publish the supplied assets and third-party content.
+
+### Gift and form behavior
+Tree gift reveals appear shortly after an ornament is placed; the tree finale no longer shows Santa or a speech bubble. The readiness checklist shows download preparation, blocks duplicate starts while preparing, and offers a retry if preparation fails. Jotform links open in the in-page assessment dialog.

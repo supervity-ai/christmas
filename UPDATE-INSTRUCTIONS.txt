@@ -1,8 +1,13 @@
-CHRISTMAS LIVING VILLAGE + LOADING VIDEO — UPDATE
+CHRISTMAS VILLAGE — COMBINED UPDATE
 
-The repository files in this package have already been verified on GitHub at:
-b7bfb66316c2f99b8617114f91c0fb1a16e53233
+This partial update is based on repository commit c540cabac3a01f9527f41e586a1ac447f741b294 and INCLUDES the previously delivered, unpushed forward-transition and scene-order changes. It is not a full repository: do not delete or replace files not included here.
 
-To activate the video immediately, copy all of WEBFLOW-EMBED.txt into the existing Webflow Code Embed element, replacing the old embed, and publish the page. This embed displays the video while the campaign script loads, as well as while scenes load. A text fallback is provided for video failure and reduced-motion settings.
+Copy the contents of this ZIP into the root of the christmas repository, preserving the folder paths and replacing the matching files. Commit and push the changes to the main branch. Existing media, configuration, and other scene files remain in place.
 
-The assets/, scenes/, scripts/, and README.md files are included as the complete partial update for reference or re-upload; preserve all other repository files if applying them. The loading video is included at assets/media/loading-video.mp4. Do not delete existing files from the repository. The separate WEBFLOW-EMBED.txt is for Webflow and need not be pushed to GitHub. If any application file is changed after this verified commit, ask for a newly pinned embed after pushing those changes.
+This includes:
+- Tree: Santa and the message are removed; ornament gifts appear sooner.
+- Checklist download: visible preparation/status, duplicate-click protection and retry on failure.
+- Jotform links open in the in-page dialog, including the manually clicked desk button.
+- Previously delivered 3-second forward-only transition and restored Tree > Desk > Delivery > Future sequence.
+
+IMPORTANT: after pushing, the Webflow embed must also be completely replaced and Webflow republished. The previously supplied embed still shows a boot video on page load. Send the new GitHub commit to your assistant so a new embed can be pinned to it; do not use the old boot-video embed.

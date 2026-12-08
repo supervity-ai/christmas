@@ -19,5 +19,5 @@ for (const name of names) {
 }
 for (const file of ['scenes/tree/bingo.html', 'scenes/tree/bingo.css']) await exists(file);
 const app = await readFile(path.join(root, 'assets/js/app.js'), 'utf8');
-if (!app.includes("tree:'future', future:'delivery', delivery:'desk'")) throw new Error('Unexpected scene order');
+if (!app.includes("tree:'desk', desk:'delivery', delivery:'future'")) throw new Error('Unexpected scene order');
 console.log('Checks passed: JavaScript syntax, configuration, scene files, media folders, and scene order.');

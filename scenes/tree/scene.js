@@ -148,7 +148,7 @@ function hang(id, d) { busy = true; const G = ORN[id].g, W = sizeOnTree(id), H =
     h.addEventListener('click', () => { if (!busy) openCard(id, h); });
     Sound.hang(); const c = h.getBoundingClientRect(); FX.burst(c.left + c.width / 2, c.top + c.height / 2, 24);
     if (id !== 'star') gsap.fromTo(h, { rotation: 14 }, { rotation: 0, duration: 1.4, ease: 'elastic.out(1.4,.25)' });
-    addTier(); if (Object.values(ORN).filter(o => o.hung).length >= 2) $('#nx').classList.add('show'); setTimeout(() => reveal(id, h), 650);
+    addTier(); if (Object.values(ORN).filter(o => o.hung).length >= 2) $('#nx').classList.add('show'); setTimeout(() => reveal(id, h), 50);
   } }); }
 function reveal(id, h) { const c = () => { const r = h.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height * .58]; };
   const tl = gsap.timeline({ onComplete: () => openCard(id, h) });
@@ -169,6 +169,7 @@ function reveal(id, h) { const c = () => { const r = h.getBoundingClientRect(); 
     tl.to(h.querySelector('.halo'), { opacity: 1, scale: 1.6, svgOrigin: '50 52', duration: .5, ease: 'power2.out' }).add(() => { const [x, y] = c(); FX.burst(x, y, 80); Sound.reveal(); }, '<')
       .to('#dtTreeGlow', { opacity: 1, duration: .5, yoyo: true, repeat: 1 }, '<').to(h.querySelector('.halo'), { opacity: .7, scale: 1.2, duration: .5 });
   }
+  tl.timeScale(5); // Keep each reveal, but bring the gift up promptly after placement.
 }
 
 /* ---------- the gift tag ---------- */
@@ -184,7 +185,7 @@ function openCard(id, h) {
   const f = card.getBoundingClientRect();
   gsap.set('#dtScrim', { visibility: 'visible' }); gsap.to('#dtScrim', { opacity: 1, duration: .4 });
   gsap.fromTo(card, { x: r.left + r.width / 2 - (f.left + f.width / 2), y: r.top + r.height / 2 - (f.top + f.height / 2), scale: .08, rotationY: 90, opacity: 0 },
-    { x: 0, y: 0, scale: 1, rotationY: 0, opacity: 1, duration: .85, ease: 'back.out(1.25)', transformPerspective: 1200 });
+    { x: 0, y: 0, scale: 1, rotationY: 0, opacity: 1, duration: .45, ease: 'back.out(1.25)', transformPerspective: 1200 });
   gsap.fromTo('#dtMini', { rotation: -12 }, { rotation: 0, duration: 1.4, ease: 'elastic.out(1.4,.3)', delay: .5 });
 }
 function closeCard() { if (!openId) return; const h = $('.dt-hung[data-id="' + openId + '"]'), r = h.getBoundingClientRect(), f = card.getBoundingClientRect(); openId = null;
@@ -204,14 +205,11 @@ function finale() { done = true; root.classList.add('dt-complete'); Sound.finale
   gsap.to(tg, { opacity: 1, duration: .6 }).then(() => gsap.to(tg, { opacity: .55, duration: 1.6, yoyo: true, repeat: -1, ease: 'sine.inOut' }));
   $$('.dt-hung').forEach((h, i) => { gsap.fromTo(h, { rotation: 0 }, { rotation: i % 2 ? 10 : -10, duration: .3, yoyo: true, repeat: 3, delay: i * .12, ease: 'sine.inOut' }); setTimeout(() => { const r = h.getBoundingClientRect(); FX.burst(r.left + r.width / 2, r.top + r.height / 2, 30); }, i * 140); });
   gsap.to(caseEl, { opacity: 0, y: 30, duration: .6 });
-  setTimeout(() => { gsap.set(['#dtSanta', '#dtNote'], { visibility: 'visible' });
-    gsap.fromTo('#dtSanta', { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: .7, ease: 'back.out(1.6)' });
-    gsap.fromTo('#dtNote', { opacity: 0, scale: .5 }, { opacity: 1, scale: 1, duration: .5, delay: .5, ease: 'back.out(2)' }); }, 2600);
+
 
 }
 let allOpen = false;
 function closeAll() {}
-$('#dtNoteClose').addEventListener('click', () => gsap.to('#dtNote', { opacity: 0, duration: .25, onComplete: () => gsap.set('#dtNote', { visibility: 'hidden' }) }));
 
 /* ---------- arriving + leaving ---------- */
 function arrive() { layoutLeft(); document.fonts && document.fonts.ready.then(() => { layoutLeft(); Object.assign(cam, camFor()); apply(); }); Object.assign(cam, camFor(1.18)); apply(); const t = camFor();
