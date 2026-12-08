@@ -114,7 +114,7 @@
     }
     return templateCache.get(url);
   }
-  function sceneMarkup(name, markup, returning, bingoMarkup) {
+  function sceneMarkup(name, markup, returning, bingoMarkup, prepareOnly) {
     const scene = base + 'scenes/' + name + '/';
     const media = base + 'assets/media/' + name + '/';
     const boot = JSON.stringify({ config, media, returning }).replace(/</g, '\\u003c');
@@ -126,11 +126,12 @@
       '<link rel="stylesheet" href="' + fontBase + 'geologica@5.2.8/400.css">' +
       '<link rel="stylesheet" href="' + fontBase + 'geologica@5.2.8/600.css">' +
       '<link rel="stylesheet" href="' + scene + 'scene.css">' +
+      '<style>#dtFade,#sdFade,#spFade,#cfFade,#fadeIn{display:none!important}</style>' +
       '<scr'+'ipt>const SW_BOOT=' + boot + ';window.SW_CONFIG=SW_BOOT.config;window.SW_MEDIA=SW_BOOT.media;window.SW_RETURN_TO_VILLAGE=SW_BOOT.returning;</scr'+'ipt>' +
       '<scr'+'ipt src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></scr'+'ipt>' +
-      markup + '<scr'+'ipt src="' + scene + 'scene.js"></scr'+'ipt>' +
-      (name === 'village' ? '<scr'+'ipt src="' + scene + 'elves.js"></scr'+'ipt>' : '') +
-      (name === 'tree' ? '<link rel="stylesheet" href="' + scene + 'bingo.css">' + bingoMarkup + '<scr'+'ipt src="' + scene + 'bingo.js"></scr'+'ipt>' : '');
+      markup + (prepareOnly ? '' : '<scr'+'ipt src="' + scene + 'scene.js"></scr'+'ipt>') +
+      (name === 'village' ? (prepareOnly ? '' : '<scr'+'ipt src="' + scene + 'elves.js"></scr'+'ipt>') : '') +
+      (name === 'tree' ? '<link rel="stylesheet" href="' + scene + 'bingo.css">' + bingoMarkup + (prepareOnly ? '' : '<scr'+'ipt src="' + scene + 'bingo.js"></scr'+'ipt>') : '');
   }
   function bindFrame(frame, name) {
     const doc = frame.contentDocument;
@@ -235,15 +236,28 @@
       }
     }, true);
   }
-  async function load(frame, name, returning) {
+  async function load(frame, name, returning, prepareOnly = false) {
     const markup = await getText(base + 'scenes/' + name + '/markup.html');
     const bingoMarkup = name === 'tree' ? await getText(base + 'scenes/tree/bingo.html') : '';
     await new Promise((resolve, reject) => {
       frame.onload = () => {
         try { bindFrame(frame, name); resolve(); } catch (e) { reject(e); }
       };
-      frame.srcdoc = sceneMarkup(name, markup, returning, bingoMarkup);
+      frame.srcdoc = sceneMarkup(name, markup, returning, bingoMarkup, prepareOnly);
     });
+  }
+  // The iframe, images, CSS and script downloads are prepared behind the clip.
+  // Start scene scripts only after the clip, so entrance animations remain visible.
+  function sceneScripts(name) {
+    return ['scene.js', ...(name === 'village' ? ['elves.js'] : []), ...(name === 'tree' ? ['bingo.js'] : [])]
+      .map(file => base + 'scenes/' + name + '/' + file);
+  }
+  function activate(frame, scripts) {
+    for (const {url, text} of scripts) {
+      const script = frame.contentDocument.createElement('script');
+      script.textContent = text + '\n//# sourceURL=' + url;
+      frame.contentDocument.body.appendChild(script);
+    }
   }
   async function show(name, options = {}) {
     if (!names.includes(name)) return;
@@ -251,6 +265,11 @@
     const token = ++request;
     const returning = name === 'village' && (current !== '' || options.overview);
     current = name;
+    const preview = name === 'calling' ? 'village' : name;
+    if (root.dataset.scenePreview !== preview) {
+      root.style.setProperty('--sw-preview', 'url("' + base + 'assets/media/previews/' + preview + '.webp")');
+      root.dataset.scenePreview = preview;
+    }
     root.classList.toggle('sw-is-village', name === 'village');
     home.hidden = name !== 'village'; north.hidden = name === 'village'; nav.hidden = name === 'village';
     root.classList.toggle('sw-is-tree', name === 'tree');
@@ -267,29 +286,23 @@
     status.textContent = 'Loading Santa’s World…';
     const clip = loading(options.animate ? 'animated' : 'quiet');
     try {
-      // Fetch markup while the transition plays, then initialize the scene so its
-      // own entrance animations don't finish hidden behind the loading video.
-      if (options.animate) {
-        const preloads = [getText(base + 'scenes/' + name + '/markup.html')];
-        if (name === 'tree') preloads.push(getText(base + 'scenes/tree/bingo.html'));
-        await Promise.all([clip, ...preloads]);
+      const frame = name === 'tree' ? tree : name === 'future' ? prediction : main;
+      const cached = name === 'tree' ? treeReady : name === 'future' ? futureReady : false;
+      // Prepare the next scene concurrently with the full video, but defer its
+      // interactive entrance until the video ends. Cached scenes need no reload.
+      if (!cached && options.animate) {
+        const scripts = sceneScripts(name).map(url => getText(url).then(text => ({url, text})));
+        const [, , sources] = await Promise.all([clip, load(frame, name, returning, true), Promise.all(scripts)]);
         if (token !== request) return;
-      }
-      if (name === 'tree' || name === 'future') {
-        if (!treeReady) { await load(tree, 'tree', false); treeReady = true; }
-        if (token !== request) return;
-        // Keep the tree hidden while the future loads; otherwise it flashes after delivery.
-        if (name === 'tree') tree.hidden = false;
-        if (name === 'future') {
-          if (!futureReady) { await load(prediction, 'future', false); futureReady = true; }
-          if (token !== request) return;
-          prediction.hidden = false;
-        }
+        activate(frame, sources);
       } else {
-        await load(main, name, returning);
-        if (token !== request) return;
-        main.hidden = false;
+        if (!cached) await load(frame, name, returning);
+        if (options.animate) await clip;
       }
+      if (token !== request) return;
+      if (name === 'tree') treeReady = true;
+      if (name === 'future') futureReady = true;
+      frame.hidden = false;
       if (token === request) loading('hide');
     } catch (e) {
       if (token === request) loadingError('Unable to load this section. Check your connection and reload the page.');

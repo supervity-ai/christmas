@@ -106,3 +106,6 @@ Adapted from `vishaltestin/supervity-chirstmas`, commit `7068c75a4e575b22d18d8d8
 
 ### Gift and form behavior
 Tree gift reveals appear shortly after an ornament is placed; the tree finale no longer shows Santa or a speech bubble. The readiness checklist shows download preparation, blocks duplicate starts while preparing, and offers a retry if preparation fails. Jotform links open in the in-page assessment dialog.
+
+### Faster entry and scene transitions
+Direct links and quiet navigation display a small matching scene preview while the interactive scene loads. Forward navigation prepares the next scene during the three-second clip, but starts its entrance animation only after the clip. Very slow connections can still require additional loading; on failure an error message is shown. The Webflow embed also needs updating to show a preview before app.js loads.

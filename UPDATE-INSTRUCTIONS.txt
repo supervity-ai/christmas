@@ -1,13 +1,14 @@
-CHRISTMAS VILLAGE — COMBINED UPDATE
+CHRISTMAS VILLAGE — FASTER ENTRY AND TRANSITIONS
 
-This partial update is based on repository commit c540cabac3a01f9527f41e586a1ac447f741b294 and INCLUDES the previously delivered, unpushed forward-transition and scene-order changes. It is not a full repository: do not delete or replace files not included here.
+Based on commit c0866eca091bcf69dcd9721015cd270212548cfe. This is a partial update, not the full repository. Copy its contents into the repository root, preserve paths, and replace matching files. Do not delete files absent from this ZIP. Commit and push to main.
 
-Copy the contents of this ZIP into the root of the christmas repository, preserving the folder paths and replacing the matching files. Commit and push the changes to the main branch. Existing media, configuration, and other scene files remain in place.
+This update:
+- Displays matching scene artwork during quiet loads rather than a blue loading screen.
+- Prepares scene markup, images, CSS and scripts during the full 3-second forward transition, while deferring scene entrances until the video ends.
+- Removes the extra opaque scene fade that followed the video.
+- Stops loading the tree unnecessarily when visitors enter directly through the Future link.
+- Preserves direct-link and previous/home behavior, forward-only video, gifts, downloads and forms.
 
-This includes:
-- Tree: Santa and the message are removed; ornament gifts appear sooner.
-- Checklist download: visible preparation/status, duplicate-click protection and retry on failure.
-- Jotform links open in the in-page dialog, including the manually clicked desk button.
-- Previously delivered 3-second forward-only transition and restored Tree > Desk > Delivery > Future sequence.
+IMPORTANT: Once the code is pushed, the Webflow embed must also be completely replaced and the page republished. The new embed includes tiny inlined scene previews so they can appear while the application script itself is loading. Send the new commit to the assistant to receive the correct pinned embed. Without replacing the old embed, visitors can still see the old blue boot screen.
 
-IMPORTANT: after pushing, the Webflow embed must also be completely replaced and Webflow republished. The previously supplied embed still shows a boot video on page load. Send the new GitHub commit to your assistant so a new embed can be pinned to it; do not use the old boot-video embed.
+Scene previews appear while content loads; they are not interactive until the scene is ready. On an unusually slow connection, extra time may still be needed. Errors still show a message.

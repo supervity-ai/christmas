@@ -71,3 +71,8 @@ body.sw-fullscreen-page { position:fixed; inset:0; width:100%; height:100%; marg
 /* Startup, Prev and return-to-village show a quiet status, not the transition video. */
 #sw-embed .sw-loader.sw-no-animation video{display:none}
 #sw-embed .sw-loader.sw-no-animation .sw-status{position:absolute;inset:0;width:auto;height:auto;clip-path:none;white-space:normal;padding:25px}
+
+/* Quiet navigation and deep links show a scene-matched image, not a blue screen. */
+#sw-embed .sw-loader.sw-no-animation { background: #30130d var(--sw-preview) center / cover no-repeat; }
+#sw-embed .sw-loader.sw-no-animation:not(.sw-video-failed) .sw-status { position:absolute; inset:auto; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; padding:0; }
+#sw-embed .sw-loader.sw-no-animation.sw-video-failed { background:#30130d; }

@@ -1,27 +1,25 @@
 <style>
-  #sw-embed .sw-boot, :where(#sw-embed .sw-loader) { position:relative; width:100%; height:100vh; height:100dvh; overflow:hidden; display:grid; place-items:center; background:#060b26; }
-  :where(#sw-embed .sw-stage) { position:relative; width:100%; height:100vh; height:100dvh; overflow:hidden; }
-  :where(#sw-embed .sw-loader) { position:absolute; inset:0; z-index:20; }
+  #sw-embed .sw-boot { width:100%; height:100vh; height:100dvh; display:grid; place-items:center; padding:25px; box-sizing:border-box; background:#060b26; color:#fff; text-align:center; font:16px/1.4 Arial,sans-serif; }
+  :where(#sw-embed .sw-stage) { position:relative; width:100%; height:100vh; height:100dvh; overflow:hidden; background:#060b26; }
+  :where(#sw-embed .sw-stage iframe) { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  :where(#sw-embed .sw-stage iframe[hidden]) { visibility:hidden; pointer-events:none; }
+  :where(#sw-embed .sw-loader) { position:absolute; inset:0; z-index:20; display:grid; place-items:center; overflow:hidden; background:#060b26; }
   :where(#sw-embed .sw-loader[hidden]) { display:none; }
-  #sw-embed .sw-boot video, :where(#sw-embed .sw-load-video), :where(#sw-embed .sw-load-backdrop) { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-  #sw-embed .sw-boot-backdrop, :where(#sw-embed .sw-load-backdrop) { display:none; filter:blur(22px) brightness(.65); transform:scale(1.1); }
-  #sw-embed .sw-boot-status, :where(#sw-embed .sw-loader .sw-status) { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
-  #sw-embed .sw-boot.failed video { display:none !important; }
-  #sw-embed .sw-boot.failed .sw-boot-status { position:static; width:auto; height:auto; clip-path:none; color:white; font:16px sans-serif; }
+  :where(#sw-embed .sw-load-video, #sw-embed .sw-load-backdrop) { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  :where(#sw-embed .sw-load-backdrop) { display:none; filter:blur(22px) brightness(.65); transform:scale(1.1); }
+  :where(#sw-embed .sw-loader .sw-status) { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  :where(#sw-embed .sw-loader.sw-no-animation video, #sw-embed .sw-loader.sw-video-failed video) { display:none; }
+  :where(#sw-embed .sw-loader.sw-no-animation .sw-status, #sw-embed .sw-loader.sw-video-failed .sw-status) { position:absolute; inset:0; width:auto; height:auto; display:grid; place-items:center; margin:0; padding:25px; clip-path:none; white-space:normal; color:#fff; text-align:center; font:16px/1.4 Arial,sans-serif; }
   @media (max-aspect-ratio:1/1) {
-    #sw-embed .sw-boot .sw-boot-backdrop, :where(#sw-embed .sw-load-backdrop) { display:block; }
-    #sw-embed .sw-boot .sw-boot-video, :where(#sw-embed .sw-load-video) { object-fit:contain; }
+    :where(#sw-embed .sw-loader:not(.sw-no-animation):not(.sw-video-failed) .sw-load-backdrop) { display:block; }
+    :where(#sw-embed .sw-load-video) { object-fit:contain; }
   }
   @media (prefers-reduced-motion:reduce) {
-    #sw-embed .sw-boot video { display:none !important; }
-    #sw-embed .sw-boot-status { position:static; width:auto; height:auto; clip-path:none; color:white; font:16px sans-serif; }
+    :where(#sw-embed .sw-loader video) { display:none; }
+    :where(#sw-embed .sw-loader .sw-status) { position:absolute; inset:0; width:auto; height:auto; display:grid; place-items:center; margin:0; padding:25px; clip-path:none; white-space:normal; color:#fff; font:16px/1.4 Arial,sans-serif; }
   }
 </style>
 <div id="sw-embed">
-  <div class="sw-boot">
-    <video class="sw-boot-backdrop" src="https://cdn.jsdelivr.net/gh/supervity-ai/christmas@c540cabac3a01f9527f41e586a1ac447f741b294/assets/media/loading-video.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
-    <video class="sw-boot-video" src="https://cdn.jsdelivr.net/gh/supervity-ai/christmas@c540cabac3a01f9527f41e586a1ac447f741b294/assets/media/loading-video.mp4" autoplay muted loop playsinline aria-hidden="true" onerror="this.parentElement.classList.add('failed')"></video>
-    <p class="sw-boot-status" role="status">Loading Santa’s World…</p>
-  </div>
+  <div class="sw-boot" role="status">Loading Santa’s World…</div>
 </div>
-<script src="https://cdn.jsdelivr.net/gh/supervity-ai/christmas@c540cabac3a01f9527f41e586a1ac447f741b294/assets/js/app.js" onerror="document.querySelector('#sw-embed .sw-boot').classList.add('failed');document.querySelector('#sw-embed .sw-boot-status').textContent='Unable to load Santa’s World. Please reload the page.'"></script>
+<script src="https://cdn.jsdelivr.net/gh/supervity-ai/christmas@c0866eca091bcf69dcd9721015cd270212548cfe/assets/js/app.js" onerror="document.querySelector('#sw-embed .sw-boot').textContent='Unable to load Santa’s World. Please reload the page.'"></script>
