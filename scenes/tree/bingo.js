@@ -1,153 +1,60 @@
-/* AI Bingo modal for the tree scene. Keeps marks until the tree scene is reloaded. */
+/* AI Bingo 2026, integrated with the tree scene. Marks persist while the scene is cached. */
 (() => {
   'use strict';
   const root = document.getElementById('aiBingo');
   if (!root) return;
-  const $ = s => root.querySelector(s);
-  const $$ = s => [...root.querySelectorAll(s)];
-  const rnd = (a, b) => a + Math.random() * (b - a);
+  const $ = s => root.querySelector(s), $$ = s => [...root.querySelectorAll(s)];
+  const rnd = (a,b) => a + Math.random() * (b-a);
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const squares = [
-    'Made a rude email sound polite', 'Asked for Christmas gift ideas', 'Said “make it sound human”',
-    'Used AI to win an argument', 'Asked AI to explain itself',
-    'Uploaded a screenshot instead of explaining', "Decoded someone's text message", 'Generated a Christmas photo',
-    "Summarized something you'd never read", 'Asked AI if you were overthinking',
-    'Said “that’s not what I meant”', 'Wrote your out-of-office reply', 'FREE SPACE|Thanked AI',
-    'Asked what to eat', 'Replied to an AI-written email with AI',
-    'Asked AI to roast you', 'Started over in a new chat', 'Generated a heartfelt Christmas message',
-    'Asked something too embarrassing to Google', 'Begged AI to stop using em dashes',
-    'Justified an unnecessary purchase', 'Planned a vacation you never booked',
-    'Asked AI to predict your future', 'Pretended to understand something', 'Said “shorter” and then “more detailed”'
+    'Made a rude email sound polite','Asked for Christmas gift ideas','Said “make it sound human”','Used AI to win an argument','Asked AI to explain itself',
+    'Uploaded a screenshot instead of explaining',"Decoded someone's text message",'Generated a Christmas photo',"Summarized something you'd never read",'Asked AI if you were overthinking',
+    "Said “that's not what I meant”",'Wrote your out-of-office reply','FREE SPACE|Thanked AI','Asked what to eat','Replied to an AI-written email with AI',
+    'Asked AI to roast you','Started over in a new chat','Generated a heartfelt Christmas message','Asked something too embarrassing to Google','Begged AI to stop using em dashes',
+    'Justified an unnecessary purchase','Planned a vacation you never booked','Asked AI to predict your future','Pretended to understand something','Said “shorter” and then “more detailed”'
   ];
-  const star = '<svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.3 5.7 20.9l1.5-7.1L1.8 8.9 9 8.1z" fill="#F4D27C" stroke="#8E5A10" stroke-width="1"/></svg>';
-  const marked = Array(25).fill(false); marked[12] = true;
-  const grid = $('#bgpGrid');
-  squares.forEach((text, i) => {
-    const b = document.createElement('button');
-    b.type = 'button'; b.className = 'bgp-t';
-    if (i === 12) {
-      b.className += ' free on'; b.disabled = true;
-      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.3 5.7 20.9l1.5-7.1L1.8 8.9 9 8.1z" fill="#C62A30"/></svg><b>FREE SPACE</b><span class="tx">Thanked AI</span>';
-      b.setAttribute('aria-label', 'Free space: Thanked AI');
-    } else {
-      const span = document.createElement('span'); span.className = 'tx'; span.textContent = text;
-      b.append(span); b.insertAdjacentHTML('beforeend', star);
-      b.setAttribute('aria-pressed', 'false');
-      b.addEventListener('click', () => toggle(i, b));
-    }
-    grid.appendChild(b);
+  const softWords = {embarrassing:'embar\u00adrassing',overthinking:'over\u00adthinking',unnecessary:'unnec\u00adessary',Summarized:'Summa\u00adrized',screenshot:'screen\u00adshot',explaining:'explain\u00ading',Christmas:'Christ\u00admas',understand:'under\u00adstand',Pretended:'Pre\u00adtended',Generated:'Gener\u00adated',something:'some\u00adthing',vacation:'vaca\u00adtion',argument:'argu\u00adment',heartfelt:'heart\u00adfelt',Uploaded:'Up\u00adloaded',Justified:'Justi\u00adfied',purchase:'pur\u00adchase',message:'mes\u00adsage',detailed:'de\u00adtailed',predict:'pre\u00addict',Decoded:'De\u00adcoded',Replied:'Re\u00adplied',polite:'po\u00adlite',explain:'ex\u00adplain',future:'fu\u00adture',someone:'some\u00adone'};
+  const soft = t => t.replace(/[A-Za-z]+/g, w => softWords[w] || w);
+  const grid = $('#aibGrid'), marked = Array(25).fill(false); marked[12] = true;
+  squares.forEach((text,i) => {
+    const b=document.createElement('button'); b.type='button'; b.className='aib-t';
+    const dab=document.createElement('i'); dab.className='dab'; dab.setAttribute('aria-hidden','true'); b.append(dab);
+    const tx=document.createElement('span'); tx.className='tx';
+    if(i===12){ const label=document.createElement('b'); label.textContent='FREE SPACE'; b.append(label); tx.textContent='Thanked AI'; b.classList.add('free','on'); b.disabled=true; b.setAttribute('aria-label','Free space: Thanked AI'); }
+    else { tx.textContent=soft(text); b.setAttribute('aria-label',text); b.setAttribute('aria-pressed','false'); b.addEventListener('click',()=>toggle(i)); }
+    b.append(tx); grid.append(b);
   });
-  const tiles = $$('.bgp-t');
-  const lines = [];
-  for (let r = 0; r < 5; r++) lines.push([0,1,2,3,4].map(c => r * 5 + c));
-  for (let c = 0; c < 5; c++) lines.push([0,1,2,3,4].map(r => r * 5 + c));
-  lines.push([0,6,12,18,24], [4,8,12,16,20]);
-  let completed = new Set(), full = false;
-  function toggle(i, b) {
-    marked[i] = !marked[i]; b.classList.toggle('on', marked[i]); b.setAttribute('aria-pressed', String(marked[i]));
-    if (marked[i]) {
-      if (b.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) b.animate([{transform:'scale(.86)'},{transform:'scale(1.04)'},{transform:'scale(1)'}], {duration:420,easing:'ease-out'});
-      gsap.fromTo(b.querySelector('.st'), {scale:0,rotation:-90}, {scale:1,rotation:0,duration:.5,ease:'back.out(2.5)'});
-      const r = b.getBoundingClientRect(); FX.burst(r.left+r.width/2,r.top+r.height/2,14);
-    }
-    const now = new Set(lines.map((line,k) => line.every(n => marked[n]) ? k : -1).filter(k => k >= 0));
-    tiles.forEach(t => t.classList.remove('win'));
-    now.forEach(k => lines[k].forEach(n => tiles[n].classList.add('win')));
-    const fresh = [...now].some(k => !completed.has(k)); completed = now;
-    $$('.bgp-l').forEach(l => l.classList.toggle('lit', now.size > 0));
-    if (marked.every(Boolean) && !full) { full = true; celebrate(true); }
-    else if (!marked.every(Boolean)) { full = false; if (fresh) celebrate(false); }
-  }
-  function celebrate(all) {
-    gsap.fromTo($$('.bgp-l'), {y:0,scale:1}, {y:-8,scale:1.12,duration:.22,stagger:.08,yoyo:true,repeat:1,ease:'power2.out'});
-    const r = $('.bgp-card').getBoundingClientRect(); FX.confetti(r.left+r.width/2,r.top+r.height*.3,all ? 320 : 160);
-    if (all) {
-      setTimeout(() => FX.confetti(r.left+r.width*.2,r.top+r.height*.5,120),350);
-      setTimeout(() => FX.confetti(r.left+r.width*.8,r.top+r.height*.5,120),650);
-    }
-  }
-  const D = Math.min(2, window.devicePixelRatio || 1);
-  const Snow = (() => {
-    const c = $('#bgpSnow'), x = c.getContext('2d'); let flakes = [], raf = 0;
-    function fit() { c.width = innerWidth*D; c.height = innerHeight*D; flakes = Array.from({length:Math.round(innerWidth/14)},() => ({x:rnd(0,c.width),y:rnd(0,c.height),r:rnd(.8,2.4)*D,s:rnd(.3,1)*D,w:rnd(0,6)})); }
-    function loop() { if (root.hidden) { raf=0; return; } x.clearRect(0,0,c.width,c.height); x.fillStyle='#fff'; for (const p of flakes) {p.y+=p.s;p.x+=Math.sin(p.w+=.01)*.3*D;if(p.y>c.height){p.y=-4;p.x=rnd(0,c.width)}x.globalAlpha=.55;x.beginPath();x.arc(p.x,p.y,p.r,0,6.28);x.fill()} raf=requestAnimationFrame(loop); }
-    fit(); addEventListener('resize',fit);
-    return {start(){if(!raf) loop()},stop(){cancelAnimationFrame(raf);raf=0;x.clearRect(0,0,c.width,c.height)}};
-  })();
-  const FX = (() => {
-    const c=$('#bgpFx'), x=c.getContext('2d'); let ps=[], raf=0;
-    function fit(){c.width=innerWidth*D;c.height=innerHeight*D} fit(); addEventListener('resize',fit);
-    function loop(){x.clearRect(0,0,c.width,c.height);for(let i=ps.length-1;i>=0;i--){const p=ps[i];p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.vx*=.99;p.life-=p.dl;if(p.life<=0){ps.splice(i,1);continue}x.globalAlpha=Math.min(1,p.life);x.fillStyle=p.c;x.save();x.translate(p.x,p.y);x.rotate(p.r+=p.vr);if(p.rect)x.fillRect(-p.s,-p.s*.45,p.s*2,p.s*.9);else{x.beginPath();for(let k=0;k<4;k++){x.lineTo(0,-p.s);x.rotate(Math.PI/4);x.lineTo(0,-p.s*.3);x.rotate(Math.PI/4)}x.fill()}x.restore()}if(ps.length)raf=requestAnimationFrame(loop);else raf=0}
-    function add(px,py,n,confetti){const colors=confetti?['#C62A30','#F2C25A','#2F8A4F','#FFFFFF','#3A6BC8']:['#FFE7A3','#FFFFFF','#E8B54A'];for(let i=0;i<n;i++){const a=rnd(0,6.28),v=rnd(confetti?4:1.5,confetti?14:5)*D;ps.push({x:px*D,y:py*D,vx:Math.cos(a)*v,vy:Math.sin(a)*v-(confetti?5*D:0),g:(confetti?.22:.05)*D,life:rnd(confetti?1.2:.6,confetti?2:1),dl:confetti?.009:.025,c:colors[i%colors.length],s:rnd(confetti?3:2,confetti?7:4)*D,r:rnd(0,6),vr:rnd(-.2,.2),rect:confetti&&Math.random()<.7})}if(!raf)loop()}
-    return {burst:(x,y,n)=>add(x,y,n,false),confetti:(x,y,n)=>add(x,y,n,true)};
-  })();
-  let lastFocus = null, closing = false;
-  function open(trigger) {
-    if (!root.hidden || closing) return;
-    lastFocus = trigger || document.activeElement; root.hidden = false; $('#bgpError').hidden = true; Snow.start();
-    gsap.fromTo($('.bgp-scrim'),{opacity:0},{opacity:1,duration:.35});
-    gsap.fromTo($('.bgp-frame'),{opacity:0,y:30,scale:.94},{opacity:1,y:0,scale:1,duration:.55,ease:'back.out(1.4)'});
-    gsap.fromTo(tiles,{opacity:0},{opacity:1,duration:.35,stagger:.015,delay:.2});
-    $('.bgp-x').focus({preventScroll:true});
-  }
-  function close() {
-    if (root.hidden || closing) return; closing = true;
-    gsap.to($('.bgp-frame'),{opacity:0,y:20,scale:.96,duration:.25,ease:'power2.in'});
-    gsap.to($('.bgp-scrim'),{opacity:0,duration:.3,onComplete:()=>{root.hidden=true;closing=false;Snow.stop();if(lastFocus && lastFocus.isConnected)lastFocus.focus({preventScroll:true});window.dispatchEvent(new CustomEvent('sw:bingo-closed'))}});
-  }
-  $$('[data-bingo-close]').forEach(e => e.addEventListener('click',close));
-  // The all-gifts Bingo link opens the same popup directly.
-  document.addEventListener('click', e => {
-    const a = e.target.closest('a[data-gift="bauble"]');
-    if (a) {e.preventDefault();open(a)}
-  });
-  addEventListener('keydown', e => {
-    if (root.hidden) return;
-    if (e.key === 'Escape') {e.preventDefault();e.stopImmediatePropagation();close();return}
-    if (e.key === 'Tab') {
-      const focusable = $$('button:not([disabled]),a[href]');
-      const first=focusable[0],last=focusable[focusable.length-1];
-      if (e.shiftKey && document.activeElement===first) {e.preventDefault();last.focus()}
-      else if(!e.shiftKey && document.activeElement===last){e.preventDefault();first.focus()}
-    }
-  }, true);
-  let canvasLoader;
-  function loadCanvas() {
-    if (window.html2canvas) return Promise.resolve(window.html2canvas);
-    if (!canvasLoader) canvasLoader = new Promise((resolve,reject) => {
-      const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js';
-      s.onload=()=>window.html2canvas ? resolve(window.html2canvas) : reject(new Error('Image renderer failed to initialize'));
-      s.onerror=()=>reject(new Error('Could not load image renderer'));document.head.appendChild(s);
-    }).catch(err=>{canvasLoader=null;throw err});
-    return canvasLoader;
-  }
-  async function cardImage() {
-    const render=await loadCanvas();
-    const c=await render($('.bgp-card'),{backgroundColor:'#FFFDF7',scale:2,useCORS:true,onclone:d=>{
-      const card=d.querySelector('.bgp-card');card.style.borderRadius='0';card.style.boxShadow='none';
-      const title=d.createElement('div');title.innerHTML='AI Bingo <span style="color:#C62A30">2026</span>';
-      title.style.cssText="font:800 5.4cqw/1 'Funnel Display',sans-serif;color:#8E1A1F;text-align:center;margin:1.4cqw 0 2.4cqw;letter-spacing:-.01em";
-      card.insertBefore(title,card.firstChild);
-    }});
-    // html2canvas does not reliably render the card's layered border background.
-    // Paint the same candy stripes directly onto the shared/downloaded PNG.
-    const out=document.createElement('canvas'), w=c.width, h=c.height, edge=18;
-    out.width=w; out.height=h; const ctx=out.getContext('2d'); ctx.drawImage(c,0,0);
-    ctx.save(); ctx.beginPath(); ctx.rect(0,0,w,h); ctx.rect(edge,edge,w-2*edge,h-2*edge); ctx.clip('evenodd');
-    ctx.fillStyle='#fff'; ctx.fillRect(0,0,w,h); ctx.fillStyle='#cc232b';
-    for(let x=-h;x<w+h;x+=64){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+32,0);ctx.lineTo(x-h+32,h);ctx.lineTo(x-h,h);ctx.closePath();ctx.fill()}
-    ctx.restore();
-    return new Promise((resolve,reject)=>out.toBlob(blob=>blob?resolve(blob):reject(new Error('Could not create image')),'image/png'));
-  }
-  function save(blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='AI-Bingo-2026.png';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800)}
-  async function action(share) {
-    const error=$('#bgpError');error.hidden=true;
-    try {
-      const blob=await cardImage();
-      if(share){const file=new File([blob],'AI-Bingo-2026.png',{type:'image/png'});try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'AI Bingo 2026'});return}}catch(e){if(e.name==='AbortError')return}}
-      save(blob);
-    } catch(e) {console.error('AI Bingo export:',e);error.textContent='Could not create the image. Please try again.';error.hidden=false}
-  }
-  $('#bgpSave').addEventListener('click',()=>action(false));
-  $('#bgpShare').addEventListener('click',()=>action(true));
-  window.AIBingo={open,close,cardImage,mark:i=>{if(tiles[i]&&!tiles[i].disabled)tiles[i].click()}};
+  const tiles=$$('.aib-t'), lines=[];
+  for(let r=0;r<5;r++) lines.push([0,1,2,3,4].map(c=>r*5+c));
+  for(let c=0;c<5;c++) lines.push([0,1,2,3,4].map(r=>r*5+c));
+  lines.push([0,6,12,18,24],[4,8,12,16,20]);
+  let won=new Set(), full=false, touched=false, idleT=0, firstHintT=0, dabT=0, closing=false, lastFocus=null;
+  let ac;
+  function tone(f,d,g,t0=0,type='triangle') { try { ac=ac||new (window.AudioContext||window.webkitAudioContext)(); if(ac.state==='suspended') ac.resume(); const t=ac.currentTime+t0,o=ac.createOscillator(),a=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.6,t+d);a.gain.setValueAtTime(g,t);a.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(a);a.connect(ac.destination);o.start(t);o.stop(t+d+.02); } catch(e) {} }
+  const thud=()=>tone(180,.12,.25,0,'sine');
+  const cheer=n=>[784,988,1175,1568,1976].slice(0,n).forEach((f,i)=>tone(f,.5,.07,i*.09));
+  function stamp(i,on){const b=tiles[i],d=b.querySelector('.dab');d.getAnimations().forEach(a=>a.cancel());b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));if(on&&!reduced.matches&&d.animate)d.animate([{transform:'translate(-50%,-50%) scale(.3)',opacity:0},{transform:'translate(-50%,-50%) scale(1.06)',opacity:1,offset:.7},{transform:'translate(-50%,-50%) scale(1)',opacity:1}],{duration:260,easing:'ease-out'});}
+  function toggle(i){touched=true;clearTimeout(dabT);marked[i]=!marked[i];stamp(i,marked[i]);if(marked[i])thud();root.classList.add('played');check();idle();}
+  function check(){const now=new Set(lines.map((l,k)=>l.every(i=>marked[i])?k:-1).filter(k=>k>=0));tiles.forEach(t=>t.classList.remove('win'));now.forEach(k=>lines[k].forEach(i=>tiles[i].classList.add('win')));$$('.aib-l').forEach((l,k)=>l.classList.toggle('lit',k<now.size));const fresh=[...now].some(k=>!won.has(k));won=now;root.classList.toggle('bingo',now.size>0);const all=marked.every(Boolean);if(all&&!full){full=true;party(true)}else if(!all)full=false;if(fresh&&!all)party(false);}
+  function party(all){cheer(all?5:3);if(!reduced.matches){$$('.aib-l').forEach((l,k)=>l.animate([{transform:'scale(1.08)'},{transform:'translateY(-6px) scale(1.2)'},{transform:'scale(1.08)'}],{duration:380,delay:k*70}));const r=grid.getBoundingClientRect();confetti(r.left+r.width/2,r.top+r.height*.35,all?260:120);if(all){setTimeout(()=>{if(!root.hidden)confetti(r.left+r.width*.2,r.top+r.height*.5,100)},300);setTimeout(()=>{if(!root.hidden)confetti(r.left+r.width*.8,r.top+r.height*.5,100)},550)}$('.aib-act.share').animate([{transform:'scale(1)'},{transform:'scale(1.08)'},{transform:'scale(1)'}],{duration:500,iterations:2});}}
+  const cv=$('#aibFx'),cx=cv.getContext('2d'),D=Math.min(2,devicePixelRatio||1);let ps=[],raf=0;
+  function fit(){cv.width=innerWidth*D;cv.height=innerHeight*D} fit();addEventListener('resize',fit);
+  function confetti(x,y,n){const colors=['#D2232A','#E9B949','#2F8A4F','#FFFFFF','#5567E5'];for(let i=0;i<n;i++){const a=rnd(0,6.28),v=rnd(4,13)*D;ps.push({x:x*D,y:y*D,vx:Math.cos(a)*v,vy:Math.sin(a)*v-5*D,life:rnd(1.1,1.9),c:colors[i%5],s:rnd(3,6)*D,r:rnd(0,6),vr:rnd(-.2,.2)})}if(!raf)loop()}
+  function loop(){cx.clearRect(0,0,cv.width,cv.height);for(let i=ps.length-1;i>=0;i--){const p=ps[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.22*D;p.vx*=.99;p.life-=.01;p.r+=p.vr;if(p.life<=0){ps.splice(i,1);continue}cx.globalAlpha=Math.min(1,p.life);cx.fillStyle=p.c;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillRect(-p.s,-p.s*.45,p.s*2,p.s*.9);cx.restore()}raf=ps.length?requestAnimationFrame(loop):0;if(!raf)cx.clearRect(0,0,cv.width,cv.height)}
+  function hint(){if(reduced.matches||root.hidden||closing)return;const free=tiles.filter((t,i)=>!marked[i]);if(!free.length)return;const t=free[Math.floor(Math.random()*free.length)],card=$('.aib-card'),hand=$('#aibHand'),cr=card.getBoundingClientRect(),tr=t.getBoundingClientRect();const sx=parseFloat(getComputedStyle(card).borderLeftWidth)||0,sy=parseFloat(getComputedStyle(card).borderTopWidth)||0;Object.assign(hand.style,{left:tr.left-cr.left-sx+tr.width*.55+'px',top:tr.top-cr.top-sy+tr.height*.45+'px'});hand.animate([{opacity:0,transform:'translate(24px,24px)'},{opacity:1,transform:'translate(0,0)',offset:.35},{opacity:1,transform:'translate(0,0) scale(.85)',offset:.5},{opacity:1,transform:'translate(0,0) scale(1)',offset:.65},{opacity:0,transform:'translate(10px,10px)'}],{duration:1700,easing:'ease-in-out'});dabT=setTimeout(()=>{if(root.hidden||marked[tiles.indexOf(t)])return;t.querySelector('.dab').animate([{transform:'translate(-50%,-50%) scale(.3)',opacity:0},{transform:'translate(-50%,-50%) scale(1)',opacity:.35},{transform:'translate(-50%,-50%) scale(1)',opacity:0}],{duration:900,easing:'ease-out'});},800);t.animate([{transform:'none'},{transform:'scale(.95)',offset:.5},{transform:'none'}],{duration:300,delay:820});}
+  function idle(){clearTimeout(idleT);if(!root.hidden&&!closing&&!reduced.matches)idleT=setTimeout(()=>{hint();idle()},touched?12000:7000)}
+  function open(trigger){if(!root.hidden||closing)return;lastFocus=trigger||document.activeElement;root.hidden=false;$('#aibError').hidden=true;if(!reduced.matches){$('.aib-scrim').animate([{opacity:0},{opacity:1}],{duration:300});$('.aib-wrap').animate([{opacity:0,transform:'translateY(24px) scale(.96)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.2,1.2,.4,1)'})}$('.aib-x').focus({preventScroll:true});firstHintT=setTimeout(()=>{if(!root.hidden&&!touched)hint();idle()},900);}
+  function close(){if(root.hidden||closing)return;closing=true;clearTimeout(idleT);clearTimeout(firstHintT);clearTimeout(dabT);$('#aibHand').getAnimations().forEach(a=>a.cancel());cancelAnimationFrame(raf);raf=0;ps=[];cx.clearRect(0,0,cv.width,cv.height);const done=()=>{root.hidden=true;closing=false;if(lastFocus&&lastFocus.isConnected)lastFocus.focus({preventScroll:true});window.dispatchEvent(new CustomEvent('sw:bingo-closed'))};if(reduced.matches)return done();const scrim=$('.aib-scrim').animate([{opacity:1},{opacity:0}],{duration:250,fill:'forwards'});const wrap=$('.aib-wrap').animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(16px) scale(.97)'}],{duration:250,fill:'forwards'});wrap.onfinish=()=>{done();wrap.cancel();scrim.cancel()};}
+  $$('[data-bingo-close]').forEach(e=>e.addEventListener('click',close));
+  document.addEventListener('click',e=>{const a=e.target.closest('a[data-gift="bauble"]');if(a){e.preventDefault();open(a)}});
+  addEventListener('keydown',e=>{if(root.hidden)return;if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();close();return}if(e.key==='Tab'){const f=$$('button:not([disabled]),a[href]');const first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}},true);
+  let loader;
+  function need(){if(window.html2canvas)return Promise.resolve(window.html2canvas);if(!loader)loader=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js';s.onload=()=>window.html2canvas?ok(window.html2canvas):no(new Error('Renderer unavailable'));s.onerror=()=>no(new Error('Renderer failed to load'));document.head.append(s)}).catch(e=>{loader=null;throw e});return loader;}
+  async function image(){const render=await need();if(document.fonts&&document.fonts.ready)await document.fonts.ready;root.classList.add('aib-capturing');let c;try{c=await render($('#aibShot'),{backgroundColor:'#FFFDF8',scale:2,useCORS:true,windowWidth:1280,windowHeight:900,onclone:d=>{const s=d.getElementById('aibShot');Object.assign(d.querySelector('.aib-glass').style,{display:'block',width:'760px',maxHeight:'none',overflow:'visible',backdropFilter:'none'});Object.assign(d.querySelector('.aib').style,{position:'absolute',padding:'0'});Object.assign(s.style,{width:'720px',border:'0',borderRadius:'0',boxShadow:'none',padding:'28px',background:'#FFFDF8'});d.getElementById('aibHand').style.display='none';const h=d.createElement('div');h.innerHTML='<div style="font:800 34px/1 Funnel Display,sans-serif;color:#2A1C17">AI BINGO <span style="color:#D2232A">2026</span></div><div style="margin-top:12px;font:600 16px/1.4 Funnel Display,sans-serif;color:#2A1C17">Be honest. What did you use AI for this year?</div><div style="margin-top:2px;font:400 14px/1.45 Geologica,sans-serif;color:#6B5A50">Five in a row? Bingo. All 25? We have questions.</div>';h.style.marginBottom='18px';s.insertBefore(h,s.firstChild);const st=d.createElement('style');st.textContent='.aib-t::before{display:none!important}.aib-t{box-shadow:none!important;border:1px solid #EADFCC!important;transform:none!important}.aib-t.win{border:2px solid #E9B949!important}.aib-l{box-shadow:none!important;border:2px solid #D2232A!important}';d.head.appendChild(st)}});}finally{root.classList.remove('aib-capturing')}
+    const B=24,f=document.createElement('canvas');f.width=c.width+B*2;f.height=c.height+B*2;const g=f.getContext('2d');g.fillStyle='#FFFDF8';g.fillRect(0,0,f.width,f.height);g.drawImage(c,B,B);g.strokeStyle='#D2232A';g.lineWidth=4;g.strokeRect(B/2,B/2,f.width-B,f.height-B);return new Promise((resolve,reject)=>f.toBlob(b=>b?resolve(b):reject(new Error('Could not create image')),'image/png'));}
+  function save(blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='AI-BINGO-2026.png';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800)}
+  function shareUrl(){try{return window.top.location.href}catch(e){return location.href}}
+  async function action(share){const error=$('#aibError');error.hidden=true;try{const blob=await image();if(share){const file=new File([blob],'AI-BINGO-2026.png',{type:'image/png'});try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'AI BINGO 2026'});return}if(navigator.share){await navigator.share({title:'AI BINGO 2026',url:shareUrl()});return}}catch(e){if(e&&e.name==='AbortError')return}}save(blob)}catch(e){console.error('AI Bingo export:',e);error.textContent='Could not create the image. Please try again.';error.hidden=false}}
+  $('#aibSave').addEventListener('click',()=>action(false));$('#aibShare').addEventListener('click',()=>action(true));
+  window.AIBingo={open,close,image,cardImage:image,mark:i=>{if(tiles[i]&&!tiles[i].disabled)tiles[i].click()}};
 })();

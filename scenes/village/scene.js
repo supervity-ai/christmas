@@ -192,6 +192,17 @@ function setVillageFocused(on) { document.documentElement.dataset.swVillageFocus
     [h, t].forEach(e => { e.addEventListener('mouseenter', () => hover(P.id)); e.addEventListener('mouseleave', () => hover(null)); e.addEventListener('click', () => { if (dragged || P.id === 'calling') return; if (mode === 'focus' && focusId === 'tree' && P.id === 'tree') openFocusedTree(); else focus(P.id); }); });
   });
 })();
+// Follow the actual tree hotspot in overview and focused views without intercepting taps.
+const treeHand = $('#villageTreeHand'), treeHot = $('.hot[data-id="tree"]');
+function positionTreeHand() {
+  const show = mode === 'overview' || (mode === 'focus' && focusId === 'tree');
+  if (!show || matchMedia('(prefers-reduced-motion: reduce)').matches) { treeHand.setAttribute('hidden', ''); return; }
+  const r = treeHot.getBoundingClientRect(), x = r.left + r.width * .55, y = r.top + r.height * .45;
+  if (x < 0 || x > innerWidth - 38 || y < 0 || y > innerHeight - 38) { treeHand.setAttribute('hidden', ''); return; }
+  treeHand.style.left = x + 'px'; treeHand.style.top = y + 'px'; treeHand.removeAttribute('hidden');
+}
+setInterval(positionTreeHand, 250);
+addEventListener('resize', positionTreeHand);
 function hover(id) { if (mode !== 'overview') id = null; if (id === hovered) return; hovered = id;
   $$('.tag').forEach(t => { const on = t.dataset.id === id; t.classList.toggle('on', on); gsap.to(t, { y: on ? -6 : 0, scale: on ? 1.06 : 1, duration: .35, ease: 'back.out(2)' }); });
   if (!id) { gsap.to('#spot', { opacity: 0, duration: .4 }); return; }

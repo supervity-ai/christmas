@@ -1,7 +1,17 @@
-Christmas letter, tree entry, downloads and sleigh update
+AI BINGO 2026 + VILLAGE TREE TAP HINT — PARTIAL UPDATE
 
-This is a partial update based on repository commit c48e6a2f40110e9a938ec031de54d28d2ebcae62. Copy the six files in this ZIP into the matching paths of the existing repository, replacing those files. Do not delete other existing files. The sleigh PNG is already in the repository at assets/media/village/Santa-Ornate-Sleigh-and-Reindeer-Team.png and is not duplicated in this ZIP.
+Base commit: 364bf723f961ba32b6a2ae1cb079b4e0ed8d23d3
 
-Commit and push the changes. Then update the Webflow embed script to use the new commit SHA, publish the Webflow page, and test. Keep the existing <div id="sw-embed"> element.
+Copy the six files in scenes/ into the matching paths in your existing GitHub repository, replacing those files. Preserve all other repository files. Do not upload this instructions file as application code.
 
-Both PDF links request a download without opening a new tab. If a PDF host blocks cross-origin fetching, the fallback navigates the current tab to the PDF; the browser or host determines whether it displays or downloads the file.
+Changed files:
+  scenes/tree/bingo.html
+  scenes/tree/bingo.css
+  scenes/tree/bingo.js
+  scenes/village/markup.html
+  scenes/village/scene.css
+  scenes/village/scene.js
+
+Commit and push the changes to main. Send the new commit SHA (or let me know once pushed) so I can give you the commit-pinned Webflow embed. The existing embed will not pick up the new code while it is pinned to an older commit.
+
+The sample's preview background is deliberately not included. Bingo remains hidden until opened through the tree ornament; the village tree still requires a visitor click or tap.

@@ -178,3 +178,9 @@ h1,h2,h3,.dear{text-wrap:balance}p{text-wrap:pretty}
 #treePrompt span{display:inline-block;margin-left:6px}
 @keyframes treePromptPulse{50%{box-shadow:0 5px 0 #7b141a,0 0 0 9px rgba(255,214,120,.22)}}
 @media(max-width:760px){#treePrompt{font-size:14px;bottom:max(20px,env(safe-area-inset-bottom))}}
+
+/* The same non-interactive tap cue as the Bingo card, positioned over the village tree. */
+#villageTreeHand{position:fixed;z-index:39;width:38px;height:38px;pointer-events:none;opacity:0;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4));animation:villageTreeTap 7s ease-in-out infinite}
+#villageTreeHand[hidden]{display:none}
+@keyframes villageTreeTap{0%,12%{opacity:0;transform:translate(24px,24px)}20%{opacity:1;transform:translate(0,0)}24%{opacity:1;transform:translate(0,0) scale(.85)}28%{opacity:1;transform:translate(0,0) scale(1)}36%,100%{opacity:0;transform:translate(10px,10px)}}
+@media(prefers-reduced-motion:reduce){#villageTreeHand{display:none!important}#treePrompt{animation:none}}
