@@ -6,7 +6,7 @@ A Webflow-embeddable Christmas campaign, separated into scene markup, CSS, JavaS
 
 Village → Decorate the Tree → Santa's Desk → Special Delivery → Christmas Future. The first house is temporarily labelled Revealing Soon and is not enterable. The third building opens the fortune/globe scene, while the fifth opens the AI Opportunity Report scene; the village illustrations remain in place.
 
-After the opening letter, the village camera zooms to the tree and then opens the decoration scene. Previous and Next follow the available order; at the ends they return to the village. Go to North Pole returns to the village overview. The tree stays mounted during scene changes, preserving its ornament state until reload. The bell and snowflake are temporarily hidden, and the completion message can be dismissed with its X. There is no all-gifts popup.
+After the opening letter, the village camera zooms to the tree and then opens the decoration scene. Previous and Next follow the available order; Previous on the first section returns to the village, and the last section shows Previous only. Go to North Pole returns to the village overview. The tree stays mounted during scene changes, preserving its ornament state until reload. The bell and snowflake are temporarily hidden, and the completion message can be dismissed with its X. There is no all-gifts popup.
 
 ## Section links
 

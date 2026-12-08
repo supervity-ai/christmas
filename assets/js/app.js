@@ -188,6 +188,7 @@
     root.classList.toggle('sw-is-village', name === 'village');
     home.hidden = name !== 'village'; north.hidden = name === 'village'; nav.hidden = name === 'village';
     root.classList.toggle('sw-is-tree', name === 'tree');
+    root.querySelector('.sw-next').hidden = name === sequence[sequence.length - 1];
     if (name === 'tree' && treeReady) {
       const doc = tree.contentDocument;
       const covered = ['#dtCard','#aiBingo'].some(selector => {

@@ -84,7 +84,7 @@ html,body{height:100%;margin:0;background:#1E0A08;overflow:hidden}
 }
 
 /* Keep the scroll close control unobtrusive, with a generous hit area. */
-.cf .cf-x{width:44px;height:44px;right:4px;top:4px;background:transparent;box-shadow:none;border-radius:0}
+.cf .cf-x{width:44px;height:44px;right:calc(10.5% + 2px);top:18px;background:transparent;box-shadow:none;border-radius:0}
 .cf .cf-x svg{width:18px;height:18px}
 .cf .cf-x:focus-visible{outline:2px solid #8e1a1f;outline-offset:-4px}
 
