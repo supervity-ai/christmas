@@ -1,0 +1,7 @@
+Christmas letter, tree entry, downloads and sleigh update
+
+This is a partial update based on repository commit c48e6a2f40110e9a938ec031de54d28d2ebcae62. Copy the six files in this ZIP into the matching paths of the existing repository, replacing those files. Do not delete other existing files. The sleigh PNG is already in the repository at assets/media/village/Santa-Ornate-Sleigh-and-Reindeer-Team.png and is not duplicated in this ZIP.
+
+Commit and push the changes. Then update the Webflow embed script to use the new commit SHA, publish the Webflow page, and test. Keep the existing <div id="sw-embed"> element.
+
+Both PDF links request a download without opening a new tab. If a PDF host blocks cross-origin fetching, the fallback navigates the current tab to the PDF; the browser or host determines whether it displays or downloads the file.

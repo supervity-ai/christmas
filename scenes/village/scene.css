@@ -22,7 +22,7 @@ h1,h2,h3,.dear{text-wrap:balance}p{text-wrap:pretty}
   -webkit-mask:radial-gradient(closest-side,#000 30%,transparent 100%);mask:radial-gradient(closest-side,#000 30%,transparent 100%)}
 #moonGlow{position:absolute;left:410px;top:100px;width:460px;height:460px;border-radius:50%;background:radial-gradient(closest-side,rgba(220,232,255,.38),rgba(160,190,255,.12) 55%,transparent);pointer-events:none}
 #moon{position:absolute;left:545px;top:235px;width:190px;height:190px;filter:drop-shadow(0 0 18px rgba(230,238,255,.55))}
-#sleigh{position:absolute;left:0;top:0;width:150px;color:#0A0C1A;pointer-events:none;opacity:0}
+#sleigh{position:absolute;left:0;top:0;width:210px;height:auto;pointer-events:none;opacity:0;user-select:none;-webkit-user-drag:none}
 #winGlow{position:absolute;mix-blend-mode:screen;pointer-events:none;opacity:.5}
 .lt{position:absolute;border-radius:50%;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(circle,rgba(255,250,215,1) 0,rgba(255,214,120,.85) 28%,rgba(255,170,60,0) 70%);animation:blink var(--d,1.6s) ease-in-out infinite;animation-delay:var(--dl,0s)}
 @keyframes blink{0%,100%{opacity:.15}50%{opacity:1}}
@@ -166,6 +166,15 @@ h1,h2,h3,.dear{text-wrap:balance}p{text-wrap:pretty}
 /* The first house is temporarily unavailable. */
 #stage>img.calling-unavailable{position:absolute;left:250px;top:690px;width:270px;height:215px;pointer-events:none}
 #roofPhone,#waves{visibility:hidden}
-.tag[data-id="calling"]{filter:grayscale(1);opacity:.9;cursor:default}
+.tag[data-id="calling"]{filter:grayscale(1) opacity(.9);cursor:default}
 .hot[data-id="calling"]{cursor:default}
 #santa{display:none!important}
+
+/* Intro uses the full centre now that Santa is hidden. */
+#letter{left:50%}
+#treePrompt{position:fixed;z-index:40;bottom:max(28px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);min-height:46px;padding:10px 18px;border:2px solid #f4d27c;border-radius:999px;background:linear-gradient(#e8434a,#a91e25);color:white;box-shadow:0 5px 0 #7b141a,0 8px 24px #0007;font:700 16px/1.2 'Funnel Display',sans-serif;white-space:nowrap;cursor:pointer;animation:treePromptPulse 1.8s ease-in-out infinite}
+#treePrompt[hidden]{display:none}
+#treePrompt:focus-visible{outline:3px solid white;outline-offset:4px}
+#treePrompt span{display:inline-block;margin-left:6px}
+@keyframes treePromptPulse{50%{box-shadow:0 5px 0 #7b141a,0 0 0 9px rgba(255,214,120,.22)}}
+@media(max-width:760px){#treePrompt{font-size:14px;bottom:max(20px,env(safe-area-inset-bottom))}}

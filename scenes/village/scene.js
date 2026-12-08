@@ -170,7 +170,7 @@ function flySleigh() { if (sleighBusy) return; sleighBusy = true; const S = $('#
   const path = t => [-240 + t * (SW + 480), 430 - 300 * t + 44 * Math.sin(Math.PI * t)];
   gsap.set(S, { opacity: 1 });
   gsap.to(p, { t: 1, duration: 7, ease: 'none', onUpdate: () => { const [x, y] = path(p.t), [x2, y2] = path(Math.min(1, p.t + .01)), ang = Math.atan2(y2 - y, x2 - x) * 57.3, bob = Math.sin(p.t * 40) * 2.2;
-      gsap.set(S, { x: x - 75, y: y - 40 + bob, rotation: ang * .8, transformOrigin: '50% 50%' });
+      gsap.set(S, { x: x - 105, y: y - 59 + bob, rotation: ang * .8, transformOrigin: '50% 50%' });
       const now = performance.now(); if (now - last > 45) { last = now; const [sx, sy] = toScreen(x - 70, y + 4); if (sx > -20 && sx < innerWidth + 20 && $('#shade').style.opacity !== '1') FX.dust(sx, sy, Math.min(1.4, cam.s)); } },
     onComplete: () => { gsap.set(S, { opacity: 0 }); sleighBusy = false; setTimeout(flySleigh, 8000); } });
 }
@@ -189,7 +189,7 @@ function setVillageFocused(on) { document.documentElement.dataset.swVillageFocus
   PLACES.forEach(P => { const [hx, hy, hw, hh] = P.hot, h = document.createElement('button'); h.type = 'button'; h.setAttribute('aria-label', P.name); if (P.id === 'calling') h.setAttribute('aria-disabled', 'true'); h.className = 'hot'; Object.assign(h.style, { left: hx + 'px', top: hy + 'px', width: hw + 'px', height: hh + 'px' }); h.dataset.id = P.id; H.appendChild(h);
     const [tx, ty, tw, th, sx, sh] = P.tag, t = document.createElement('button'); t.className = 'tag'; t.dataset.id = P.id; t.setAttribute('aria-label', P.name); if (P.id === 'calling') t.setAttribute('aria-disabled', 'true');
     Object.assign(t.style, { left: tx + 'px', top: ty + 'px', minWidth: tw + 'px', height: th + 'px' }); t.style.setProperty('--sx', sx + 'px'); t.style.setProperty('--sh', sh + 'px'); t.innerHTML = `<span class="n">${P.n}</span>${P.name}<span class="st"></span>`; T.appendChild(t);
-    [h, t].forEach(e => { e.addEventListener('mouseenter', () => hover(P.id)); e.addEventListener('mouseleave', () => hover(null)); e.addEventListener('click', () => { if (!dragged && P.id !== 'calling') focus(P.id); }); });
+    [h, t].forEach(e => { e.addEventListener('mouseenter', () => hover(P.id)); e.addEventListener('mouseleave', () => hover(null)); e.addEventListener('click', () => { if (dragged || P.id === 'calling') return; if (mode === 'focus' && focusId === 'tree' && P.id === 'tree') openFocusedTree(); else focus(P.id); }); });
   });
 })();
 function hover(id) { if (mode !== 'overview') id = null; if (id === hovered) return; hovered = id;
@@ -210,7 +210,7 @@ function focus(id, dur = 1.8) { if (mode === 'intro' || mode === 'moving') retur
   setVillageFocused(true); hover(null); mode = 'moving'; focusId = id; showTags(false); if (id !== 'calling') showCall(false); Sound.init(); Sound.whoosh();
   camTo(viewRect(P), dur, 'power2.inOut', () => { mode = 'focus'; setBack(true); if (id === 'calling') showCall(true); });
 }
-function overview() { if (mode !== 'focus') return; explored = true; mode = 'moving'; focusId = null; showCall(false); setBack(false); Sound.whoosh();
+function overview() { if (mode !== 'focus') return; $('#treePrompt').hidden = true; explored = true; mode = 'moving'; focusId = null; showCall(false); setBack(false); Sound.whoosh();
   camTo('ov', 1.6, 'power2.inOut', () => { mode = 'overview'; setVillageFocused(false); showTags(true); }); }
 $('#backBtn').onclick = overview;
 $('.pan.l').onclick = () => panTo(-1); $('.pan.r').onclick = () => panTo(1);
@@ -274,6 +274,11 @@ addEventListener('resize', () => { if (opened && mode === 'intro') fitLetter(); 
 $('#envWrap').addEventListener('click', openEnvelope);
 gsap.set('#letter .ln', { y: 10 });
 
+function openFocusedTree() {
+  if (mode !== 'focus' || focusId !== 'tree') return;
+  mode = 'moving'; $('#treePrompt').hidden = true; window.dispatchEvent(new Event('sw:open-tree'));
+}
+$('#treePrompt').addEventListener('click', openFocusedTree);
 function stepInside() {
   if (mode !== 'intro') return; setVillageFocused(true); mode = 'moving'; Sound.init(); Sound.whoosh();
   const r = $('#enterBtn').getBoundingClientRect(); FX.burst(r.left + r.width / 2, r.top + r.height / 2, 70);
@@ -282,7 +287,7 @@ function stepInside() {
   setTimeout(() => { hop(true); gsap.to(santa, { x: innerWidth * .55, duration: 2.6, ease: 'sine.in', onComplete: () => { hop(false); gsap.set(santa, { opacity: 0 }); } }); }, 500);   // ...then walks off to the right
   setTimeout(() => { $('#shade').style.opacity = 0; $('#view').classList.remove('dim'); }, 1600);
   setTimeout(() => { $('#intro').style.pointerEvents = 'none'; focusId = 'tree'; Sound.whoosh();
-    camTo(viewRect(PLACES[1]), 1.8, 'power2.inOut', () => { mode = 'focus'; setBack(true); $('#intro').style.display = 'none'; setTimeout(() => { if (mode === 'focus' && focusId === 'tree') window.dispatchEvent(new Event('sw:open-tree')); }, 700); }); }, 2300);
+    camTo(viewRect(PLACES[1]), 1.8, 'power2.inOut', () => { mode = 'focus'; setBack(true); $('#intro').style.display = 'none'; $('#treePrompt').hidden = false; }); }, 2300);
 }
 $('#enterBtn').addEventListener('click', stepInside);
 

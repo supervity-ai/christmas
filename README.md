@@ -6,7 +6,7 @@ A Webflow-embeddable Christmas campaign, separated into scene markup, CSS, JavaS
 
 Village → Decorate the Tree → Santa's Desk → Special Delivery → Christmas Future. The first house is temporarily labelled Revealing Soon and is not enterable. The third building opens the fortune/globe scene, while the fifth opens the AI Opportunity Report scene; the village illustrations remain in place.
 
-After the opening letter, the village camera zooms to the tree and then opens the decoration scene. Previous and Next follow the available order; Previous on the first section returns to the village, and the last section shows Previous only. Go to North Pole returns to the village overview. The tree stays mounted during scene changes, preserving its ornament state until reload. The bell and snowflake are temporarily hidden, and the completion message can be dismissed with its X. There is no all-gifts popup.
+After the opening letter, the village camera zooms to the tree. The visitor clicks the tree or the prompt to enter the decoration scene. Previous and Next follow the available order; Previous on the first section returns to the village, and the last section shows Previous only. Go to North Pole returns to the village overview. The tree stays mounted during scene changes, preserving its ornament state until reload. The bell and snowflake are temporarily hidden, and the completion message can be dismissed with its X. There is no all-gifts popup.
 
 ## Section links
 
@@ -73,7 +73,7 @@ The campaign is a standalone full-screen page with page scrolling locked to redu
 Edit `assets/js/config.json` before committing:
 
 - `links.deskReport` is the Thanksgiving AI Employee Opportunity Assessment Jotform. A manual click opens a new tab; after all desk tasks complete it opens as a popup so the delayed automatic action is not blocked by browser popup restrictions.
-- `links.checklist` is the Thanksgiving 2027 AI Readiness Checklist PDF, which opens in a new tab and is automatically downloaded when the host allows cross-origin access.
+- `links.checklist` is the Thanksgiving 2027 AI Readiness Checklist PDF, which downloads without opening another tab when the host allows cross-origin access; otherwise it opens in the same tab.
 - The Bingo ornament opens the game directly; the built-in popup uses `scenes/tree/bingo.html`, `bingo.css`, and `bingo.js`. Its `links.bingo` value is not used. The popup loads html2canvas 1.4.1 from jsDelivr on demand for image export; its marks persist while the tree scene stays mounted.
 - `links.holidayList` points to the Holiday Playbook 2027 PDF in this repository via jsDelivr. It opens from the second tree ornament and is automatically downloaded.
 - `links.tokenGuide`, `wallpapers`, and `report` are intentionally blank because matching URLs were not provided. Their buttons do nothing until configured. `report` is the tree's Gartner/EMQ gift, not the desk assessment.

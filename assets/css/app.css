@@ -1,3 +1,4 @@
+@import url('https://cdn.jsdelivr.net/npm/@fontsource/funnel-display@5.2.8/700.css');
 #sw-embed { width:100%; color:#fff; font-family:Arial,sans-serif; background:#190d19; }
 #sw-embed * { box-sizing:border-box; }
 #sw-embed .sw-stage { position:relative; width:100%; height:100vh; height:100svh; height:100dvh; overflow:hidden; background:#1e0a08; }
@@ -16,7 +17,7 @@
 
 /* Hide the Webflow page's header/footer on the campaign page only. */
 #nvabr-main, #footer-div { display:none!important; }
-#sw-embed .sw-home { position:absolute; z-index:10; top:22px; right:22px; display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 17px 0 14px; border:1px solid rgba(244,210,124,.85); border-radius:999px; background:rgba(255,255,255,.96); color:#a8232c; text-decoration:none; font:700 14px/1 Arial,sans-serif; box-shadow:0 4px 0 rgba(14,27,77,.22),0 10px 24px rgba(0,0,0,.3); }
+#sw-embed .sw-home { position:absolute; z-index:10; top:22px; right:22px; display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 17px 0 14px; border:1px solid rgba(244,210,124,.85); border-radius:999px; background:rgba(255,255,255,.96); color:#a8232c; text-decoration:none; font:700 14px/1 'Funnel Display',sans-serif; box-shadow:0 4px 0 rgba(14,27,77,.22),0 10px 24px rgba(0,0,0,.3); }
 #sw-embed .sw-home:hover { background:#fff8e9; }
 #sw-embed .sw-home:focus-visible { outline:3px solid #f4d27c; outline-offset:3px; }
 #sw-embed .sw-home[hidden] { display:none; }
@@ -33,10 +34,10 @@ body.sw-fullscreen-page { position:fixed; inset:0; width:100%; height:100%; marg
 
 /* Shared section navigation, separate from the intro's external Home link. */
 #sw-embed .sw-north,#sw-embed .sw-scene-nav{position:absolute;z-index:12}
-#sw-embed .sw-north{top:22px;left:22px;min-height:48px;border:1px solid #f4d27c;border-radius:999px;padding:0 17px 0 13px;background:#fff;color:#8e1a1f;font:700 14px Arial,sans-serif;box-shadow:0 6px 20px #0005;cursor:pointer}
+#sw-embed .sw-north{top:22px;left:22px;min-height:48px;border:1px solid #f4d27c;border-radius:999px;padding:0 17px 0 13px;background:#fff;color:#8e1a1f;font:700 14px 'Funnel Display',sans-serif;box-shadow:0 6px 20px #0005;cursor:pointer}
 #sw-embed .sw-north span{font-size:29px;vertical-align:-2px;margin-right:5px}
 #sw-embed .sw-scene-nav{right:24px;bottom:max(24px,env(safe-area-inset-bottom));display:flex;gap:8px}
-#sw-embed .sw-scene-nav button{min-height:44px;padding:0 16px;border:1px solid #f4d27c;border-radius:999px;background:linear-gradient(#e8434a,#a91e25);color:#fff;font:700 14px Arial,sans-serif;box-shadow:0 4px 14px #0006;cursor:pointer}
+#sw-embed .sw-scene-nav button{min-height:44px;padding:0 16px;border:1px solid #f4d27c;border-radius:999px;background:linear-gradient(#e8434a,#a91e25);color:#fff;font:700 14px 'Funnel Display',sans-serif;box-shadow:0 4px 14px #0006;cursor:pointer}
 #sw-embed .sw-north[hidden],#sw-embed .sw-scene-nav[hidden]{display:none}
 #sw-embed .sw-north:focus-visible,#sw-embed .sw-scene-nav button:focus-visible{outline:3px solid #f4d27c;outline-offset:3px}
 @media(max-width:767px){#sw-embed .sw-north{top:16px;left:16px;min-height:44px;font-size:12px}#sw-embed .sw-scene-nav{right:14px;bottom:max(14px,env(safe-area-inset-bottom))}#sw-embed.sw-is-tree .sw-scene-nav{bottom:calc(min(560px,94vw) / 4.1 + 28px)}}

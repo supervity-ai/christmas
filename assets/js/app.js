@@ -156,15 +156,14 @@
       if (anchor && anchor.getAttribute('href') === '#') { e.preventDefault(); return; }
       if (anchor && /^https?:/i.test(anchor.href)) {
         anchor.target = '_blank'; anchor.rel = 'noopener noreferrer';
-        // Open a new tab and also save known PDF gifts, whose hosts permit CORS.
+        // Save PDF gifts in this tab; no additional tab is opened.
         if (/\.pdf(?:$|[?#])/i.test(anchor.href)) {
           e.preventDefault(); const url = anchor.href;
-          doc.defaultView.open(url, '_blank', 'noopener,noreferrer');
           fetch(url).then(r => { if (!r.ok) throw new Error('PDF download failed'); return r.blob(); }).then(blob => {
             const objectURL = URL.createObjectURL(blob), a = document.createElement('a');
             a.href = objectURL; a.download = decodeURIComponent(new URL(url).pathname.split('/').pop()) || 'gift.pdf';
             document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(objectURL), 60000);
-          }).catch(err => console.warn('Automatic download unavailable; PDF was opened in a new tab.', err));
+          }).catch(err => { console.warn('Automatic download unavailable; opening PDF in this tab.', err); window.location.assign(url); });
         }
       }
     }, true);
