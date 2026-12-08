@@ -15,7 +15,9 @@
   document.head.appendChild(css);
   root.innerHTML = `
     <div class="sw-stage">
-      <a class="sw-home" href="https://www.supervity.ai/" aria-label="Go to Supervity homepage"><img src="${base}assets/media/shared/supervity-icon-black.png" alt="" aria-hidden="true"><span>Home</span></a>
+      <a class="sw-home" href="https://www.supervity.ai/" aria-label="Go to Supervity homepage"><img src="${base}assets/media/shared/supervity-icon-black.png" alt="" aria-hidden="true"><span>Skip to Home</span></a>
+      <button class="sw-north" type="button" hidden aria-label="Go to North Pole"><span aria-hidden="true">‹</span> Go to North Pole</button>
+      <nav class="sw-scene-nav" hidden aria-label="Section navigation"><button class="sw-prev" type="button">← Prev</button><button class="sw-next" type="button">Next →</button></nav>
       <p class="sw-status" role="status">Loading Santa's World…</p>
       <iframe class="sw-main" title="Santa's World interactive experience" hidden sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" allow="autoplay"></iframe>
       <iframe class="sw-tree" title="Decorate Santa's Christmas tree" hidden sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-downloads" allow="autoplay"></iframe>
@@ -27,6 +29,7 @@
       <p class="sw-form-fallback">Form not loading? <a class="sw-form-link" target="_blank" rel="noopener noreferrer">Open it in a new tab</a>.</p>
     </dialog>`;
   const home = root.querySelector('.sw-home');
+  const north = root.querySelector('.sw-north'), nav = root.querySelector('.sw-scene-nav');
   const main = root.querySelector('.sw-main');
   const tree = root.querySelector('.sw-tree');
   const prediction = root.querySelector('.sw-prediction');
@@ -36,7 +39,25 @@
   const formLink = root.querySelector('.sw-form-link');
   const closeButton = root.querySelector('.sw-dialog-close');
   const names = ['village', 'calling', 'tree', 'desk', 'delivery', 'future'];
-  const order = { calling:'tree', tree:'desk', desk:'delivery', delivery:'future' };
+  // The labels follow the village positions; the third and fifth scenes have swapped contents.
+  const hashScenes = { 'santas-calling':'village', 'decorate-the-tree':'tree', 'santas-desk':'future', 'special-delivery':'delivery', 'christmas-future':'desk' };
+  const sceneHashes = { tree:'decorate-the-tree', future:'santas-desk', delivery:'special-delivery', desk:'christmas-future' };
+  function fromHash() {
+    const key = location.hash.slice(1).toLowerCase();
+    if (Object.prototype.hasOwnProperty.call(hashScenes, key)) return { name:hashScenes[key], key };
+    return null;
+  }
+  function syncHash(name, preserveCalling) {
+    const key = preserveCalling ? 'santas-calling' : sceneHashes[name] || '';
+    if (location.hash.slice(1) === key) return;
+    if (!key && !fromHash()) return; // Leave unrelated Webflow anchors alone.
+    history.replaceState(history.state, '', location.pathname + location.search + (key ? '#' + key : ''));
+  }
+  const sequence = ['tree', 'future', 'delivery', 'desk'];
+  const order = { tree:'future', future:'delivery', delivery:'desk' };
+  north.addEventListener('click', () => show('village'));
+  root.querySelector('.sw-prev').addEventListener('click', () => { const i = sequence.indexOf(current); show(i > 0 ? sequence[i - 1] : 'village'); });
+  root.querySelector('.sw-next').addEventListener('click', () => { const i = sequence.indexOf(current); show(i >= 0 && i < sequence.length - 1 ? sequence[i + 1] : 'village'); });
   const rootSelectors = {village:'#view', calling:'#stage', tree:'#dt', desk:'#sd', delivery:'#sp', future:'#cf'};
   let config, current = '', request = 0, treeReady = false, futureReady = false, previousFocus = null;
   const templateCache = new Map();
@@ -84,21 +105,27 @@
   function bindFrame(frame, name) {
     const doc = frame.contentDocument;
     if (!doc || !doc.querySelector(rootSelectors[name])) throw new Error('Scene did not initialize: ' + name);
-    // Scene popups own their close controls; hide Home until the popup closes.
-    const overlays = { calling:['#player'], tree:['#dtCard','#dtAll','#aiBingo'], delivery:['#spCard'], future:['#cfScroll'] }[name] || [];
-    const updateHome = () => {
+    // Keep the navigation out of the way of a scene's popup.
+    const overlays = { calling:['#player'], tree:['#dtCard','#aiBingo'], delivery:['#spCard'], future:['#cfScroll'] }[name] || [];
+    const updateControls = () => {
       if (current !== name) return;
-      home.hidden = (name === 'village' && doc.documentElement.dataset.swVillageFocus === 'true') || overlays.some(selector => {
+      const covered = overlays.some(selector => {
         const el = doc.querySelector(selector);
         return el && (selector === '#aiBingo' ? !el.hidden : doc.defaultView.getComputedStyle(el).visibility === 'visible');
       });
+      home.hidden = name !== 'village' || doc.documentElement.dataset.swVillageFocus === 'true';
+      north.hidden = name === 'village' || covered;
+      nav.hidden = name === 'village' || covered;
     };
     overlays.forEach(selector => {
       const el = doc.querySelector(selector);
-      if (el) new MutationObserver(updateHome).observe(el, { attributes:true, attributeFilter:['hidden','style','class'] });
+      if (el) new MutationObserver(updateControls).observe(el, { attributes:true, attributeFilter:['hidden','style','class'] });
     });
-    if (name === 'village') doc.defaultView.addEventListener('sw:village-focus-change', updateHome);
-    updateHome();
+    if (name === 'village') {
+      doc.defaultView.addEventListener('sw:village-focus-change', updateControls);
+      doc.defaultView.addEventListener('sw:open-tree', () => { if (current === 'village') show('tree'); });
+    }
+    updateControls();
     if (name === 'desk' && config.links.deskReport) doc.querySelector('#sdCta').href = config.links.deskReport;
     if (name === 'delivery' && config.links.checklist) doc.querySelector('#spCta').href = config.links.checklist;
     let pointerStart = null, wasDrag = false;
@@ -111,21 +138,35 @@
     doc.addEventListener('click', e => {
       const element = e.target.closest('a, button, [data-id], #call');
       if (!element) return;
-      if (name === 'desk' && element.closest('#sdCta') && config.links.deskReport) { e.preventDefault(); openReport(element.closest('#sdCta')); return; }
+      if (name === 'desk' && element.closest('#sdCta') && config.links.deskReport && !e.isTrusted) { e.preventDefault(); openReport(element.closest('#sdCta')); return; }
       if (name === 'future' && element.closest('.cf-back')) { e.preventDefault(); show('village'); return; }
       if (order[name] && element.closest('#nx')) { e.preventDefault(); show(order[name]); return; }
       if (name !== 'village' && name !== 'future' && element.matches('#backBtn, .sd-back, .sp-back, .dt-back')) { e.preventDefault(); show('village'); return; }
       if (name === 'village') {
-        if (element.id === 'call') { setTimeout(() => { if (current === 'village') show('calling'); }, 1500); return; }
+        if (element.id === 'call') { e.preventDefault(); e.stopImmediatePropagation(); return; }
         const place = element.closest('[data-id]');
+        if (place && place.dataset.id === 'calling') { e.preventDefault(); e.stopImmediatePropagation(); return; }
         if (place && wasDrag && e.detail !== 0) { e.preventDefault(); e.stopImmediatePropagation(); return; }
         if (place && doc.defaultView.__dbg && doc.defaultView.__dbg.mode === 'overview') {
-          const target = { calling:'calling', tree:'tree', desk:'desk', delivery:'delivery', future:'future' }[place.dataset.id];
+          const target = { tree:'tree', desk:'future', delivery:'delivery', future:'desk' }[place.dataset.id];
           if (target) { e.preventDefault(); e.stopImmediatePropagation(); show(target); return; }
         }
       }
       const anchor = element.closest('a');
-      if (anchor && anchor.getAttribute('href') === '#') e.preventDefault();
+      if (anchor && anchor.getAttribute('href') === '#') { e.preventDefault(); return; }
+      if (anchor && /^https?:/i.test(anchor.href)) {
+        anchor.target = '_blank'; anchor.rel = 'noopener noreferrer';
+        // Open a new tab and also save known PDF gifts, whose hosts permit CORS.
+        if (/\.pdf(?:$|[?#])/i.test(anchor.href)) {
+          e.preventDefault(); const url = anchor.href;
+          doc.defaultView.open(url, '_blank', 'noopener,noreferrer');
+          fetch(url).then(r => { if (!r.ok) throw new Error('PDF download failed'); return r.blob(); }).then(blob => {
+            const objectURL = URL.createObjectURL(blob), a = document.createElement('a');
+            a.href = objectURL; a.download = decodeURIComponent(new URL(url).pathname.split('/').pop()) || 'gift.pdf';
+            document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(objectURL), 60000);
+          }).catch(err => console.warn('Automatic download unavailable; PDF was opened in a new tab.', err));
+        }
+      }
     }, true);
   }
   async function load(frame, name, returning) {
@@ -138,19 +179,22 @@
       frame.srcdoc = sceneMarkup(name, markup, returning, bingoMarkup);
     });
   }
-  async function show(name) {
+  async function show(name, options = {}) {
     if (!names.includes(name)) return;
+    syncHash(name, options.preserveCalling);
     const token = ++request;
-    const returning = name === 'village' && current !== '';
+    const returning = name === 'village' && (current !== '' || options.overview);
     current = name;
     root.classList.toggle('sw-is-village', name === 'village');
-    home.hidden = false;
+    home.hidden = name !== 'village'; north.hidden = name === 'village'; nav.hidden = name === 'village';
+    root.classList.toggle('sw-is-tree', name === 'tree');
     if (name === 'tree' && treeReady) {
       const doc = tree.contentDocument;
-      home.hidden = ['#dtCard','#dtAll','#aiBingo'].some(selector => {
+      const covered = ['#dtCard','#aiBingo'].some(selector => {
         const el = doc.querySelector(selector);
         return el && (selector === '#aiBingo' ? !el.hidden : doc.defaultView.getComputedStyle(el).visibility === 'visible');
       });
+      north.hidden = covered; nav.hidden = covered;
     }
     main.hidden = true; tree.hidden = true; prediction.hidden = true;
     status.textContent = 'Loading Santa’s World…';
@@ -175,10 +219,16 @@
       console.error('Santa’s World:', e);
     }
   }
+  addEventListener('hashchange', () => {
+    if (!config) return;
+    const route = fromHash();
+    if (route) show(route.name, { overview:route.key === 'santas-calling', preserveCalling:route.key === 'santas-calling' });
+    else if (!location.hash && current !== 'village') show('village', { overview:true });
+  });
   fetch(base + 'assets/js/config.json').then(r => {
     if (!r.ok) throw new Error('Could not load config.json (HTTP ' + r.status + ')');
     return r.json();
-  }).then(data => { config = data; home.href = data.links.home || 'https://www.supervity.ai/'; return show('village'); }).catch(e => {
+  }).then(data => { config = data; home.href = data.links.home || 'https://www.supervity.ai/'; const route = fromHash(); return route ? show(route.name, { overview:route.key === 'santas-calling', preserveCalling:route.key === 'santas-calling' }) : show('village'); }).catch(e => {
     status.textContent = 'Unable to load Santa’s World. Check your connection and reload the page.';
     console.error('Santa’s World:', e);
   });

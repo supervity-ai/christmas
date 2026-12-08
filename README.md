@@ -4,9 +4,21 @@ A Webflow-embeddable Christmas campaign, separated into scene markup, CSS, JavaS
 
 ## Scene order
 
-Village → Santa's Calling → Decorate the Tree → Santa's Desk → Special Delivery → Christmas Future.
+Village → Decorate the Tree → Santa's Desk → Special Delivery → Christmas Future. The first house is temporarily labelled Revealing Soon and is not enterable. The third building opens the fortune/globe scene, while the fifth opens the AI Opportunity Report scene; the village illustrations remain in place.
 
-The original next-arrow controls advance in this order. Village buildings also open their matching scenes. The future scene uses its original observatory background; the tree scene is kept mounted but hidden while the future loads and displays, so it does not flash during the transition and revisiting the tree from the village preserves any ornaments. Every scene’s back button returns to the village overview. After all five ornaments are hung and the final gift is closed, the all-gifts list opens automatically. Reloading the browser resets the experience.
+After the opening letter, the village camera zooms to the tree and then opens the decoration scene. Previous and Next follow the available order; at the ends they return to the village. Go to North Pole returns to the village overview. The tree stays mounted during scene changes, preserving its ornament state until reload. The bell and snowflake are temporarily hidden, and the completion message can be dismissed with its X. There is no all-gifts popup.
+
+## Section links
+
+The loader accepts the following fragments on the campaign page (for example, `https://www.supervity.ai/christmas-2026#santas-desk`). Each link opens the appropriate scene directly, without the intro:
+
+- `#santas-calling` — North Pole overview, with the first house marked Revealing Soon until it is available.
+- `#decorate-the-tree` — tree decorations.
+- `#santas-desk` — third building, the globe and fortune.
+- `#special-delivery` — delivery and checklist.
+- `#christmas-future` — fifth building, the AI Opportunity Report scene.
+
+In-app section navigation updates the URL fragment; changing a recognized fragment while the page is open navigates to that scene. Go to North Pole clears these section fragments.
 
 ## Repository layout
 
@@ -50,7 +62,7 @@ After changing any CSS, JS, markup, config, or media: commit and push the change
 
 ## Full-screen page and Home button
 
-The campaign uses the full dynamic viewport and has a Home button with the Supervity icon linking to the Supervity homepage. Home is at the upper left in the village and upper right in other scenes. `assets/css/app.css` hides the existing Webflow elements `#nvabr-main` and `#footer-div` on pages that load this campaign stylesheet. For a clean Webflow page, remove or hide the header and footer there as well (without changing shared components on other pages). If the Webflow element IDs change, update those selectors. The Home destination can be changed with `links.home` in `assets/js/config.json`.
+The campaign uses the full dynamic viewport. Skip to Home appears only in the village and links to the Supervity homepage. Other sections have Go to North Pole at the upper left and Previous/Next at the bottom right. `assets/css/app.css` hides the existing Webflow elements `#nvabr-main` and `#footer-div` on pages that load this campaign stylesheet. For a clean Webflow page, remove or hide the header and footer there as well (without changing shared components on other pages). If the Webflow element IDs change, update those selectors. The Home destination can be changed with `links.home` in `assets/js/config.json`.
 
 ## Mobile touch and scrolling
 
@@ -60,10 +72,10 @@ The campaign is a standalone full-screen page with page scrolling locked to redu
 
 Edit `assets/js/config.json` before committing:
 
-- `links.deskReport` is the Thanksgiving AI Employee Opportunity Assessment Jotform. It opens as a popup manually or after all desk tasks complete.
-- `links.checklist` is the Thanksgiving 2027 AI Readiness Checklist PDF, which opens in a new tab.
-- The Bingo ornament opens the game directly; the all-gifts list also opens the built-in popup from `scenes/tree/bingo.html`, `bingo.css`, and `bingo.js`. Its `links.bingo` value is not used. The popup loads html2canvas 1.4.1 from jsDelivr on demand for image export; its marks persist while the tree scene stays mounted.
-- `links.holidayList` points to the Holiday Playbook 2027 PDF in this repository via jsDelivr. It opens from the second tree ornament and the all-gifts list.
+- `links.deskReport` is the Thanksgiving AI Employee Opportunity Assessment Jotform. A manual click opens a new tab; after all desk tasks complete it opens as a popup so the delayed automatic action is not blocked by browser popup restrictions.
+- `links.checklist` is the Thanksgiving 2027 AI Readiness Checklist PDF, which opens in a new tab and is automatically downloaded when the host allows cross-origin access.
+- The Bingo ornament opens the game directly; the built-in popup uses `scenes/tree/bingo.html`, `bingo.css`, and `bingo.js`. Its `links.bingo` value is not used. The popup loads html2canvas 1.4.1 from jsDelivr on demand for image export; its marks persist while the tree scene stays mounted.
+- `links.holidayList` points to the Holiday Playbook 2027 PDF in this repository via jsDelivr. It opens from the second tree ornament and is automatically downloaded.
 - `links.tokenGuide`, `wallpapers`, and `report` are intentionally blank because matching URLs were not provided. Their buttons do nothing until configured. `report` is the tree's Gartner/EMQ gift, not the desk assessment.
 - `videos.main`, `t1`, `t2`, and `t3` are blank until you add direct video URLs. A Jotform or other destination may have separate privacy, cookie and security requirements.
 
@@ -85,7 +97,7 @@ To check basic file presence and JavaScript syntax (requires Node.js):
 node scripts/check.mjs
 ```
 
-Also manually test the published Webflow page, including the next arrows, each village hotspot, report popup, both AI Bingo entry points, Bingo download/share, gift links, keyboard close, mobile widths, and future scroll. The script checks are not a substitute for browser testing. Webflow or site CSP settings must permit jsDelivr, `srcdoc` frames, Jotform, and the configured destinations.
+Also manually test the published Webflow page, including Previous/Next, each village hotspot, the report popup, AI Bingo, PDF downloads, gift links, keyboard close, mobile widths, and future scroll. The script checks are not a substitute for browser testing. Webflow or site CSP settings must permit jsDelivr, `srcdoc` frames, Jotform, and the configured destinations.
 
 ## Source
 

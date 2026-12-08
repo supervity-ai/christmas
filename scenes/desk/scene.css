@@ -154,3 +154,5 @@ html,body{height:100%;margin:0;background:#1A0A07;overflow:hidden}
 
 /* Move Santa lower on portrait screens so the copy does not cover his face. */
 @media(max-aspect-ratio:1/1){ .sd-santa{transform:translateY(clamp(32px,9vh,72px))} }
+
+.sd .sd-back,.sd .nx{display:none!important}

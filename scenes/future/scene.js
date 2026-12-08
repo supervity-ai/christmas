@@ -76,7 +76,7 @@ const apply = () => { stage.style.transform = `translate(${cam.x}px,${cam.y}px) 
 function placeGlobe() { const vw = root.clientWidth, vh = root.clientHeight; let w, bottom, cxp = cam.x + 1235 * cam.s;
   if (portrait()) {
     if (btn.parentNode !== root) { root.insertBefore(btn, $('#cfScrim')); btn.classList.add('pb'); }
-    const bh = btn.offsetHeight || 52, btnTop = vh - bh - Math.max(22, vh * .035);
+    const bh = btn.offsetHeight || 52, btnTop = vh - bh - Math.max(76, vh * .035 + 56);
     btn.style.left = ((vw - btn.offsetWidth) / 2) + 'px'; btn.style.top = btnTop + 'px';
     const top = copy.offsetTop + copy.offsetHeight + 12; bottom = Math.min(cam.y + 718 * cam.s, btnTop - 18);
     w = Math.min(vw * .84, (bottom - top) * 810 / 923, 470); cxp = vw / 2;
@@ -85,7 +85,7 @@ function placeGlobe() { const vw = root.clientWidth, vh = root.clientHeight; let
     w = 520 * cam.s; bottom = cam.y + 712 * cam.s;
     const minLeft = copy.offsetLeft + copy.offsetWidth + 24; if (cxp - w / 2 < minLeft) cxp = minLeft + w / 2;
   }
-  w = Math.max(150, w); root.style.setProperty('--gw', w + 'px'); const h = w * 923 / 810;
+  w = Math.max(portrait() ? 120 : 150, w); root.style.setProperty('--gw', w + 'px'); const h = w * 923 / 810;
   gsap.set(globe, { x: cxp - w / 2, y: bottom - h }); }
 addEventListener('resize', () => { gsap.killTweensOf(cam); Object.assign(cam, camFor()); apply(); fitInside(); });
 

@@ -30,3 +30,15 @@ body.sw-fullscreen-page { position:fixed; inset:0; width:100%; height:100%; marg
 #sw-embed .sw-home img { display:block; width:20px; height:20px; object-fit:contain; flex:none; }
 #sw-embed.sw-is-village .sw-home { left:22px; right:auto; }
 @media(max-width:767px) { #sw-embed.sw-is-village .sw-home { left:16px; right:auto; } }
+
+/* Shared section navigation, separate from the intro's external Home link. */
+#sw-embed .sw-north,#sw-embed .sw-scene-nav{position:absolute;z-index:12}
+#sw-embed .sw-north{top:22px;left:22px;min-height:48px;border:1px solid #f4d27c;border-radius:999px;padding:0 17px 0 13px;background:#fff;color:#8e1a1f;font:700 14px Arial,sans-serif;box-shadow:0 6px 20px #0005;cursor:pointer}
+#sw-embed .sw-north span{font-size:29px;vertical-align:-2px;margin-right:5px}
+#sw-embed .sw-scene-nav{right:24px;bottom:max(24px,env(safe-area-inset-bottom));display:flex;gap:8px}
+#sw-embed .sw-scene-nav button{min-height:44px;padding:0 16px;border:1px solid #f4d27c;border-radius:999px;background:linear-gradient(#e8434a,#a91e25);color:#fff;font:700 14px Arial,sans-serif;box-shadow:0 4px 14px #0006;cursor:pointer}
+#sw-embed .sw-north[hidden],#sw-embed .sw-scene-nav[hidden]{display:none}
+#sw-embed .sw-north:focus-visible,#sw-embed .sw-scene-nav button:focus-visible{outline:3px solid #f4d27c;outline-offset:3px}
+@media(max-width:767px){#sw-embed .sw-north{top:16px;left:16px;min-height:44px;font-size:12px}#sw-embed .sw-scene-nav{right:14px;bottom:max(14px,env(safe-area-inset-bottom))}#sw-embed.sw-is-tree .sw-scene-nav{bottom:calc(min(560px,94vw) / 4.1 + 28px)}}
+@media(max-height:400px) and (min-aspect-ratio:1/1){#sw-embed .sw-scene-nav{right:10px;bottom:10px}#sw-embed .sw-north{top:10px;left:10px;min-height:40px}}
+@media(max-width:350px){#sw-embed .sw-scene-nav{gap:6px}#sw-embed .sw-scene-nav button{padding:0 10px;font-size:12px}}

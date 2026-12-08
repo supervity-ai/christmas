@@ -162,3 +162,10 @@ h1,h2,h3,.dear{text-wrap:balance}p{text-wrap:pretty}
   #letter .cta-wrap{position:relative;z-index:1;width:calc(100% - 14px)}
   #letter .orn svg{flex:none}
 }
+
+/* The first house is temporarily unavailable. */
+#stage>img.calling-unavailable{position:absolute;left:250px;top:690px;width:270px;height:215px;pointer-events:none}
+#roofPhone,#waves{visibility:hidden}
+.tag[data-id="calling"]{filter:grayscale(1);opacity:.9;cursor:default}
+.hot[data-id="calling"]{cursor:default}
+#santa{display:none!important}

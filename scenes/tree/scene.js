@@ -92,8 +92,9 @@ const FX = (() => { const c = $('#dtFx'), x = c.getContext('2d'); let ps = []; f
 
 /* ---------- case + ornaments ---------- */
 const caseEl = $('#dtCase'), ORN = {};
-GIFTS.forEach((g, i) => { const slot = document.createElement('i'); slot.className = 'dt-slot'; slot.style.left = (12 + i * 19) + '%'; caseEl.appendChild(slot);
-  const o = document.createElement('button'); o.className = 'dt-orn ' + g.id; o.style.left = (12 + i * 19) + '%'; o.innerHTML = ART[g.id](); o.setAttribute('aria-label', 'Ornament ' + (i + 1)); o.dataset.id = g.id; caseEl.appendChild(o); ORN[g.id] = { g, el: o, hung: false };
+const AVAILABLE_GIFTS = GIFTS.filter(g => !['bell', 'flake'].includes(g.id));
+AVAILABLE_GIFTS.forEach((g, i) => { const slot = document.createElement('i'); slot.className = 'dt-slot'; slot.style.left = (20 + i * 30) + '%'; caseEl.appendChild(slot);
+  const o = document.createElement('button'); o.className = 'dt-orn ' + g.id; o.style.left = (20 + i * 30) + '%'; o.innerHTML = ART[g.id](); o.setAttribute('aria-label', 'Ornament ' + (i + 1)); o.dataset.id = g.id; caseEl.appendChild(o); ORN[g.id] = { g, el: o, hung: false };
   o.addEventListener('mouseenter', () => { if (o.dataset.busy) return; gsap.fromTo(o, { rotation: -10 }, { rotation: 0, duration: .6, ease: 'elastic.out(1.2,.3)' }); Sound.jingle(); });   // rattles like something is inside
 });
 function layoutCase() {}
@@ -206,18 +207,11 @@ function finale() { done = true; root.classList.add('dt-complete'); Sound.finale
   setTimeout(() => { gsap.set(['#dtSanta', '#dtNote'], { visibility: 'visible' });
     gsap.fromTo('#dtSanta', { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: .7, ease: 'back.out(1.6)' });
     gsap.fromTo('#dtNote', { opacity: 0, scale: .5 }, { opacity: 1, scale: 1, duration: .5, delay: .5, ease: 'back.out(2)' }); }, 2600);
-  // Once the fifth gift has been closed, show the complete gift list automatically.
-  setTimeout(() => { if (!allOpen) openAll(); }, 3800);
+
 }
-let ctaClicks = 0; $('#dtCta').addEventListener('click', () => ctaClicks++);
-function openAll() { gsap.to(['#dtNote'], { opacity: 0, duration: .25 });
-  $('#dtRows').innerHTML = GIFTS.map(g => `<div class="dt-row"><span class="oi">${ART[g.id]()}</span><div class="tx"><div class="k">${g.name}</div><div class="q">${g.q}</div><a class="dt-cta" data-gift="${g.id}" href="${g.href}" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z" fill="#A8231F"/></svg></span>${g.cta}</a></div></div>`).join('');
-  $$('#dtRows .dt-cta').forEach(a => a.addEventListener('click', () => ctaClicks++));
-  gsap.set('#dtScrim', { visibility: 'visible' }); gsap.to('#dtScrim', { opacity: 1, duration: .35 }); allOpen = true;
-  gsap.set('#dtAll', { visibility: 'visible', xPercent: -50, yPercent: -50 }); gsap.fromTo('#dtAll', { opacity: 0, scale: .85 }, { opacity: 1, scale: 1, duration: .5, ease: 'back.out(1.5)' }); }
 let allOpen = false;
-function closeAll() { if (!allOpen) return; allOpen = false; gsap.to('#dtAll', { opacity: 0, scale: .9, duration: .3, onComplete: () => gsap.set('#dtAll', { visibility: 'hidden' }) }); gsap.to('#dtScrim', { opacity: 0, duration: .3, onComplete: () => gsap.set('#dtScrim', { visibility: 'hidden' }) }); gsap.to('#dtNote', { opacity: 1, duration: .3 }); }
-$('#dtSanta').addEventListener('click', openAll); $('#dtSeeAll').addEventListener('click', openAll); $('#dtAllX').addEventListener('click', closeAll);
+function closeAll() {}
+$('#dtNoteClose').addEventListener('click', () => gsap.to('#dtNote', { opacity: 0, duration: .25, onComplete: () => gsap.set('#dtNote', { visibility: 'hidden' }) }));
 
 /* ---------- arriving + leaving ---------- */
 function arrive() { layoutLeft(); document.fonts && document.fonts.ready.then(() => { layoutLeft(); Object.assign(cam, camFor()); apply(); }); Object.assign(cam, camFor(1.18)); apply(); const t = camFor();
@@ -229,5 +223,5 @@ function arrive() { layoutLeft(); document.fonts && document.fonts.ready.then(()
 }
 $('#dtSoundBtn').onclick = () => { Sound.init(); const on = Sound.toggle(); $('#dtSoundBtn .w').style.display = on ? '' : 'none'; };
 arrive();
-window.__dt = { openAll, hang: id => { const o = ORN[id].el, r = o.getBoundingClientRect(), d = document.createElement('div'); d.className = 'dt-drag'; d.innerHTML = ART[id](); Object.assign(d.style, { left: 0, top: 0, width: r.width + 'px', height: r.height + 'px' }); root.appendChild(d); gsap.set(d, { x: r.left, y: r.top }); gsap.set(o, { opacity: 0 }); gsap.set(hand, { opacity: 1 }); hang(id, d); }, closeCard, cam };
+window.__dt = { hang: id => { const o = ORN[id].el, r = o.getBoundingClientRect(), d = document.createElement('div'); d.className = 'dt-drag'; d.innerHTML = ART[id](); Object.assign(d.style, { left: 0, top: 0, width: r.width + 'px', height: r.height + 'px' }); root.appendChild(d); gsap.set(d, { x: r.left, y: r.top }); gsap.set(o, { opacity: 0 }); gsap.set(hand, { opacity: 1 }); hang(id, d); }, closeCard, cam };
 })();

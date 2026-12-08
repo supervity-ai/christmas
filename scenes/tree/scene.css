@@ -203,3 +203,8 @@ html,body{height:100%;margin:0;background:#0B1645;overflow:hidden}
   .dt-note b { text-align:center; }
   .dt-note button { margin-top:8px; }
 }
+
+.dt-santa{cursor:default;pointer-events:none}
+.dt .dt-note .dt-note-close{position:absolute;top:2px;right:2px;width:38px;height:38px;margin:0;padding:0;display:grid;place-items:center;border:0;box-shadow:none;background:transparent;color:#8e1a1f;font:26px/1 Arial,sans-serif}
+.dt-note b{padding-right:24px}
+.dt .dt-back,.dt .nx{display:none!important}

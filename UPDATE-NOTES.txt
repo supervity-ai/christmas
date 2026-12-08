@@ -1,0 +1,20 @@
+SANTA'S WORLD — CONTENT, NAVIGATION AND SECTION LINKS UPDATE
+Based on supervity-ai/christmas commit 735fbf50623f61d39782e8d250e8a7c0fc74bb49.
+
+This PARTIAL update replaces the earlier December update ZIPs and includes all
+of their changes. Merge the included assets, scenes and scripts folders into the
+existing repository and replace the included README.md. Do not delete other
+files, including assets/js/config.json and assets/pdf. Commit and push; update
+the Webflow embed to the new commit SHA and publish the site.
+
+Section links:
+#santas-calling       North Pole overview, Calling marked Revealing Soon
+#decorate-the-tree    Tree
+#santas-desk          Third building: globe and fortune
+#special-delivery     Delivery
+#christmas-future     Fifth building: AI Opportunity Report
+
+The holiday-list URL is unchanged. The EMQ report URL remains blank in the
+existing config, so configure it when available. PDF auto-download requires
+cross-origin permission on the file host. A manual desk report click opens a
+new tab; the delayed automatic form opening remains a popup to avoid blocking.

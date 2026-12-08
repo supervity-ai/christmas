@@ -102,3 +102,5 @@ html,body{height:100%;margin:0;background:#2A0E0C;overflow:hidden}
 .sp-holly-br{right:22px;bottom:21px;transform:rotate(162deg)}
 @media(max-width:640px){.sp-card .sp-holly{width:46px}.sp-holly-tl{left:18px;top:18px}.sp-holly-br{display:none}}
 @media(max-height:400px) and (min-aspect-ratio:1/1){.sp-card .sp-holly{width:36px}.sp-holly-tl{left:14px;top:12px}.sp-holly-br{right:14px;bottom:12px}}
+
+.sp .sp-back,.sp .nx{display:none!important}
