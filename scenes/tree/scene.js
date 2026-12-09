@@ -7,7 +7,7 @@ const GIFTS = [
   { id: 'bauble', n: '01', name: 'Christmas Bingo', q: 'What’s the most embarrassing thing you’ve used AI for this year?', cta: 'Play AI Bingo', href: (window.SW_CONFIG.links.bingo || '#'), spot: [242, 268] },
   { id: 'cane', n: '02', name: '2027 Holiday List', q: 'How many long weekends are you getting in 2027?', cta: 'Get Your 2027 Holiday List', href: (window.SW_CONFIG.links.holidayList || '#'), spot: [292, 308] },
   { id: 'bell', n: '03', name: 'Token Guide', q: 'Better answers or fewer tokens. Why not both?', cta: 'Make Every Token Count', href: (window.SW_CONFIG.links.tokenGuide || '#'), spot: [224, 352] },
-  { id: 'flake', n: '04', name: 'Christmas Wallpapers', q: 'Is your screen dressed for Christmas yet?', cta: 'Deck Your Desktop', href: (window.SW_CONFIG.links.wallpapers || '#'), spot: [308, 392] },
+  { id: 'flake', n: '04', name: 'The Gift That Keeps on Giving', q: 'The Gift That Keeps on Giving', description: 'Start 2027 with a new skill. Learn at your own pace, explore Supervity Auto and earn a certificate.', cta: 'Start Learning for Free', href: (window.SW_CONFIG.links.academy || 'https://academy.supervity.ai/'), spot: [308, 392] },
   { id: 'star', n: '05', name: 'EMQ Report', q: 'What should be on your AI radar in 2027?', cta: 'Get Your Complimentary Gartner® Report', href: (window.SW_CONFIG.links.report || '#'), spot: [264, 158] }
 ];
 
@@ -92,9 +92,9 @@ const FX = (() => { const c = $('#dtFx'), x = c.getContext('2d'); let ps = []; f
 
 /* ---------- case + ornaments ---------- */
 const caseEl = $('#dtCase'), ORN = {};
-const AVAILABLE_GIFTS = GIFTS.filter(g => !['bell', 'flake'].includes(g.id));
-AVAILABLE_GIFTS.forEach((g, i) => { const slot = document.createElement('i'); slot.className = 'dt-slot'; slot.style.left = (20 + i * 30) + '%'; caseEl.appendChild(slot);
-  const o = document.createElement('button'); o.className = 'dt-orn ' + g.id; o.style.left = (20 + i * 30) + '%'; o.innerHTML = ART[g.id](); o.setAttribute('aria-label', 'Ornament ' + (i + 1)); o.dataset.id = g.id; caseEl.appendChild(o); ORN[g.id] = { g, el: o, hung: false };
+const AVAILABLE_GIFTS = GIFTS.filter(g => g.id !== 'bell');
+AVAILABLE_GIFTS.forEach((g, i) => { const slot = document.createElement('i'); slot.className = 'dt-slot'; slot.style.left = (12.5 + i * 25) + '%'; caseEl.appendChild(slot);
+  const o = document.createElement('button'); o.className = 'dt-orn ' + g.id; o.style.left = (12.5 + i * 25) + '%'; o.innerHTML = ART[g.id](); o.setAttribute('aria-label', g.name + ' ornament'); o.dataset.id = g.id; caseEl.appendChild(o); ORN[g.id] = { g, el: o, hung: false };
   o.addEventListener('mouseenter', () => { if (o.dataset.busy) return; gsap.fromTo(o, { rotation: -10 }, { rotation: 0, duration: .6, ease: 'elastic.out(1.2,.3)' }); Sound.jingle(); });   // rattles like something is inside
 });
 function layoutCase() {}
@@ -180,7 +180,13 @@ function openCard(id, h) {
     busy = true; directBingo = true; window.AIBingo.open(h); return;
   }
   busy = true; openId = id; const G = ORN[id].g;
-  $('#dtMini').innerHTML = ART[id](); $('#dtK').textContent = G.name; $('#dtQ').textContent = G.q; $('#dtCtaT').textContent = G.cta; $('#dtCta').href = G.href; $('#dtCta').dataset.gift = id;
+  card.classList.toggle('gk', id === 'flake');
+  $('#dtMini').innerHTML = ART[id](); $('#dtK').textContent = G.name; $('#dtQ').textContent = G.q;
+  $('#dtDescription').textContent = G.description || ''; $('#dtDescription').hidden = !G.description;
+  $('#dtCtaT').textContent = G.cta; $('#dtCta').href = G.href; $('#dtCta').dataset.gift = id;
+  $('#dtCta .ic').innerHTML = id === 'flake'
+    ? '<svg viewBox="0 0 24 24" fill="none" stroke="#F4D27C" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v5"/></svg>'
+    : '<svg viewBox="0 0 24 24"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z" fill="#A8231F"/></svg>';
   const r = h.getBoundingClientRect(); gsap.set(card, { visibility: 'visible', yPercent: matchMedia('(max-aspect-ratio: 1/1)').matches ? 0 : -50 });
   const f = card.getBoundingClientRect();
   gsap.set('#dtScrim', { visibility: 'visible' }); gsap.to('#dtScrim', { opacity: 1, duration: .4 });

@@ -1,11 +1,10 @@
-CHRISTMAS VILLAGE — MOBILE NAVIGATION AND VIDEO
+CHRISTMAS VILLAGE — SNOWFLAKE ACADEMY GIFT
 
-This partial update is based on GitHub main commit 37d8523c9fafb0f37a1cb7dbb421a69b9de276e8. Copy its contents into the root of the existing repository, preserve folder paths, replace matching files, commit and push. Do not remove files that are not in this ZIP.
+This is a partial update based on GitHub commit 6f8a5273715743e999953fb1b313b31b6440df39. Copy the contents into the repository root with the same folders, replacing the matching files. Keep all other repository files. Commit and push to main.
 
-Changes:
-- Restores the closer mobile village, left/right arrows and horizontal swiping. The first house remains unavailable and each available location can be tapped.
-- On mobile, Previous and Next are circular arrows on opposite sides; desktop buttons retain their labels.
-- Raises the tree gift card on portrait phones.
-- Uses your existing assets/media/loading-mob.MP4 on phones, including phones held sideways, and keeps the desktop loading video on desktop. Both clips are 3 seconds. The MP4 is already in the repository and is not duplicated in this ZIP.
+- Restores the snowflake ornament, while keeping the bell hidden.
+- Adds the requested navy-and-gold "The Gift That Keeps on Giving" card and its supplied copy.
+- Links Start Learning for Free to https://academy.supervity.ai/ using links.academy in assets/js/config.json.
+- Keeps the existing other gifts, mobile layout, and loading behavior.
 
-After pushing, the Webflow embed must be updated again to point to the new commit and the page republished. Share the new commit with your assistant to receive the correct embed. The existing embed remains pinned to an older commit.
+After the update is pushed, request a new Webflow embed pinned to the new commit and republish the page. The currently installed embed refers to the older commit, so the new card will not appear live until the embed is replaced.

@@ -6,7 +6,7 @@ A Webflow-embeddable Christmas campaign, separated into scene markup, CSS, JavaS
 
 Village → Decorate the Tree → Santa's Desk → Special Delivery → Christmas Future. The first house is temporarily labelled Revealing Soon and is not enterable. The third building opens the AI Opportunity Report scene, while the fifth opens the fortune/globe scene; the village illustrations remain in place.
 
-After the opening letter, the camera opens the village overview. A small letter button at the bottom left lets visitors read it again. The available destinations can be selected directly; their labels appear on hover or keyboard focus. Animated elves use the supplied add-on. Previous and Next follow the available order; Previous on the first section returns to the village, and the last section shows Previous only. Go to North Pole returns to the village overview. The tree stays mounted during scene changes, preserving its ornament state until reload. The bell and snowflake are temporarily hidden, and the completion message can be dismissed with its X. There is no all-gifts popup.
+After the opening letter, the camera opens the village overview. A small letter button at the bottom left lets visitors read it again. The available destinations can be selected directly; their labels appear on hover or keyboard focus. Animated elves use the supplied add-on. Previous and Next follow the available order; Previous on the first section returns to the village, and the last section shows Previous only. Go to North Pole returns to the village overview. The tree stays mounted during scene changes, preserving its ornament state until reload. The bell is temporarily hidden; the snowflake opens the Supervity Academy gift. There is no all-gifts popup or Santa completion message.
 
 ## Section links
 
@@ -66,7 +66,7 @@ The campaign uses the full dynamic viewport. A Supervity-logo Home icon appears 
 
 ## Mobile touch and scrolling
 
-The campaign is a standalone full-screen page with page scrolling locked to reduce mobile bounce and white gaps. The portrait village overview fits all five locations on screen; ornaments still support touch dragging. Popups and third-party forms may have their own scrollable content. Do not use this layout on a page where other content needs to scroll underneath it.
+The campaign is a standalone full-screen page with page scrolling locked to reduce mobile bounce and white gaps. The portrait village uses arrows and swiping to explore its locations; ornaments support touch dragging. Popups and third-party forms may have their own scrollable content. Do not use this layout on a page where other content needs to scroll underneath it.
 
 ## Configuration
 
@@ -77,7 +77,7 @@ Edit `assets/js/config.json` before committing:
 - The Bingo ornament opens the game directly; the built-in popup uses `scenes/tree/bingo.html`, `bingo.css`, and `bingo.js`. Its `links.bingo` value is not used. The popup loads html2canvas 1.4.1 from jsDelivr on demand for image export; its marks persist while the tree scene stays mounted.
 - `links.holidayList` points to the Holiday Playbook 2027 PDF in this repository via jsDelivr. It opens from the second tree ornament and is automatically downloaded.
 - `links.report` is the tree's Gartner/EMQ report gift and points to the Supervity report page; it is separate from the desk assessment.
-- `links.tokenGuide` and `wallpapers` are intentionally blank because matching URLs were not provided. Their buttons do nothing until configured.
+- `links.tokenGuide` and the legacy `wallpapers` setting are blank; the bell remains hidden, and the snowflake now uses `links.academy` instead.
 - `videos.main`, `t1`, `t2`, and `t3` are blank until you add direct video URLs. A Jotform or other destination may have separate privacy, cookie and security requirements.
 
 Scene sound-effect controls are hidden and scene sound effects are muted. Video audio, when supplied, is controlled by the video player.
@@ -112,3 +112,6 @@ Direct links and quiet navigation display a small matching scene preview while t
 
 ### Mobile layout and loading video
 Phones use a closer village that can be swiped or panned with the left and right arrows. Section Previous/Next controls are circular buttons on opposite sides; tree gift cards sit higher. The existing mobile loading video is used on phones, while desktop keeps its original clip.
+
+### Snowflake gift
+The snowflake ornament opens the navy-and-gold ‘The Gift That Keeps on Giving’ card. Its Start Learning for Free button links to `links.academy` in `assets/js/config.json` (Supervity Academy). The separate bell ornament remains unavailable.
